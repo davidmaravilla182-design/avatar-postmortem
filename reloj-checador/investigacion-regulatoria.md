@@ -1,6 +1,6 @@
 # Reloj checador obligatorio: investigación regulatoria (México)
 
-> Fecha de corte: 3 de noviembre de 2026.
+> Fecha de corte: 15 de diciembre de 2026 (primera versión: 3 de noviembre de 2026).
 > Alcance: **solo fuentes oficiales** (DOF, Cámara de Diputados, Senado de la República, STPS / gob.mx, SIL-Segob).
 > Nota de método: desde este entorno no se pudo abrir directamente dof.gob.mx ni gob.mx (bloqueo de red). La información se obtuvo de los documentos oficiales indexados por búsqueda (texto del decreto en el PDF de la Cámara de Diputados, dictamen y minuta del Senado, comunicados oficiales y la página de preguntas frecuentes de la STPS). **Antes de usar esto para decisiones legales o de producto, cotejar la redacción literal con el DOF del 1 de mayo de 2026.**
 
@@ -89,13 +89,20 @@ Obligación de las personas empleadoras:
 
 ---
 
-## 4. Estado al 3 de noviembre de 2026
+## 4. Estado al 15 de diciembre de 2026
+
+Revisado cada semana desde el 9 de noviembre de 2026; sin cambios en las reglas de la STPS.
 
 | Pieza | Estado |
 |---|---|
 | Reforma constitucional art. 123 | Publicada (DOF 03/03/2026), vigente |
 | Reforma LFT (incl. art. 132 fr. XXXIV y art. 994 fr. IV Bis) | Publicada (DOF 01/05/2026), vigente |
-| Disposiciones generales de la STPS sobre el registro electrónico | **No localizadas en el DOF** al corte. Entran en vigor el 01/01/2027 |
+| Disposiciones generales de la STPS sobre el registro electrónico | **No localizadas en el DOF ni en CONAMER** al 15/12/2026. Entran en vigor el 01/01/2027 |
+| NOM-005-STPS-2025 (DOF 24/11/2026) | Es de **sustancias químicas peligrosas**; no regula el registro de jornada |
+| Programa Nacional de Infraestructura de la Calidad 2026 (DOF 24/02/2026) | Las NOM de la STPS que programa son de seguridad e higiene; **ninguna NOM de registro de jornada** |
+| Programa de Inspección 2026 de la STPS | Prioriza seguridad y salud, condiciones generales de trabajo, subcontratación, capacitación e injerencia patronal; no menciona el registro electrónico |
+| Estímulos fiscales por la reducción de jornada | Solo **iniciativas** (enero y febrero de 2026); no hay decreto publicado |
+| Ley Federal de los Trabajadores al Servicio del Estado (apartado B) | Sin reforma de 40 horas ni de registro electrónico; la obligación es solo para el apartado A (LFT) |
 | Acuerdo STPS del DOF 17/07/2026 | Es de **simplificación de trámites** de la STPS; **no** regula el registro de jornada |
 | Iniciativa del 22/09/2026 (fr. XXXV art. 132, licencia para víctimas de violencia) | Solo iniciativa; no cambia la fr. XXXIV |
 | Iniciativa del 14/04/2026 (Quinto Transitorio al decreto constitucional) | Solo iniciativa; sin aprobación confirmada |
@@ -111,6 +118,26 @@ Lugares para vigilar:
 - En el sector público ya había reglas internas de asistencia con relojes o sistemas electrónicos (p. ej., las Condiciones Generales de Trabajo de la propia STPS y el Reglamento de Asistencia de la Secretaría de Salud). Solo aplican a sus servidores públicos.
 - En el sector privado, hasta esta reforma el control de asistencia era **práctica voluntaria**, aunque útil como prueba. La LFT ya impone al patrón la carga de probar la jornada en juicio (arts. 784 y 804, documentos que debe conservar). La novedad es que ahora el registro es **obligatorio, electrónico y exigible por inspección**.
 - Un blog del Gobierno de Guanajuato (Puerto Interior, abril de 2026) compara la medida con otros países donde el registro de jornada ya es exigible.
+
+---
+
+## 5 bis. Marco que ya aplica mientras la STPS publica sus reglas
+
+Aunque faltan las disposiciones de la STPS, otras normas oficiales vigentes ya marcan cómo debe funcionar un registro de jornada:
+
+**a) Ley Federal del Trabajo, en juicio (arts. 784, 804 y 805).** El patrón debe conservar y exhibir los controles de asistencia. Si no lo hace, se presumen ciertos los hechos que alegue el trabajador. Según la Suprema Corte, el patrón carga con la prueba de la jornada ordinaria y de las horas extra hasta 9 por semana, y el trabajador con las que excedan ese tope (criterio derivado de la reforma de 2012; [contradicción de tesis 351/2015](https://www2.scjn.gob.mx/juridica/engroses/2/2015/4/2_191406_3103.doc), [tesis 207780](https://sjf2.scjn.gob.mx/detalle/tesis/207780)). *Por confirmar:* si ese tope de 9 horas cambia con los nuevos límites de horas extra de la reforma 2026.
+
+**b) Ley Federal de Protección de Datos Personales en Posesión de los Particulares** (nueva ley, DOF 20/03/2025; última reforma DOF 14/11/2025).
+- Art. 8: los datos **sensibles** requieren consentimiento **expreso y por escrito** (firma autógrafa, electrónica u otro mecanismo de autenticación), y una base de datos sensibles solo se justifica para finalidades legítimas y concretas.
+- Art. 9: no se requiere consentimiento cuando los datos se necesitan para cumplir obligaciones de una relación jurídica o una disposición legal. El registro de jornada, al ser obligación legal, probablemente entra aquí. La biometría (huella, rostro) sigue siendo dato sensible.
+- No procede el derecho de oposición cuando el tratamiento es necesario para cumplir una obligación legal.
+- Implicación: registrar entrada y salida **no requiere consentimiento**, pero usar **biometría o geolocalización** sí conviene respaldarlo con consentimiento escrito y aviso de privacidad. Así lo leo; no hay criterio oficial específico.
+
+**c) Inspección federal del trabajo.** Los [Lineamientos Operativos de Inspección Federal del Trabajo](https://www.gob.mx/stps/documentos/lineamientos-operativos-en-materia-de-inspeccion-federal-del-trabajo-que-debe-aplicar-el-personal-inmerso-en-el-proceso-de-inspeccion) (aviso DOF 11/06/2025) y el Reglamento General de Inspección del Trabajo y Aplicación de Sanciones regulan cómo se hacen las visitas. No han sido modificados para el registro electrónico. Según la STPS, el registro servirá para que la autoridad tenga "mayores elementos para realizar labores de inspección" (boletín 91/26).
+
+**d) VELAVO** ([pvlv.stps.gob.mx](https://pvlv.stps.gob.mx/)): los centros de trabajo que declaran voluntariamente que cumplen la normativa no reciben inspecciones ordinarias durante un año. Un software de registro podría ayudar a preparar esa autoevaluación.
+
+**e) Agenda Regulatoria 2026 de la STPS** ([folio AR-260115-186](https://www.herramientasregulatorias.gob.mx/AgendaRegulatoria?Id_agenda=20&tab=tab2), consulta del 25/02 al 10/03/2026): el listado está en un Excel que no pude abrir; no confirmé si incluye las disposiciones del registro.
 
 ---
 
