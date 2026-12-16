@@ -1,6 +1,8 @@
 # Reloj checador obligatorio: investigación regulatoria (México)
 
-> Fecha de corte: 15 de diciembre de 2026 (primera versión: 3 de noviembre de 2026).
+> Fecha de corte: 16 de diciembre de 2026 (primera versión: 3 de noviembre de 2026).
+>
+> **Novedad 16/12/2026:** la STPS publicó en el DOF las disposiciones de carácter general del registro electrónico de jornada (ver sección 4). Su contenido **todavía no está verificado** en este documento.
 > Alcance: **solo fuentes oficiales** (DOF, Cámara de Diputados, Senado de la República, STPS / gob.mx, SIL-Segob).
 > Nota de método: desde este entorno no se pudo abrir directamente dof.gob.mx ni gob.mx (bloqueo de red). La información se obtuvo de los documentos oficiales indexados por búsqueda (texto del decreto en el PDF de la Cámara de Diputados, dictamen y minuta del Senado, comunicados oficiales y la página de preguntas frecuentes de la STPS). **Antes de usar esto para decisiones legales o de producto, cotejar la redacción literal con el DOF del 1 de mayo de 2026.**
 
@@ -89,15 +91,15 @@ Obligación de las personas empleadoras:
 
 ---
 
-## 4. Estado al 15 de diciembre de 2026
+## 4. Estado al 16 de diciembre de 2026
 
-Revisado cada semana desde el 9 de noviembre de 2026; sin cambios en las reglas de la STPS.
+Revisado cada semana desde el 9 de noviembre de 2026. **El 16 de diciembre de 2026 la STPS publicó sus disposiciones en el DOF.**
 
 | Pieza | Estado |
 |---|---|
 | Reforma constitucional art. 123 | Publicada (DOF 03/03/2026), vigente |
 | Reforma LFT (incl. art. 132 fr. XXXIV y art. 994 fr. IV Bis) | Publicada (DOF 01/05/2026), vigente |
-| Disposiciones generales de la STPS sobre el registro electrónico | **No localizadas en el DOF ni en CONAMER** al 15/12/2026. Entran en vigor el 01/01/2027 |
+| Disposiciones generales de la STPS sobre el registro electrónico | **Publicadas en el DOF el 16/12/2026**: *"Disposiciones de carácter general que determinan el ámbito de aplicación y excepción del Registro Electrónico de la Jornada Laboral"* ([SIDOF, nota 5807804](https://sidof.segob.gob.mx/notas/5807804)). **Pendiente leer el texto**: alcance, excepciones, requisitos técnicos, formato, conservación, cómo se acredita el acuerdo y entrada en vigor (la ley fija el 01/01/2027; hay que confirmarlo en los transitorios). No se encontró anteproyecto previo en CONAMER |
 | NOM-005-STPS-2025 (DOF 24/11/2026) | Es de **sustancias químicas peligrosas**; no regula el registro de jornada |
 | Programa Nacional de Infraestructura de la Calidad 2026 (DOF 24/02/2026) | Las NOM de la STPS que programa son de seguridad e higiene; **ninguna NOM de registro de jornada** |
 | Programa de Inspección 2026 de la STPS | Prioriza seguridad y salud, condiciones generales de trabajo, subcontratación, capacitación e injerencia patronal; no menciona el registro electrónico |
