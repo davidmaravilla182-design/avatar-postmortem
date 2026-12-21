@@ -10,4 +10,6 @@
 
 ## Siguiente paso
 
-Vigilar la publicación en el DOF de las **disposiciones de carácter general de la STPS** (art. 132, fr. XXXIV LFT), que definirán el alcance, las excepciones y los requisitos técnicos del registro, y que entran en vigor el **1 de enero de 2027**.
+Las disposiciones de la STPS se publicaron en el DOF el **16/12/2026**. Su contenido, tomado de extractos, está en la sección 4.1 de la investigación. Siguiente paso:
+1. **Leer el texto íntegro del DOF** (SIDOF nota 5807804) para confirmar la lista de excepciones, el calendario escalonado y cómo se acredita el "acuerdo" para la prueba plena.
+2. Con eso, pasar a la **definición de requisitos del producto**.
