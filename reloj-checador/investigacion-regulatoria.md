@@ -1,8 +1,8 @@
 # Reloj checador obligatorio: investigación regulatoria (México)
 
-> Fecha de corte: 21 de diciembre de 2026 (primera versión: 3 de noviembre de 2026).
+> Fecha de corte: 25 de diciembre de 2026 (primera versión: 3 de noviembre de 2026).
 >
-> **Novedad 16/12/2026:** la STPS publicó en el DOF las disposiciones de carácter general del registro electrónico de jornada. **21/12/2026:** se incorporó su contenido (sección 4.1), tomado de extractos indexados del texto en SIDOF y del boletín de la STPS. **No se ha leído el documento completo**: cotejar con el DOF antes de usarlo para decisiones legales o de producto.
+> **Novedad 16/12/2026:** la STPS publicó en el DOF las disposiciones de carácter general del registro electrónico de jornada. **25/12/2026:** la sección 4.1 ya está **verificada contra el texto íntegro del DOF**; la transcripción está en [fuentes/dof-2026-12-16-disposiciones-registro-jornada.md](fuentes/dof-2026-12-16-disposiciones-registro-jornada.md).
 > Alcance: **solo fuentes oficiales** (DOF, Cámara de Diputados, Senado de la República, STPS / gob.mx, SIL-Segob).
 > Nota de método: desde este entorno no se pudo abrir directamente dof.gob.mx ni gob.mx (bloqueo de red). La información se obtuvo de los documentos oficiales indexados por búsqueda (texto del decreto en el PDF de la Cámara de Diputados, dictamen y minuta del Senado, comunicados oficiales y la página de preguntas frecuentes de la STPS). **Antes de usar esto para decisiones legales o de producto, cotejar la redacción literal con el DOF del 1 de mayo de 2026.**
 
@@ -14,11 +14,14 @@
 - Se creó con la **reforma a la Ley Federal del Trabajo (LFT) publicada en el DOF el 1 de mayo de 2026** (Reforma 52 a la LFT), ley secundaria de la reforma constitucional que reduce la jornada de 48 a 40 horas.
 - Ubicación legal: **art. 132, fracción XXXIV de la LFT**. Sanción: **art. 994, fracción IV Bis: multa de 250 a 5,000 UMA**.
 - **Fecha clave: 1 de enero de 2027.** El transitorio Quinto dispone que las disposiciones de carácter general de la STPS sobre el registro entran en vigor en esa fecha.
-- **Disposiciones de la STPS publicadas (DOF 16/12/2026).** Según los extractos disponibles:
-  - Exceptúan a las **microempresas (1 a 10 personas trabajadoras)**, a ciertos trabajos especiales y a puestos directivos con autonomía sobre su tiempo.
-  - Exigen **inalterabilidad, trazabilidad de cambios, respaldos y registro alternativo** ante fallas.
-  - Fijan una **conservación** durante el último año y un año después de terminada la relación.
-  - Según el boletín de la STPS, la implementación es **escalonada**: grandes empresas desde el 01/05/2027, medianas desde el 01/01/2029 y pequeñas desde el 01/01/2030. Ver sección 4.1.
+- **Disposiciones de la STPS publicadas (DOF 16/12/2026), vigentes desde el 01/01/2027.** Lo principal:
+  - **Calendario escalonado:** grandes empresas (251 o más) desde el 01/05/2027, medianas desde el 01/01/2029 y pequeñas desde el 01/01/2030.
+  - **15 supuestos de excepción:** microempresas, varios trabajos especiales, vendedores fuera del domicilio y trabajadores de confianza o directivos.
+  - **Datos obligatorios:** RFC o registro patronal, CURP y puesto.
+  - **Exportación** en JSON o CSV, y PDF.
+  - **Requisitos del sistema:** inalterabilidad, trazabilidad, no repudio y registro alternativo ante fallas.
+  - **Conservación:** último año y un año tras la baja.
+  - **Contratos:** obligación de ajustar los contratos para incorporar el sistema. Ver sección 4.1.
 - El registro **hace prueba plena** (en un juicio laboral) **si se acredita que fue acordado** entre trabajador y empleador. Esto tiene un gran impacto en litigios por horas extra.
 
 ---
@@ -97,13 +100,13 @@ Obligación de las personas empleadoras:
 
 ## 4. Estado al 21 de diciembre de 2026
 
-Revisado cada semana desde el 9 de noviembre de 2026. **El 16 de diciembre de 2026 la STPS publicó sus disposiciones en el DOF.** Su contenido se resume en la sección 4.1.
+Revisado cada semana desde el 9 de noviembre de 2026. **El 16 de diciembre de 2026 la STPS publicó sus disposiciones en el DOF.** Su contenido, verificado contra el texto íntegro, se resume en la sección 4.1.
 
 | Pieza | Estado |
 |---|---|
 | Reforma constitucional art. 123 | Publicada (DOF 03/03/2026), vigente |
 | Reforma LFT (incl. art. 132 fr. XXXIV y art. 994 fr. IV Bis) | Publicada (DOF 01/05/2026), vigente |
-| Disposiciones generales de la STPS sobre el registro electrónico | **Publicadas en el DOF el 16/12/2026**: *"Disposiciones de carácter general que determinan el ámbito de aplicación y excepción del Registro Electrónico de la Jornada Laboral"* ([SIDOF, nota 5807804](https://sidof.segob.gob.mx/notas/5807804) · [documento fuente](https://sidof.segob.gob.mx/notas/docFuente/5807804) · [DOF popup](https://dof.gob.mx/nota_detalle_popup.php?codigo=5807804)). Entrada en vigor: 01/01/2027, con implementación escalonada por tamaño de empresa. Contenido en la sección 4.1. No se encontró anteproyecto previo en CONAMER |
+| Disposiciones generales de la STPS sobre el registro electrónico | **Publicadas en el DOF el 16/12/2026**: *"Disposiciones de carácter general que determinan el ámbito de aplicación y excepción del Registro Electrónico de la Jornada Laboral"* ([SIDOF, nota 5807804](https://sidof.segob.gob.mx/notas/5807804) · [documento fuente](https://sidof.segob.gob.mx/notas/docFuente/5807804) · [DOF popup](https://dof.gob.mx/nota_detalle_popup.php?codigo=5807804)). Firmadas el 08/12/2026. Entrada en vigor: 01/01/2027 (transitorio Primero), con implementación escalonada por tamaño de empresa (transitorio Segundo). Contenido en la sección 4.1 No se encontró anteproyecto previo en CONAMER |
 | NOM-005-STPS-2025 (DOF 24/11/2026) | Es de **sustancias químicas peligrosas**; no regula el registro de jornada |
 | Programa Nacional de Infraestructura de la Calidad 2026 (DOF 24/02/2026) | Las NOM de la STPS que programa son de seguridad e higiene; **ninguna NOM de registro de jornada** |
 | Programa de Inspección 2026 de la STPS | Prioriza seguridad y salud, condiciones generales de trabajo, subcontratación, capacitación e injerencia patronal; no menciona el registro electrónico |
@@ -113,51 +116,120 @@ Revisado cada semana desde el 9 de noviembre de 2026. **El 16 de diciembre de 20
 | Iniciativa del 22/09/2026 (fr. XXXV art. 132, licencia para víctimas de violencia) | Solo iniciativa; no cambia la fr. XXXIV |
 | Iniciativa del 14/04/2026 (Quinto Transitorio al decreto constitucional) | Solo iniciativa; sin aprobación confirmada |
 
-### 4.1 Contenido de las disposiciones (DOF 16/12/2026)
+### 4.1 Contenido de las disposiciones (DOF 16/12/2026), verificado
 
-> **Método y límites.** Este entorno no puede abrir dof.gob.mx, sidof.segob.gob.mx ni gob.mx. Lo que sigue sale de **extractos indexados** de dos fuentes:
-> - el texto en SIDOF ([nota 5807804](https://sidof.segob.gob.mx/notas/docFuente/5807804));
-> - el boletín de la STPS ([*"Establece Secretaría del Trabajo disposiciones para implementar el Registro Electrónico de la Jornada Laboral"*](https://www.gob.mx/stps/prensa/establece-secretaria-del-trabajo-disposiciones-para-implementar-el-registro-electronico-de-la-jornada-laboral), boletín 136/2026).
+> Verificado el 25/12/2026 contra el texto íntegro del DOF (nota 5807804), con la página guardada por David. Transcripción completa: [fuentes/dof-2026-12-16-disposiciones-registro-jornada.md](fuentes/dof-2026-12-16-disposiciones-registro-jornada.md).
 >
-> Las citas entre comillas aparecieron literalmente en esos extractos. Lo demás es paráfrasis. **Antes de diseñar o asesorar con base en esto, leer el texto íntegro del DOF.**
+> **Correcciones respecto a la versión del 21/12, que se basaba en extractos:**
+> - La lista de excepciones es **más amplia**.
+> - El plazo de 15 días se cuenta **desde la fecha del registro**.
+> - Los formatos de exportación **sí están definidos**.
+> - Hay una obligación expresa de **ajustar los contratos**.
 
-**Ámbito de aplicación y vigencia**
-- Entran en vigor el **1 de enero de 2027**, como fija el transitorio Quinto de la reforma.
-- **Implementación escalonada** por tamaño de empresa, según el boletín de la STPS. En el extracto del DOF esa parte llegó truncada; **verificar en el DOF**.
+**Estructura.** Doce disposiciones y dos transitorios:
 
-| Tamaño | Personas trabajadoras | Obligatorio desde |
-|---|---|---|
-| Grande | 251 o más | 1 de mayo de 2027 |
-| Mediana | 51 a 250 | 1 de enero de 2029 |
-| Pequeña | 11 a 50 | 1 de enero de 2030 |
-| Micro | 1 a 10 | Exceptuada (puede adoptarlo voluntariamente) |
+| Disposición | Tema |
+|---|---|
+| 1ª | Objeto |
+| 2ª | Glosario |
+| 3ª | Alcance |
+| 4ª | Contenido del registro |
+| 5ª | Excepciones |
+| 6ª | Consulta y aclaración |
+| 7ª | Elementos del sistema |
+| 8ª | Conservación |
+| 9ª | Características de los documentos |
+| 10ª | Biometría |
+| 11ª | Implementación |
+| 12ª | Interpretación |
 
-**Excepciones**
-- **Microempresas de 1 a 10 personas trabajadoras.** *"Las personas empleadoras exceptuadas podrán adoptar voluntariamente un sistema electrónico de registro de jornada."*
-- **Trabajos especiales.** Mencionados en los extractos: trabajo a domicilio, personas trabajadoras del hogar, tripulaciones aeronáuticas, autotransporte, buques, ferrocarriles y maniobras de servicio público. *La lista difiere ligeramente entre el boletín y el texto del DOF; confirmar cuál es la definitiva.*
-- **Puestos directivos con autonomía efectiva** para organizar, distribuir, interrumpir y reanudar su tiempo de trabajo. Ejemplos citados: director, gerente, contralor, jefe de departamento y supervisor de área.
-- La excepción solo exime del registro electrónico. Según el texto, *"no modifica las obligaciones de observar sus límites, descansos, tiempo extraordinario"* (jornada máxima, descansos y pago de horas extra siguen exigibles).
+Se expiden con fundamento en el art. 132 fr. XXXIV y el **Sexto Transitorio** del decreto de la LFT. Están fechadas el 8 de diciembre de 2026.
 
-**Contenido mínimo del registro** (paráfrasis)
-- Inicio y fin de la jornada, horas ordinarias y extraordinarias, incidencias y, cuando aplique, periodos de descanso.
-- Las personas trabajadoras pueden **consultar sus registros y solicitar correcciones**, con un plazo de **15 días** (verificar a partir de qué momento corre).
+**Vigencia y calendario** (transitorios)
+- Primero: *"Las presentes disposiciones entrarán en vigor a partir del 1 de enero de 2027."*
+- Segundo, calendarización:
 
-**Requisitos técnicos** (paráfrasis)
-- **Inalterabilidad.** Medidas que impidan borrar o manipular los registros de entrada y salida, y sus modificaciones.
-- **Integridad y trazabilidad.** Los registros deben mantenerse completos desde que se generan, y todo cambio posterior debe quedar registrado de forma trazable.
-- **Autenticidad.** El documento debe reflejar su origen y la identidad de quien lo emite.
-- **Respaldo y registro alternativo** ante fallas de conectividad o de energía. Esos registros se incorporan después al sistema **preservando su fecha y hora originales**.
+| Desde | Tamaño de empresa |
+|---|---|
+| 1 de mayo de 2027 | Grandes (a partir de 251 personas trabajadoras) |
+| 1 de enero de 2029 | Medianas (51 a 250) |
+| 1 de enero de 2030 | Pequeñas (11 a 50) |
 
-**Conservación**
+**Alcance (3ª)**
+- *"Las presentes Disposiciones son de observancia obligatoria para todas las personas empleadoras con excepción de las establecidas en la Disposición Quinta."*
+- La empresa debe *"proporcionar a la Autoridad Laboral el documento electrónico que contenga los datos de identificación y el registro [...] cuando le sea requerido"*.
+- La "autoridad laboral" incluye a la STPS **o su equivalente en las entidades federativas** (2ª, fr. I).
+
+**Contenido del registro (4ª)**
+1. Fecha, hora de inicio y de finalización, **horas ordinarias, horas extraordinarias, incidencias** y, en su caso, periodos de descanso.
+2. Nombre o razón social de la empresa, **RFC o registro patronal**.
+3. Nombre de la persona trabajadora, **CURP**, **puesto o categoría**.
+
+"Incidencia" (2ª, fr. VIII) incluye fallas técnicas, omisiones de marcación, corrección de inconsistencias, inasistencias justificadas, vacaciones, incapacidades y comisiones, entre otras.
+
+**Excepciones (5ª).** Están exceptuadas de la aplicación obligatoria:
+
+| Fr. | Supuesto |
+|---|---|
+| I | **Micro empresas: "centros de trabajo que empleen de 1 a 10 personas trabajadoras"** |
+| II | Trabajo de los buques |
+| III | Tripulaciones aeronáuticas |
+| IV | Trabajo ferrocarrilero |
+| V | Autotransporte |
+| VI | Maniobras de servicio público |
+| VII | Deportistas profesionales |
+| VIII | Artistas, intérpretes o ejecutantes, productores y directores de producción ejecutiva |
+| IX | Trabajo a domicilio |
+| X | Trabajadoras del hogar |
+| XI | Industria familiar |
+| XII | Desarrollos mineros en prospección y preparación |
+| XIII | Plataformas marítimas |
+| XIV | Agentes de comercio y de seguros, vendedores, viajantes, propagandistas, impulsores o promotores de ventas que trabajen **fuera del domicilio del empleador** |
+| XV | **Trabajadores de confianza (art. 9 LFT)** y quienes tengan categoría de Director, Gerente, Administrador, Contralor, Auditor, Subdirector, Jefe o Encargado de Departamento y Supervisores de área, por su autonomía efectiva sobre su tiempo |
+
+Las fracciones II a XI remiten a capítulos del Título Sexto de la LFT. Además:
+- *"La presente Disposición se refiere única y exclusivamente a la excepción de cumplir con la obligación de registrar de manera electrónica la jornada laboral, y no modifica las obligaciones de observar sus límites, descansos, tiempo extraordinario, conservación documental o cualquier otra prevista en la Ley."*
+- *"Las personas empleadoras exceptuadas podrán adoptar voluntariamente un sistema electrónico de registro de jornada."*
+
+**Consulta y aclaración (6ª)**
+- El trabajador puede consultar sus registros y pedir aclaración o corrección *"dentro de los 15 días siguientes contados a partir de la fecha en que se haya realizado el registro"*.
+- Esto se hace *"de acuerdo con el contrato individual de trabajo, el contrato colectivo de trabajo o el reglamento interior de trabajo"*.
+
+**Elementos mínimos del sistema (7ª)**
+- Rige la **neutralidad tecnológica**: cada centro de trabajo elige, compra o desarrolla su sistema.
+- Lo que el sistema debe tener como mínimo:
+  - I. Registro de la identificación de cada trabajador en una base de datos, *"incorporando de manera automática la fecha y hora exacta de cada evento"*.
+  - II. Identificación individual por biometría, tarjetas o credenciales, certificados digitales, **dispositivos móviles**, códigos de verificación, bitácoras digitales *"o cualquier otro mecanismo equivalente"*.
+  - III. Respaldo, conservación e integridad que garanticen **inalterabilidad y trazabilidad**.
+  - IV. Medidas de seguridad administrativas, físicas y técnicas conforme a la LFPDPPP.
+  - V. *"documentos electrónicos en formato [...] (.JSON) o [...] (.CSV) y formato de documento portátil (.PDF)"*. Es decir, **PDF más JSON o CSV**.
+  - VI. **Registro alternativo** ante fallas de conectividad o de energía, imposibilidad del trabajador u otra incidencia. Esos registros se incorporan *"tan pronto como se restablezcan las condiciones de operación, preservando su integridad, trazabilidad y evidencia de la fecha y hora en que fueron originalmente generados"*.
+
+**Conservación (8ª)**
 - *"La información contenida en el Registro Electrónico deberá resguardarse por lo menos, durante el último año y un año después de que se extinga la relación laboral."*
 
-**Entrega a la autoridad**
-- El empleador entrega a la autoridad laboral, **cuando se le requiera**, el documento electrónico con los datos de identificación y el registro.
-- **No se encontró** un formato de archivo ni una plataforma de envío de la STPS. Por lo visto, la entrega es a petición, no un envío periódico.
+**Características de los documentos (9ª)**
+- **Autenticidad:** el documento refleja su origen, la identidad del emisor y su vínculo con el sistema.
+- **Integridad:** completo e inalterable desde que se genera; los cambios quedan registrados y son trazables.
+- **Confidencialidad:** protección contra consulta, uso o divulgación no autorizados.
+- **No repudio:** *"la generación, modificación, validación o cualquier otra acción realizada sobre un registro electrónico pueda ser atribuida de manera verificable a la persona que la efectuó"*.
 
-**"Acuerdo" para prueba plena**
-- Los extractos repiten la regla legal: el registro hace prueba plena si se acredita que fue acordado entre la persona trabajadora y el empleador.
-- **No se encontró** en los extractos cómo se acredita ese acuerdo (por ejemplo, firma, aceptación electrónica o cláusula en el contrato o el reglamento interior). **Pendiente** leerlo en el texto íntegro.
+**Biometría (10ª)**
+- Se permite si es estrictamente necesaria. Los datos biométricos *"tendrán el carácter de datos personales sensibles"*, quedan sujetos a la LFPDPPP y está prohibido usarlos para otros fines.
+- Antes de usarla hay que informar al trabajador mediante el **aviso de privacidad**.
+
+**Implementación (11ª)**
+- I. *"Cada empresa deberá realizar las adecuaciones necesarias a sus contratos de trabajo y, en su caso, a los contratos colectivos de trabajo, para incorporar la obligación del uso de un sistema de registro electrónico [...] y definir la forma de su implementación."*
+- II. En jornada **híbrida**, el sistema debe registrar tanto lo presencial como el **teletrabajo**.
+- III. Todos los trabajadores deben ser **capacitados** para registrar entrada y salida, generar incidencias y consultar su información.
+
+**Interpretación (12ª).** Lo no previsto lo resuelve la STPS.
+
+**Lo que las disposiciones NO dicen**
+- No definen cómo se acredita el "acuerdo" para la prueba plena del art. 132 fr. XXXIV. Lo más cercano es la 11ª fr. I: incorporar el sistema en los contratos y definir su implementación. Leído junto con la ley, el contrato individual o colectivo modificado parece la vía natural para acreditar el acuerdo. Esto es **interpretación propia**; consultar con un abogado.
+- No crean una plataforma de envío ni una certificación u homologación de sistemas: la entrega es **a requerimiento**.
+- No exigen sello de tiempo NOM-151 ni firma electrónica avanzada. Piden autenticidad, integridad y no repudio sin fijar la tecnología.
+- No dicen si el umbral de 1 a 10 trabajadores se mide **por centro de trabajo** (como dice la fr. I de la 5ª) o **por empresa** (como dice el calendario del transitorio Segundo). Es una ambigüedad relevante para empresas con muchas sucursales pequeñas.
 
 Lugares para vigilar:
 - DOF: búsqueda por "registro electrónico de la jornada" / "STPS" / "disposiciones de carácter general".
@@ -204,24 +276,25 @@ Para un producto de reloj checador, esto es lo que la ley ya permite inferir y l
 6. **Datos personales:** si se usa biometría o geolocalización, aplica la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (2025). Habrá que preparar el aviso de privacidad y el consentimiento, y revisar si son datos sensibles.
 7. **No casarse con una tecnología** hasta conocer las disposiciones de la STPS, que podrían fijar requisitos técnicos o excepciones (por ejemplo, para micronegocios).
 
-**Ajustes tras las disposiciones del 16/12/2026** (sujetos a verificar el texto íntegro):
+**Ajustes tras las disposiciones del 16/12/2026** (verificados contra el texto íntegro el 25/12/2026):
 - **Mercado y calendario.** El primer mercado obligado son las **grandes empresas (251 o más), desde el 01/05/2027**. Las medianas llegan en 2029 y las pequeñas en 2030. Las micro quedan fuera, pero pueden adoptarlo voluntariamente: venta "preventiva" para litigios.
 - **Clasificación de personal.** El sistema debe marcar a quién aplica: puestos directivos exceptuados y trabajos especiales. La exención no quita los topes de jornada, así que conviene seguir calculándolos.
 - **Bitácora inalterable** (append-only, con firma o hash encadenado y sello de tiempo). Ninguna corrección borra el dato original: se registra como un evento nuevo con su autor y su motivo.
-- **Portal del trabajador.** Consulta de registros y **flujo de solicitud de corrección con plazo de 15 días**, con su propio rastro.
+- **Portal del trabajador.** Consulta de registros y **solicitud de aclaración dentro de los 15 días siguientes a la fecha del registro** (6ª), con su propio rastro.
+- **Teletrabajo e híbrido** (11ª fr. II) y **capacitación** de todos los trabajadores (11ª fr. III): conviene incluir material de capacitación y constancia de que cada trabajador la recibió.
 - **Modo sin conexión.** Captura local cuando falle la red o la energía, y sincronización posterior **conservando la hora original**, con marca de "registro diferido".
 - **Retención configurable.** Mínimo: último año más un año tras la baja. Purga controlada después, alineada con la LFPDPPP.
-- **Exportación para inspección.** Documento electrónico con los datos de identificación del empleador y del trabajador más el registro. Sin formato oficial publicado, conviene ofrecer PDF firmado más CSV/XML, con un hash de integridad.
-- **Acuerdo para prueba plena.** Mientras no se lea el texto, ofrecer aceptación electrónica de la política de registro y confirmación periódica (semanal) de los registros por el trabajador.
+- **Exportación para inspección** en **PDF y JSON o CSV** (7ª fr. V), con RFC o registro patronal, CURP y puesto (4ª). Conviene un hash de integridad.
+- **Acuerdo para prueba plena.** Las disposiciones obligan a adecuar los contratos (11ª). El producto puede generar la cláusula y recabar la aceptación electrónica del trabajador, más la confirmación periódica de registros.
 
 ---
 
 ## 7. Preguntas abiertas
-1. ~~¿Qué empresas o sectores quedarán exceptuados?~~ Respondida en parte (4.1): micro (1–10), trabajos especiales y directivos. Falta confirmar la lista definitiva en el DOF.
-2. ¿Qué medios electrónicos serán válidos? ¿Bastará una hoja de cálculo o se exigirá un sistema con sello de tiempo?
+1. ~~¿Qué empresas o sectores quedarán exceptuados?~~ Respondida (4.1, 15 supuestos). **Nueva duda:** ¿el umbral de microempresa se mide por centro de trabajo o por empresa?
+2. ~~¿Qué medios electrónicos serán válidos?~~ Neutralidad tecnológica con elementos mínimos (7ª). Una hoja de cálculo editable no cumple la inalterabilidad ni la trazabilidad. No se exige sello de tiempo.
 3. ~~¿Cuánto tiempo hay que conservar los registros?~~ Último año y un año después de extinguida la relación (4.1).
-4. ¿Cómo se acredita el "acuerdo" para la prueba plena? **Sigue abierta**: no aparece en los extractos.
-5. ¿Habrá una plataforma de la STPS para recibir los registros? Por ahora la entrega parece ser solo a petición; no se encontró formato ni plataforma.
+4. ¿Cómo se acredita el "acuerdo" para la prueba plena? **Sigue abierta.** Las disposiciones no lo dicen; la vía probable es la adecuación de contratos (11ª fr. I).
+5. ~~¿Habrá una plataforma de la STPS?~~ No: la entrega es a requerimiento, en PDF y JSON o CSV (3ª y 7ª).
 6. ¿Cómo aplica al trabajo en plataformas digitales y al teletrabajo (art. 330-A y ss.)?
 
 ---
@@ -233,6 +306,7 @@ Para un producto de reloj checador, esto es lo que la ley ya permite inferir y l
 - [Decreto reforma art. 123 constitucional. DOF 03/03/2026 (nota 5781417)](https://dof.gob.mx/nota_detalle.php?codigo=5781417&fecha=03%2F03%2F2026) · [PDF edición vespertina](https://dof.gob.mx/2026/PRESREP/RCRJL_03032026_VES.pdf) · [SIDOF](https://sidof.segob.gob.mx/notas/5781417)
 - [Acuerdo STPS de simplificación de trámites. DOF 17/07/2026 (nota 5793865)](https://www.dof.gob.mx/nota_detalle.php?codigo=5793865&fecha=17%2F07%2F2026) (no regula el registro)
 
+- Transcripción en este repositorio: [fuentes/dof-2026-12-16-disposiciones-registro-jornada.md](fuentes/dof-2026-12-16-disposiciones-registro-jornada.md) · [DOF, nota completa](https://www.dof.gob.mx/nota_detalle.php?codigo=5807804&fecha=16/12/2026)
 - [Disposiciones de carácter general que determinan el ámbito de aplicación y excepción del Registro Electrónico de la Jornada Laboral. DOF 16/12/2026 (SIDOF 5807804)](https://sidof.segob.gob.mx/notas/docFuente/5807804) · [ficha SIDOF](https://sidof.segob.gob.mx/notas/5807804) · [DOF popup](https://dof.gob.mx/nota_detalle_popup.php?codigo=5807804)
 
 **Cámara de Diputados**
