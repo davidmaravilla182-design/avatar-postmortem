@@ -2,11 +2,12 @@
 
 ## Estado
 
-**Fase**: Investigación regulatoria
+**Fase**: Definición de requisitos del producto (cliente: empresas privadas)
 
 ## Documentación
 
 - [Investigación regulatoria](investigacion-regulatoria.md) - Qué dice la ley, fechas, sanciones, pendientes y fuentes oficiales
+- [Requisitos del producto](requisitos-producto.md) - Borrador v0.1 de requisitos para empresas privadas
 
 ## Siguiente paso
 
