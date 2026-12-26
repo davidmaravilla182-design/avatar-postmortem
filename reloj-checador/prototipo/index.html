@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Un día entre dos obras</title>
-<meta name="claude:search" content="Prototipo navegable de un registro de asistencia para constructoras, con datos de ejemplo. El dueño recibe un aviso cada mañana y ve cuántas personas faltaron en cada obra y si el encargado ya anotó el motivo, y puede consultar la semana por persona, obra o día. También muestra el celular del encargado y a un trabajador que cambia de obra sin señal. Amarillo de maquinaria sobre blanco. También: reloj checador, control de asistencia en obra, maqueta de app.">
+<meta name="claude:search" content="Prototipo navegable de un registro de asistencia para constructoras, con datos de ejemplo. El dueño recibe un aviso cada mañana y ve cuántas personas faltaron en cada obra y si el encargado ya anotó el motivo, y puede consultar la semana por persona, obra o día. La oficina prepara el reporte de jornada en PDF, CSV o JSON. También muestra el celular del encargado y a un trabajador que cambia de obra sin señal. Amarillo de maquinaria sobre blanco. También: reloj checador, control de asistencia en obra, maqueta de app.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1a1915);--ink:light-dark(#1b1912,#f4f1e6);--mut:light-dark(#5f5a4a,#b8b19c);--line:light-dark(#dedacb,#3b382d);--soft:light-dark(#f5f2e7,#25231c);--yel:#ffc629;--dark:#1b1912;
@@ -60,6 +60,14 @@ nav .otra{font-weight:500;font-size:15px}nav .otra:first-of-type{margin-left:aut
 .noti span{display:flex;justify-content:space-between;font-size:14px;color:#5f5a4a}.noti b{display:block;font-size:19px;margin-block:4px 2px}
 .ajs{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;background:var(--soft);border-radius:12px;padding:10px 12px 10px 18px;margin-top:20px}.ajs button{background:var(--bg)}
 .ck2{display:flex;gap:10px;align-items:center;min-height:44px}.ck2 input{width:22px;min-height:22px;flex:none;accent-color:var(--T)}
+/* oficina */
+.rev{background:var(--warnbg);border-radius:14px;padding:18px 20px;margin-top:8px}.rev.ok{background:var(--okbg);color:var(--ok)}
+.rev .per{border-color:light-dark(#e8c9ba,#6a3d2c)}.rev .per button{background:var(--bg)}.rev .per+p{margin-top:10px}
+.hoja{border:1.5px solid var(--line);border-radius:6px;padding:clamp(16px,3vw,34px)}
+.hoja h4{margin:22px 0 2px;font-size:18px}.hoja table{min-width:800px;table-layout:fixed;font-size:14px;font-variant-numeric:tabular-nums}.hoja td{vertical-align:top}.hoja .scroll,.scroll{overflow-x:auto}
+.hoja th:nth-child(1){width:66px}.hoja th:nth-child(2){width:190px}.hoja th:nth-child(n+3):nth-child(-n+6){width:62px}.hoja th:nth-child(7){width:112px}
+.fil.f2{grid-template-columns:1fr 1fr}.fil.f2>*{grid-column:auto}@media(max-width:560px){.fil.f2{grid-template-columns:minmax(0,1fr)}}
+pre{max-height:460px;overflow:auto}
 /* celular */
 .cel{background:#1b1912;border-radius:42px;padding:11px;box-shadow:0 0 0 2px #45413300,0 14px 30px #0002}
 .pan{background:var(--bg);border-radius:32px;height:690px;overflow:hidden;display:flex;flex-direction:column}
@@ -148,9 +156,9 @@ const dia=(w,o,a,b)=>{B.push({w,o,t:a,k:'entrada'},{w,o,t:780,k:'desc'},{w,o,t:8
 dia('julio','T',418,958);dia('lidia','T',422,962);dia('rosa','N',415,955);dia('omar','N',418,0);dia('ivan','T',480,1020);dia('noe','N',485,1025);
 B.forEach(e=>e.off=e.o==='N'&&e.t>=755);
 const G=[{w:'martin',o:'T',t:420,k:'entrada'},{w:'martin',o:'N',t:760,k:'cambio',off:true},{w:'martin',o:'N',t:840,k:'desc',off:true},{w:'martin',o:'N',t:900,k:'fin',off:true},{w:'martin',o:'N',t:1080,k:'salida',off:true}];
-const M=[{h:'7:00',x:'Martín entra a la obra',v:'encargado',t:420,o:'T',on:true},{h:'8:30',x:'El encargado anota por qué faltaron',v:'encargado',t:510,o:'T',on:true},{h:'9:00',x:'Al dueño le llega el aviso',v:'constructora',t:540,o:'T',on:true,d:'aviso'},{h:'12:40',x:'Martín cambia de obra, sin señal',v:'encargado',t:760,o:'N',on:false},{h:'18:20',x:'El dueño consulta el día',v:'constructora',t:1100,o:'N',on:true,d:'consultar'}];
-const V={constructora:'Dueño',encargado:'Encargado de obra',trabajador:'Trabajador',subcontratista:'Subcontratista'};
-let S={m:0,v:'encargado',t:420,o:'T',on:true,c:[],nw:[],ph:'lista',w:'martin',k:'',pin:'',last:null,ac:null,tr:false,tw:'semana',msg:'',ver:3,mo:{},d:'aviso',av:{t:540,on:true,cero:true},fw:'',q:{n:'',o:'',d:'',f:true}};
+const M=[{h:'7:00',x:'Martín entra a la obra',v:'encargado',t:420,o:'T',on:true},{h:'8:30',x:'El encargado anota por qué faltaron',v:'encargado',t:510,o:'T',on:true},{h:'9:00',x:'Al dueño le llega el aviso',v:'constructora',t:540,o:'T',on:true,d:'aviso'},{h:'12:40',x:'Martín cambia de obra, sin señal',v:'encargado',t:760,o:'N',on:false},{h:'18:20',x:'El dueño consulta el día',v:'constructora',t:1100,o:'N',on:true,d:'consultar'},{h:'18:30',x:'La oficina prepara el reporte',v:'oficina',t:1110,o:'N',on:true}];
+const V={constructora:'Dueño',encargado:'Encargado de obra',oficina:'Oficina',trabajador:'Trabajador',subcontratista:'Subcontratista'};
+let S={m:0,v:'encargado',t:420,o:'T',on:true,c:[],nw:[],ph:'lista',w:'martin',k:'',pin:'',last:null,ac:null,tr:false,tw:'semana',msg:'',ver:4,hi:{},cu:{},rp:{w:'',p:'sem',f:'PDF'},ch:{},mo:{},d:'aviso',av:{t:540,on:true,cero:true},fw:'',q:{n:'',o:'',d:'',f:true}};
 const W=()=>W0.concat(S.nw),wk=id=>W().find(x=>x.id===id);
 const ini=n=>esc(n.split(' ').map(x=>x[0]).slice(0,2).join(''));
 const evs=of=>B.concat(S.c).filter(e=>e.t<=S.t&&(!of||S.on||!e.off)).sort((a,b)=>a.t-b.t);
@@ -184,7 +192,7 @@ function qr(id){let s=0;for(const c of id)s=(s*31+c.charCodeAt(0))>>>0;let r='';
   return`<svg viewBox="0 0 21 21" fill="#1b1912" role="img" aria-label="Credencial QR de ejemplo">${r}</svg>`}
 const opc=id=>{const c=calc(id);return c.en?(c.en!==S.o?['cambio']:['salida','desc']):c.br?(c.l.at(-1).o===S.o?['fin','salida']:['cambio']):['entrada']};
 const cel=x=>`<div class="cel"><div class="pan"><div class="bar"><span>${hm(S.t)}</span><span>${S.on?'Con señal':'Sin señal'}</span></div>${x}</div></div>`;
-const sig=()=>S.m<4?`<button class="pri" data-a="paso" data-x="${S.m+1}">Siguiente: ${M[S.m+1].h}, ${M[S.m+1].x.toLowerCase().replace('martín','Martín')}</button>`:`<button class="pri" data-a="paso" data-x="0">Volver a empezar el día</button>`;
+const sig=()=>S.m<5?`<button class="pri" data-a="paso" data-x="${S.m+1}">Siguiente: ${M[S.m+1].h}, ${M[S.m+1].x.toLowerCase().replace('martín','Martín')}</button>`:`<button class="pri" data-a="paso" data-x="0">Volver a empezar el día</button>`;
 
 function encargado(){
   const p=pend(),w=wk(S.w);let x;
@@ -243,7 +251,7 @@ function filas(list,due){return`<div class="fila e"><span></span>${eje()}<span><
   return`<div class="fila"><div><b>${esc(w.n)}</b><br><span class="sm mut">${due&&w.e==='S'?E.S:esc(w.p)}</span></div>${pista(c.g)}<div class="h">${hm(c.m)}${c.x?`<small>${hm(c.x)} extra</small>`:''}</div><div class="est">${e}</div></div>`}).join('')}
 function reg(){const R=[];
   for(const w of W()){if(!AS[w.id])continue;
-    D.forEach((d,i)=>{if(i<4){const h=HI[w.id]?.[i];if(h!==undefined)R.push({i,w,o:AS[w.id],f:true,x:h});else{const o=w.id==='martin'&&i===2?'N':AS[w.id];R.push({i,w,o,m:w.id==='martin'&&i===2?540:480})}}
+    D.forEach((d,i)=>{if(i<4){const h=HI[w.id]?.[i];if(h!==undefined)R.push({i,w,o:AS[w.id],f:true,x:h||S.hi[w.id+i]?.x||''});else{const o=w.id==='martin'&&i===2?'N':AS[w.id];R.push({i,w,o,m:w.id==='martin'&&i===2?540:480})}}
       else{const c=calc(w.id,true);if(!c.l.length)R.push({i,w,o:AS[w.id],f:S.t>=LIM,pl:S.t<LIM,x:mot(w.id,true)?.x||''});else R.push({i,w,o:[...new Set(c.l.map(e=>e.o))].join(''),m:c.m,c,hoy:true})}})}
   return R.sort((a,b)=>b.i-a.i)}
 const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -259,12 +267,12 @@ function constructora(){
   if(S.d==='consultar')return tabs+`<h2 style="margin-bottom:16px">Consultar la semana</h2><div class="fil"><label for="qn">Persona<input id="qn" type="search" data-q="n" value="${esc(S.q.n)}" placeholder="Escribe un nombre" autocomplete="off"></label><label for="qo">Obra<select id="qo" data-q="o"><option value="">Todas</option>${Object.keys(O).map(k=>`<option value="${k}" ${S.q.o===k?'selected':''}>${O[k]}</option>`).join('')}</select></label><label for="qd">Día<select id="qd" data-q="d"><option value="">Toda la semana</option>${D.map((d,i)=>`<option value="${i}" ${S.q.d===String(i)?'selected':''}>${d} ${11+i}${i===4?' (hoy)':''}</option>`).join('')}</select></label><label class="ck" for="qf"><input id="qf" type="checkbox" data-q="f" ${S.q.f?'checked':''}>Solo faltas</label></div><div id="res" aria-live="polite">${resul()}</div><div class="sig">${sig()}</div>`;
   if(S.d==='faltas'){const te=S.t<LIM,L=['T','N'].map(o=>({o,a:aus(o,true),n:asg(o)})),n=L[0].a.length+L[1].a.length,sm=L.flatMap(l=>l.a).filter(w=>!mot(w.id,true)).length;
     return tabs+`<div class="tot"><b>${n}</b><p><strong>${te?(n===1?'persona por llegar':'personas por llegar'):(n===1?'persona faltó hoy':'personas faltaron hoy')}</strong>, de ${L[0].n+L[1].n} registradas<br>${te?'Desde las 8:15 cuentan como falta.':sm?`${sm} sin motivo`:n?'Todas tienen motivo':'Todos llegaron'}</p></div>
-    <div class="falt">${L.map(({o,a,n})=>`<section class="fo"><header class="${o}"><h3>${O[o]}</h3><div style="text-align:right"><b>${a.length}</b> de ${n}</div></header><div class="in">${a.map(w=>{const m=mot(w.id,true);return`<div class="per"><div><b>${esc(w.n)}</b><br><span class="sm mut">${w.e==='S'?E.S:esc(w.p)}</span></div>${te?'':`<div style="text-align:right"><span class="chip ${m?'':'w'}" style="white-space:normal">${m?esc(m.x):'Sin motivo'}</span>${m?`<br><span class="sm mut">Anotado ${hm(m.t)}</span>`:''}</div>`}</div>`}).join('')||'<p style="padding-block:12px">No falta nadie.</p>'}</div></section>`).join('')}</div>
+    <div class="falt">${L.map(({o,a,n})=>`<section class="fo"><header class="${o}"><h3>${O[o]}</h3><div style="text-align:right"><b>${a.length}</b> de ${n}</div></header><div class="in">${a.map(w=>{const m=mot(w.id,true);return`<div class="per"><div><b>${esc(w.n)}</b><br><span class="sm mut">${w.e==='S'?E.S:esc(w.p)}</span></div>${te?'':`<div style="text-align:right"><span class="chip ${m?'':'w'}" style="white-space:normal">${m?esc(m.x):'Sin motivo'}</span>${m?`<br><span class="sm mut">Anotado ${hm(m.t)}${m.of?', oficina':''}</span>`:''}</div>`}</div>`}).join('')||'<p style="padding-block:12px">No falta nadie.</p>'}</div></section>`).join('')}</div>
     ${S.on?'':'<div class="avi" style="margin-top:16px">Nave Poniente no tiene señal desde las 12:35. Lo que registren allá aparecerá al reconectarse.</div>'}
     <p class="sm mut" style="margin-top:14px">Quien se registra en otra obra no cuenta como falta.</p>${ajus()}<div class="sig">${sig()}</div>`}
   const t={T:{m:0,s:0,c:0,p:0},N:{m:0,s:0,c:0,p:0}};
   for(const w of W()){const c=calc(w.id,true);if(c.en&&!c.falta)t[c.en].p++;for(const s of c.g){if(s.dud)continue;const d=s.b-s.a;t[s.o][w.e==='C'?'m':'s']+=d;t[s.o].c+=(d+s.x)/60*w.c}}
-  return tabs+`<div class="enc"><div><h2>Horas y costo de hoy</h2><p class="mut">Viernes 15 de enero, ${hm(S.t)}</p></div><button class="lin" data-a="rep" data-x="martin">Ver reporte de Martín</button></div>
+  return tabs+`<div class="enc"><div><h2>Horas y costo de hoy</h2><p class="mut">Viernes 15 de enero, ${hm(S.t)}</p></div><button class="lin" data-a="rep" data-x="martin">Reporte de Martín</button></div>
   ${S.on?'':`<div class="avi" style="margin-bottom:16px">Nave Poniente no tiene señal desde las 12:35. Lo que registren allá aparecerá al reconectarse.</div>`}
   <div class="obras">${['T','N'].map(o=>`<div class="ob ${o}"><h3>${O[o]}</h3><div><b>${hm(t[o].m)}</b>horas propias</div><div><b>${hm(t[o].s)}</b>del subcontratista</div><div><b>${mx(t[o].c)}</b>mano de obra propia</div><p>${t[o].p} ${t[o].p===1?'persona':'personas'} en obra ahora</p></div>`).join('')}</div>
   <h3 style="margin-bottom:8px">Quién trabajó, dónde y cuánto</h3>${filas(W().filter(w=>calc(w.id,true).l.length),true)}
@@ -279,22 +287,39 @@ function subcontratista(){
 function abrir(h){$('dlg').innerHTML=`<div>${h}</div>`;if(!$('dlg').open)$('dlg').showModal()}
 const cer='<button type="button" class="lin" data-a="cerrar">Cerrar</button>';
 function hist(id){const c=calc(id,true),w=wk(id);abrir(`<h2>Rastro de ${esc(w.n)}</h2><table><tr><th>Hora</th><th>Registro</th><th>Cómo quedó</th></tr>${c.l.map(e=>`<tr><td>${hm(e.t)}</td><td>${K[e.k]}<br><span class="sm mut">${O[e.o]}</span></td><td>${e.corr?`Agregado por la oficina a las ${hm(e.corr.t)}<br><span class="sm">Motivo: ${esc(e.corr.x)}</span>`:e.off?'Sin señal, hora original':'Con señal'}</td></tr>`).join('')}${c.corr?'<tr><td>18:20</td><td>Falta salida</td><td>Detectada por el sistema</td></tr>':''}</table>${c.corr?'<p>La falta de salida sigue visible. La corrección se agregó; no reemplazó nada.</p>':''}${id==='martin'&&S.ac&&!S.ac.ok?`<div class="avi">Martín escribió: «${esc(S.ac.x)}»</div>`:''}<div class="fin">${cer}</div>`)}
-let fmt='PDF';
-function rep(){const c=calc('martin',true),R=c.g.filter(s=>!s.vivo).map(s=>({obra:O[s.o],inicio:hh(s.a),fin:hh(s.b),ordinarias:hh(s.b-s.a-s.x),extra:hh(s.x)}));
-  const j={patron:E.C,rfc:'RFC-DE-EJEMPLO',trabajador:'Martín Solís',curp:'CURP-DE-EJEMPLO',puesto:'Albañil',fecha:'2027-01-15',tramos:R,descansos:c.l.some(e=>e.k==='fin')?[{inicio:'14:00',fin:'15:00'}]:[],incidencias:c.cam?['Cambio de obra 12:40'+(S.tr?', traslado confirmado':', traslado por revisar')]:[],aceptacion:S.ac?(S.ac.ok?'Aceptada':'Con aclaración'):'Pendiente'};
-  const cs=v=>/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;
-  const pdf=`<dl><dt>Patrón</dt><dd>${j.patron}</dd><dt>RFC</dt><dd>${j.rfc}</dd><dt>Trabajador</dt><dd>${j.trabajador}</dd><dt>CURP</dt><dd>${j.curp}</dd><dt>Puesto</dt><dd>${j.puesto}</dd><dt>Fecha</dt><dd>15 de enero de 2027</dd></dl><table><tr><th>Obra</th><th>Inicio</th><th>Fin</th><th>Ordinarias</th><th>Extra</th></tr>${R.map(r=>`<tr><td>${r.obra}</td><td>${r.inicio}</td><td>${r.fin}</td><td>${r.ordinarias}</td><td>${r.extra}</td></tr>`).join('')}<tr><th>Total</th><td></td><td></td><th>${hh(R.length?R.reduce((a,_,i)=>a+c.g[i].b-c.g[i].a-c.g[i].x,0):0)}</th><th>${hh(R.reduce((a,_,i)=>a+c.g[i].x,0))}</th></tr></table><dl><dt>Descansos</dt><dd>${j.descansos.map(d=>d.inicio+' a '+d.fin).join()||'Ninguno'}</dd><dt>Incidencias</dt><dd>${j.incidencias.join()||'Ninguna'}</dd><dt>Semana</dt><dd>${j.aceptacion}</dd></dl>`;
-  const csv=['trabajador,curp,puesto,fecha,obra,inicio,fin,ordinarias,extra',...R.map(r=>[j.trabajador,j.curp,j.puesto,j.fecha,r.obra,r.inicio,r.fin,r.ordinarias,r.extra].map(cs).join())].join('\n');
-  abrir(`<h2>Reporte de jornada</h2><div class="seg">${['PDF','CSV','JSON'].map(f=>`<button data-a="fmt" data-x="${f}" aria-pressed="${f===fmt}">${f}</button>`).join('')}</div>${fmt==='PDF'?pdf:`<pre>${esc(fmt==='CSV'?csv:JSON.stringify(j,null,2))}</pre>`}<p class="sm mut">Vista previa. En la versión real se descarga en los tres formatos.</p><div class="fin">${cer}</div>`)}
+// reporte de jornada: campos de la disposición cuarta
+const curp=w=>S.cu[w.id]||(w.id==='rosa'?'':'CURP-DE-EJEMPLO'),propios=()=>W().filter(w=>w.e==='C');
+function filaRep(x){const f={fecha:`2027-01-${11+x.i}`,obra:[...x.o].map(o=>O[o]).join(' y '),inicio:'',fin:'',ordinarias:'',extra:'',descanso:'',incidencia:''};
+  if(x.pl)return{...f,incidencia:'Por llegar'};
+  if(x.f)return{...f,incidencia:x.x?'Falta: '+x.x:'Falta sin motivo'};
+  if(!x.hoy)return{...f,inicio:'07:00',fin:hh(480+x.m),ordinarias:'08:00',extra:hh(x.m-480),descanso:'13:00 a 14:00'};
+  const c=x.c,l=c.l,a=l.find(e=>e.k==='desc'),b=l.find(e=>e.k==='fin'),u=l.at(-1),cb=l.find(e=>e.k==='cambio'),ya=u.k==='salida',n=[];
+  if(cb)n.push('Cambio de obra '+hh(cb.t));if(c.corr)n.push('Salida agregada por la oficina: '+c.corr.corr.x);if(!ya)n.push(c.falta?'Falta registro de salida':'Jornada en curso');
+  return{...f,inicio:hh(l[0].t),fin:ya?hh(u.t):'',ordinarias:ya?hh(c.m-c.x):'',extra:ya?hh(c.x):'',descanso:a?hh(a.t)+(b?' a '+hh(b.t):''):'',incidencia:n.join('; ')}}
+function datos(){const R=reg().filter(x=>S.rp.p==='sem'||x.i===4).sort((a,b)=>a.i-b.i);
+  return propios().filter(w=>!S.rp.w||w.id===S.rp.w).map(w=>({w,raw:R.filter(x=>x.w.id===w.id)})).map(({w,raw})=>({w,raw,filas:raw.map(filaRep)}))}
+function pendientes(D0){const P=[];for(const{w,raw}of D0){if(!curp(w))P.push({w,t:'Falta su CURP',a:'curp',b:'Completar'});
+  for(const x of raw){const d=`${D[x.i].toLowerCase()} ${11+x.i}`;if(x.f&&!x.x)P.push({w,t:`Faltó el ${d} y no tiene motivo`,a:'motof',b:'Poner motivo',i:x.i});if(x.c?.falta)P.push({w,t:`No registró su salida el ${d}`,a:'corr',b:'Corregir'})}}return P}
+function salida(D0){const f=S.rp.f,base=w=>({patron:E.C,rfc:'RFC-DE-EJEMPLO',trabajador:w.n,curp:curp(w)||'FALTA',puesto:w.p,emitido_por:'Oficina de ejemplo',emitido:'2027-01-15 '+hh(S.t)});
+  if(f==='JSON')return`<pre tabindex="0">${esc(JSON.stringify(D0.map(({w,filas})=>({...base(w),registros:filas})),null,2))}</pre>`;
+  if(f==='CSV'){const q=v=>/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v,R=D0.flatMap(({w,filas})=>filas.map(x=>({...base(w),...x})));return`<pre tabindex="0">${esc(R.length?[Object.keys(R[0]).join(),...R.map(x=>Object.values(x).map(q).join())].join('\n'):'')}</pre>`}
+  return`<div class="hoja"><h3>Registro de jornada laboral</h3><p class="sm">${E.C}. RFC: RFC-DE-EJEMPLO. ${S.rp.p==='sem'?'Del 11 al 15 de enero de 2027':'15 de enero de 2027'}<br>Emitido por: Oficina de ejemplo, 15 de enero de 2027, ${hm(S.t)}</p>${D0.map(({w,filas})=>`<h4>${esc(w.n)}</h4><p class="sm">CURP: ${curp(w)?esc(curp(w)):'<b>falta</b>'}. Puesto: ${esc(w.p)}</p><div class="scroll" tabindex="0"><table><tr><th>Fecha</th><th>Obra</th><th>Inicio</th><th>Fin</th><th>Ordin.</th><th>Extra</th><th>Descanso</th><th>Incidencia</th></tr>${filas.map(x=>`<tr>${[x.fecha.slice(8)+' ene',x.obra,x.inicio,x.fin,x.ordinarias,x.extra,x.descanso,x.incidencia].map(v=>`<td>${esc(v)||'–'}</td>`).join('')}</tr>`).join('')}</table></div>`).join('')}</div>`}
+function oficina(){const D0=datos(),P=pendientes(D0),rp=S.rp;
+  return`<h2>Reporte de jornada para la autoridad</h2><p class="mut" style="margin:4px 0 18px">Para quien lleva la contabilidad o la parte legal. Elige, revisa y exporta.</p>
+  <div class="fil f2"><label for="rw">Quién<select id="rw" data-r="w"><option value="">Todo el personal propio</option>${propios().map(w=>`<option value="${esc(w.id)}" ${rp.w===w.id?'selected':''}>${esc(w.n)}</option>`).join('')}</select></label><label for="rp">Periodo<select id="rp" data-r="p"><option value="sem">Semana del 11 al 15 de enero</option><option value="hoy" ${rp.p==='hoy'?'selected':''}>Solo hoy, 15 de enero</option></select></label></div>
+  <section class="rev ${P.length?'':'ok'}"><h3>${P.length?`${P.length} ${P.length===1?'dato por completar':'datos por completar'}`:'Sin datos pendientes'}</h3>${P.length?P.map(p=>`<div class="per"><div><b>${esc(p.w.n)}</b><br>${p.t}</div><button data-a="${p.a}" data-x="${esc(p.w.id)}${p.a==='motof'?'|'+p.i:''}" aria-label="${p.b}: ${esc(p.w.n)}, ${p.t}">${p.b}</button></div>`).join('')+'<p class="sm">Puedes exportar aun así. Lo que falte sale marcado, nunca inventado.</p>':'<p>El reporte trae los datos que pide la disposición cuarta.</p>'}</section>
+  <div class="enc" style="margin:30px 0 12px"><h3>Así sale el reporte</h3><div class="seg" style="width:min(100%,330px)">${['PDF','CSV','JSON'].map(f=>`<button data-a="fmt" data-x="${f}" aria-pressed="${f===rp.f}">${f}</button>`).join('')}</div></div>${salida(D0)}
+  <p class="sm mut" style="margin-top:10px">Vista previa: en la versión real se descarga. La regla pide poder exportar en PDF y además en JSON o CSV. Cada empresa exporta a su propia gente; los subcontratistas generan el suyo.</p>
+  <section style="margin-top:32px"><h3>El reporte no basta para estar en regla</h3><p style="margin:6px 0 8px">Marca lo que ya revisaste con tu abogado:</p>${[['c','Contratos o reglamento adaptados al registro electrónico'],['k','Toda la gente capacitada para registrar y consultar'],['r','Registros guardados: el último año y uno más después de la baja']].map(([k,t])=>`<label class="ck2" for="ch${k}" style="display:flex;font-weight:500"><input type="checkbox" id="ch${k}" data-ch="${k}" ${S.ch[k]?'checked':''}>${t}</label>`).join('')}</section><div class="sig">${sig()}</div>`}
 function pinta(foco){
   $('pasos').innerHTML=M.map((m,i)=>`<button data-a="paso" data-x="${i}" ${i===S.m?'aria-current="step"':''}><b>${m.h}</b>${m.x}</button>`).join('');
-  $('nav').innerHTML=Object.keys(V).map((k,i)=>`<button data-a="vista" data-x="${k}" aria-pressed="${k===S.v}" ${i>1?'class="otra"':''}>${V[k]}</button>`).join('');
-  $('v').innerHTML={encargado,trabajador,constructora,subcontratista}[S.v]();
+  $('nav').innerHTML=Object.keys(V).map((k,i)=>`<button data-a="vista" data-x="${k}" aria-pressed="${k===S.v}" ${i>2?'class="otra"':''}>${V[k]}</button>`).join('');
+  $('v').innerHTML={encargado,trabajador,constructora,oficina,subcontratista}[S.v]();
   if(foco)document.querySelector(foco)?.focus({preventScroll:true});
 }
-function paso(i,ini){const m=M[i];Object.assign(S,{m:i,v:m.v,t:m.t,o:m.o,on:m.on,ph:'lista',w:'martin',pin:'',tw:'semana',msg:'',d:m.d||S.d});
+function paso(i,ini){const m=M[i];Object.assign(S,{m:i,v:m.v,t:m.t,o:m.o,on:m.on,ph:'lista',w:'martin',pin:'',tw:'semana',msg:'',d:m.d||S.d});if(i===5)S.rp={w:'',p:'sem',f:'PDF'};
   S.c=S.c.filter(e=>e.w!=='martin'&&e.t<m.t).concat(G.filter(e=>e.t<m.t));
-  if(i<2)S.mo={};else if(!S.mo.saul)S.mo.saul={x:'Permiso',t:510};
+  if(i<2){S.mo={};S.hi={};S.cu={}}else if(!S.mo.saul)S.mo.saul={x:'Permiso',t:510};
   if(i<4){S.ac=null;S.tr=false;S.c=S.c.filter(e=>!e.corr)}
   pinta(ini?'':`#pasos [data-x="${i}"]`);
   const p=$('pasos'),b=p.children[i];p.scrollTo({left:b.offsetLeft-p.offsetLeft-16});
@@ -312,11 +337,16 @@ const A={
   tras:()=>abrir(`<h2>Traslado de Martín</h2><p>Estuvo registrado en Torre Mirador desde las 7:00 y volvió a registrarse en Nave Poniente a las 12:40. El camino quedó dentro del tiempo de Torre Mirador.</p><p>Confírmalo si el traslado fue por trabajo. La decisión queda en el rastro.</p><div class="fin"><button class="pri" data-a="trasok">Confirmar traslado</button>${cer}</div>`),
   trasok:()=>{S.tr=true;$('dlg').close();pinta()},
   corr:x=>abrir(`<h2>Agregar salida de ${esc(wk(x).n)}</h2><p>Su último registro es de las ${hm(calc(x,true).l.at(-1).t)}. El original no se modifica.</p><form id="fcorr" data-w="${esc(x)}" style="display:grid;gap:12px"><label for="ch">Hora de salida<input id="ch" type="time" value="17:30" required></label><label for="cm">Motivo<input id="cm" required maxlength="120" value="Olvidó registrar su salida; lo confirmó el encargado"></label><p class="avi" id="cerr" hidden></p><div class="fin"><button class="pri">Guardar corrección</button>${cer}</div></form>`),
-  hist,rep,fmt:x=>{fmt=x;rep();document.querySelector(`#dlg [data-x=${x}]`).focus()},cerrar:()=>$('dlg').close()};
+  hist,rep:x=>{S.rp={w:x,p:'hoy',f:'PDF'};A.vista('oficina');scrollTo({top:0})},fmt:x=>{S.rp.f=x;pinta(`[data-a=fmt][data-x=${x}]`)},
+  curp:x=>abrir(`<h2>CURP de ${esc(wk(x).n)}</h2><form id="fcu" data-w="${esc(x)}" style="display:grid;gap:12px"><label for="cu">CURP, 18 caracteres<input id="cu" maxlength="18" required autocomplete="off" value="AAAA010101MDFAAA09" style="text-transform:uppercase"></label><p class="sm mut">Es una clave inventada. No escribas la de una persona real.</p><p class="avi" id="cuer" hidden></p><div class="fin"><button class="pri">Guardar CURP</button>${cer}</div></form>`),
+  motof:x=>{const[w,i]=x.split('|');abrir(`<h2>¿Por qué faltó ${esc(wk(w).n)} el ${D[i].toLowerCase()}?</h2><form id="fmo" data-w="${esc(w)}" data-i="${i}" style="display:grid;gap:12px"><label for="mo">Motivo<select id="mo">${MO.map(m=>`<option>${m}</option>`).join('')}</select></label><p class="sm mut">Confírmalo antes con el encargado. Queda anotado que lo puso la oficina.</p><div class="fin"><button class="pri">Guardar motivo</button>${cer}</div></form>`)},
+  cerrar:()=>$('dlg').close()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.x)});
-document.addEventListener('change',e=>{const c=e.target.dataset.c;if(c==='obra'){S.o=e.target.value;pinta('#obra')}if(c==='quien'){S.w=e.target.value;pinta('#quien')}});
+document.addEventListener('change',e=>{const d=e.target.dataset;if(d.r){S.rp[d.r]=e.target.value;return pinta('#'+e.target.id)}if(d.ch){S.ch[d.ch]=e.target.checked;return}const c=e.target.dataset.c;if(c==='obra'){S.o=e.target.value;pinta('#obra')}if(c==='quien'){S.w=e.target.value;pinta('#quien')}});
 document.addEventListener('input',e=>{const k=e.target.dataset.q;if(k){S.q[k]=k==='f'?e.target.checked:e.target.value;$('res').innerHTML=resul()}});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+  if(f.id==='fcu'){const v=$('cu').value.trim().toUpperCase();if(!/^[A-Z]{4}\d{6}[HMX][A-Z]{5}[A-Z0-9]\d$/.test(v)){$('cuer').hidden=false;$('cuer').textContent='Revisa la CURP: no tiene el formato correcto.';return}S.cu[f.dataset.w]=v;$('dlg').close();pinta()}
+  if(f.id==='fmo'){const w=f.dataset.w,i=+f.dataset.i,m={x:$('mo').value,t:S.t,of:true};if(i===4)S.mo[w]=m;else S.hi[w+i]=m;$('dlg').close();pinta()}
   if(f.id==='faj'){S.av={on:$('jo').checked,t:+$('jh').value,cero:$('jc').checked};hora();if(S.m===2)S.t=S.av.t;$('dlg').close();pinta('[data-a=aj]')}
   if(f.id==='fmot'){const x=$('otro').value.trim();if(x)A.pon(x)}
   if(f.id==='facl'){const x=$('acl').value.trim();if(x){S.ac={x};S.tw='semana';pinta()}}
@@ -327,7 +357,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
 });
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(V[h]&&h!==S.v){S.v=h;pinta()}});
 const hot=self.claude?.hot;hot?.snapshot?.(()=>S);
-const start=d=>{const h=location.hash.slice(1);if(d&&d.ver===3){S={...S,...d};hora();return pinta()}paso(h==='encargado'?0:h&&V[h]&&h!=='constructora'?4:2,true);if(V[h]&&h!==S.v){S.v=h;pinta()}};
+const start=d=>{const h=location.hash.slice(1);if(d&&d.ver===4){S={...S,...d};hora();return pinta()}paso(h==='encargado'?0:h==='oficina'?5:h&&V[h]&&h!=='constructora'?4:2,true);if(V[h]&&h!==S.v){S.v=h;pinta()}};
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>

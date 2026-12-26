@@ -1,6 +1,6 @@
 # Características del MVP
 
-> Borrador v0.3, 26 de diciembre de 2026. **Todavía no se construye.**
+> Borrador v0.4, 26 de diciembre de 2026. **Todavía no se construye.**
 > Se basa en los [requisitos](requisitos-producto.md), los [competidores](competidores.md) y las [disposiciones del DOF](fuentes/dof-2026-12-16-disposiciones-registro-jornada.md). Si hay diferencia de alcance con los requisitos, manda este documento.
 > Se toman ideas de funciones comunes en el mercado, no el diseño, los textos ni el código de nadie.
 
@@ -44,6 +44,7 @@ La pantalla con la que abre el dueño responde una sola pregunta: **¿cuántas p
 | Administrador de la constructora | Obras, trabajadores, subcontratistas y reportes | Web |
 | Encargado de obra | Registra entradas y salidas | Celular Android |
 | Trabajador | Checa con QR y PIN; consulta, acepta y pide aclaraciones | Celular del encargado o liga personal |
+| Oficina: contador, abogado o recursos humanos | Completa lo que falte y exporta el reporte para la autoridad | Web |
 | Subcontratista | Da de alta a su gente y ve sus propios registros | Web, sin costo |
 
 ## Funciones
@@ -98,7 +99,21 @@ Por definir: hora límite por obra, días de descanso de cada trabajador y si la
 - F23. Aceptación semanal del trabajador, o inconformidad.
 - F24. Constancia de aviso de privacidad, cláusula aceptada y capacitación.
 - F25. Reporte por trabajador y periodo en **PDF, CSV y JSON**, con todos los datos que pide la disposición 4ª.
+  - Patrón: nombre o razón social, y RFC o registro patronal.
+  - Trabajador: nombre, CURP, y puesto o categoría.
+  - Por jornada: fecha, inicio, fin, horas ordinarias, horas extra, incidencias y, en su caso, descansos.
+  - Quién lo emitió y cuándo, para la autenticidad que pide la disposición 9ª.
 - F26. Conservación: último año y un año después de la baja, como mínimo.
+
+- F41. **Pantalla de oficina:** elegir trabajador o todos, elegir periodo, revisar y exportar.
+- F42. **Revisión antes de exportar:** lista lo que falta (CURP, puesto, salida sin registrar, falta sin motivo) con un botón para resolverlo ahí mismo.
+- F43. **Se puede exportar con pendientes.** Salen marcados; el sistema nunca rellena ni inventa datos.
+- F44. Toda corrección de la oficina deja el dato original, quién la hizo, cuándo y por qué.
+- F45. Acceso propio para el contador o abogado externo, que la empresa puede quitar. Es de los pocos roles que ven la CURP; el encargado no la ve. Queda registro de cada exportación.
+- F46. Recordatorio de lo que no resuelve el reporte: contratos adaptados, capacitación y conservación de registros.
+- F47. Cada patrón exporta solo a su propia gente.
+
+Por validar con un abogado: si las faltas deben ir en el reporte o basta con las incidencias justificadas, y si se entrega un renglón por jornada o uno por tramo de obra. La disposición no fija un diseño.
 
 ### 6. Subcontratistas
 - F27. La constructora invita a un subcontratista a una obra; este da de alta a su gente sin costo.
@@ -123,6 +138,7 @@ Nómina, conexión con IMSS o REPSE, NOM-151, reconocimiento facial, NFC, WhatsA
 9. El dueño sabe cuántos faltaron y cuántos no tienen motivo en menos de 10 segundos, sin ayuda *(meta por confirmar)*.
 10. Una falta anotada sin señal llega después con su hora original.
 11. El aviso llega a la hora elegida, una sola vez, y advierte si falta información de una obra.
+12. La oficina exporta una semana sin ayuda, y un contador o abogado laboral confirma que el archivo sirve para una inspección.
 
 ## Piloto
 
