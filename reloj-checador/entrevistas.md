@@ -33,6 +33,12 @@ Apertura: *"Me quedé pensando en lo que me contaste de la gente que cambia de o
 9. ¿Cuál fue el último software que compraste para la empresa? ¿Quién lo eligió y cuánto pagas?
 10. Si esto quedara resuelto, ¿qué más te seguiría preocupando de la regla?
 
+**Subcontratistas** (hipótesis: la constructora paga y sus subcontratistas entran gratis)
+
+11. ¿Cómo sabes hoy quién de tus subcontratistas está en cada obra?
+12. ¿Alguna vez has tenido que responder por un trabajador de un subcontratista? ¿Qué pasó?
+13. Si les pidieras registrarse en un sistema para poder entrar a la obra, ¿lo harían? *(clave: decide si el modelo de red es viable)*
+
 **Pedirle al final**
 - Hablar con quien lleva la nómina y con un residente de obra.
 - Visitar una obra a la hora de entrada.
@@ -60,6 +66,8 @@ Apertura: *"Me quedé pensando en lo que me contaste de la gente que cambia de o
 - el dueño confirma que pasa seguido y le cuesta tiempo o dinero;
 - acepta una prueba en dos obras;
 - otras 2 o 3 constructoras cuentan el mismo problema sin que se les sugiera.
+
+**Apostar por el modelo de red si** la constructora puede exigir a sus subcontratistas que se registren. Si no puede, el producto sería útil, pero fácil de reemplazar.
 
 **Agregar el módulo de aguacate si** al menos 2 de 3 exportadoras tienen problemas para comprobar el IMSS de sus proveedores y aceptarían una prueba pagada.
 
