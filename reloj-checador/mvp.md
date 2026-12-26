@@ -1,0 +1,125 @@
+# Características del MVP
+
+> Borrador v0.1, 26 de diciembre de 2026. **Todavía no se construye.**
+> Se basa en los [requisitos](requisitos-producto.md), los [competidores](competidores.md) y las [disposiciones del DOF](fuentes/dof-2026-12-16-disposiciones-registro-jornada.md). Si hay diferencia de alcance con los requisitos, manda este documento.
+> Se toman ideas de funciones comunes en el mercado, no el diseño, los textos ni el código de nadie.
+
+## Qué es, en una frase
+
+Un registro de jornada para constructoras que **sigue al trabajador entre obras, funciona sin señal e incluye a la gente de los subcontratistas**.
+
+## Qué se toma de cada competidor
+
+| Ventaja observada | Quién la anuncia | Decisión |
+|---|---|---|
+| El encargado registra a la cuadrilla con su celular | Obra Clock, Journix, Checador.mx | **MVP** |
+| Foto de evidencia al checar | Obra Clock | **MVP**, sin reconocimiento facial |
+| Uso sin señal | Journix, Checador.mx, Obra Clock, NeoCheck, Worky | **MVP** |
+| Checada ligada a la obra y ubicación | Journix, NeoCheck, WhatsTime | **MVP** |
+| Horas y costo por obra | CANTERA, Worky, Obra Clock | **MVP**, versión sencilla |
+| Bitácora inalterable con hash | Journix, Chekko, Checador.mx | **MVP** |
+| Aceptación del trabajador | Journix | **MVP** |
+| Reporte verificable por persona y periodo | Chekko | **MVP**, en PDF, CSV y JSON |
+| QR y PIN | Chekko | **MVP**, con QR personal |
+| El contratista no paga | Twind | **MVP** |
+| Prueba gratis | Checador.mx, Journix | **Piloto**, limitada a una obra |
+| Exportación a nómina (CONTPAQi, NOI) | Journix | Después; el MVP entrega un CSV |
+| Validación de IMSS y REPSE | Twind, Verifty | Después |
+| Sello NOM-151 | Worky | Después |
+| Presupuesto y nómina completa | CANTERA, Worky | **No**: es otro producto |
+| Reconocimiento facial y NFC | Checador.mx, CANTERA | **No** por ahora: datos sensibles o equipo extra |
+| Checar por WhatsApp | WhatsTime | **No**: requiere que cada trabajador tenga celular y señal |
+| Usuarios ilimitados gratis | Jibble | **No**: costo de soporte sin ingreso |
+
+**Diferenciador:** la jornada de los subcontratistas en el mismo sistema, con una identidad por trabajador que sirve en cualquier obra. No se encontró en ningún competidor. **Falta validar que alguien lo necesite y pueda exigirlo.**
+
+## Usuarios
+
+| Rol | Qué hace | Dónde |
+|---|---|---|
+| Administrador de la constructora | Obras, trabajadores, subcontratistas y reportes | Web |
+| Encargado de obra | Registra entradas y salidas | Celular Android |
+| Trabajador | Checa con QR y PIN; consulta, acepta y pide aclaraciones | Celular del encargado o liga personal |
+| Subcontratista | Da de alta a su gente y ve sus propios registros | Web, sin costo |
+
+## Funciones
+
+### 1. Altas
+- F1. Empresa con razón social y RFC o registro patronal.
+- F2. Obras con nombre, ubicación y encargados.
+- F3. Trabajadores con nombre, CURP, puesto, patrón y si están obligados o exceptuados. Carga individual o por archivo.
+- F4. QR personal digital, con opción de imprimir. La impresión la paga el cliente.
+- F5. Reposición de QR y PIN; el QR anterior se cancela.
+
+### 2. Checar en obra
+- F6. El encargado elige la obra, escanea el QR, el trabajador escribe su PIN y se toma una foto. **La hora la pone el sistema.**
+- F7. Entrada, salida e inicio y fin de descanso.
+- F8. Si alguien olvida su QR, se busca por nombre y se registra con PIN y foto. Queda marcado.
+- F9. Cualquier trabajador vigente puede checar en cualquier obra autorizada, aunque no estuviera en la lista del día.
+- F10. **Cambio de obra:** checar en otra obra cierra el tramo anterior y abre uno nuevo. El traslado queda señalado para revisión.
+- F11. Ubicación solo al momento de checar, nunca continua.
+
+### 3. Sin señal
+- F12. El celular guarda los registros cifrados y los envía al volver la señal, con su hora original.
+- F13. Se registra la diferencia entre la hora del celular y la del servidor; si es anormal, se marca.
+- F14. Si dos celulares sin señal generan registros que chocan, **no se borra ninguno**: se crea una incidencia.
+- F15. El encargado ve cuántos registros faltan por enviar.
+
+### 4. Cálculo
+- F16. Horas ordinarias y extraordinarias por día y semana, con los topes de cada año.
+- F17. **Las horas de varias obras se suman si el patrón es el mismo.** Con patrones distintos, no.
+- F18. Avisos antes de rebasar los topes.
+- F19. Horas por obra y costo estimado, con el costo por hora que capture la empresa. No es cálculo de nómina.
+
+### 5. Evidencia para el DOF
+- F20. Nada se borra ni se edita: cada corrección es un registro nuevo con autor, fecha y motivo. Los registros llevan hash encadenado.
+- F21. Incidencias: olvido, falla, falta justificada, vacaciones, incapacidad y comisión.
+- F22. Liga personal para que el trabajador vea sus registros y pida aclaraciones. Se indica si está dentro de los 15 días; fuera de plazo se recibe, marcada como tal.
+- F23. Aceptación semanal del trabajador, o inconformidad.
+- F24. Constancia de aviso de privacidad, cláusula aceptada y capacitación.
+- F25. Reporte por trabajador y periodo en **PDF, CSV y JSON**, con todos los datos que pide la disposición 4ª.
+- F26. Conservación: último año y un año después de la baja, como mínimo.
+
+### 6. Subcontratistas
+- F27. La constructora invita a un subcontratista a una obra; este da de alta a su gente sin costo.
+- F28. Cada patrón es dueño de sus registros y genera sus propios reportes.
+- F29. La constructora ve quién está en su obra y sus horas ahí. **No ve** CURP, sueldo, costos ni otras obras del subcontratista.
+- F30. Lista de quién está en la obra en este momento, propios y subcontratados.
+
+## Fuera del MVP
+
+Nómina, conexión con IMSS o REPSE, NOM-151, reconocimiento facial, NFC, WhatsApp, iPhone para encargados, módulo de aguacate y venta automática en línea. Las primeras ventas serían por videollamada.
+
+## Pruebas que debe pasar
+
+1. Un trabajador va de la obra A a la B el mismo día, sin señal, y termina con horas extra: las horas se suman y se reparten bien por obra.
+2. Dos encargados sin señal registran a la misma persona: no se pierde nada y aparece una incidencia.
+3. Se cambia la hora del celular: queda marcado.
+4. Se corrige un registro: el original sigue visible y se sabe quién corrigió.
+5. Alguien intenta editar la base directamente: la verificación del hash lo detecta.
+6. Un trabajador de subcontratista checa en obra: su patrón ve todo; la constructora solo lo permitido.
+7. El reporte se compara contra la disposición 4ª sin que falte ningún dato.
+8. Una cuadrilla de 30 personas entra en menos de 10 minutos *(meta por confirmar en obra)*.
+
+## Piloto
+
+Dos obras del contacto entre las que se mueva gente y, si se puede, un subcontratista. **Dos semanas en paralelo con su registro actual**, sin sustituirlo.
+
+Éxito *(metas iniciales, por ajustar)*:
+- al menos 95 % de las entradas y salidas quedan registradas;
+- las horas coinciden con su registro, o la diferencia se explica;
+- la constructora acepta pagar al terminar.
+
+## Condiciones antes de construir
+
+- [ ] El dueño confirma que el cambio de obra le cuesta tiempo o dinero.
+- [ ] Puede exigir el registro a sus subcontratistas. **Si no, se quita la sección 6 y desaparece el diferenciador.**
+- [ ] Se probó Journix con la prueba 1 y se sabe qué le falta.
+- [ ] Un abogado revisó la aceptación, el aviso de privacidad y el uso de la foto.
+
+## Riesgos
+
+- **QR y PIN se pueden prestar.** La foto ayuda a detectarlo, no lo impide.
+- **Verificar el PIN sin señal** obliga a guardar datos en el celular; un teléfono perdido debe poder bloquearse y no exponer CURP.
+- **El encargado concentra el registro.** Todo queda a su nombre y el trabajador puede inconformarse.
+- **Competidores:** CANTERA, Twind o Journix podrían agregar la función de subcontratistas.
