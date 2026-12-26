@@ -107,7 +107,7 @@ El art. 14 de la LFT (reforma DOF 23/04/2021) hace **responsable solidaria** a l
 
 ## Fuentes
 
-- Reloj biométrico: [rango de precios, OC Consultores](https://occonsultores.com/reloj-checador-huella-digital/) · [Mercado Libre, ZKTeco SF-300](https://www.mercadolibre.com.mx/reloj-checador-biometrico-zkteco-sf-300-huella-facial-pantalla-28/p/MLM45021915)
+- Reloj biométrico: [Mercado Libre, ZKTeco SF-300](https://www.mercadolibre.com.mx/reloj-checador-biometrico-zkteco-sf-300-huella-facial-pantalla-28/p/MLM45021915) · [Amazon, ZKTeco MB160](https://www.amazon.com.mx/ZKTeco-Checador-Reconocimiento-Facial-Password/dp/B07RV7FWJX)
 - Construcción: [CANTERA](https://www.canterasys.com/cantera/feature/recursos-humanos.html) · [Worky](https://www.worky.mx/rh-construccion) · [Obra Clock](https://obraclock.com/) · [Checador.mx](https://checador.mx/) · [Journix](https://journix.com.mx/) · [Chekko](https://chekko.mx/) · [NeoCheck](https://neotechsolutions.mx/products/neocheck) · [WhatsTime](https://www.whatstime.app/reforma-lft/construccion) · [Runa](https://runahr.com/mx/construccion/)
 - Subcontratistas: [Twind](https://twind.io/mx/control-de-accesos/) · [Verifty](https://www.verifty.com/mx/control-ingreso-contratistas-imss) · [My Kontrol](https://mykontrolweb.com/)
 - Obra: [Constructora360](https://www.constructora360.app/) · [ObraMX](https://obramx.mx/) · [ConstruWare](https://medware.com.mx/software-para-constructoras) · [LogUp](https://logup.app/)
