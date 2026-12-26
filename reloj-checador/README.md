@@ -10,6 +10,7 @@
 - [Requisitos del producto](requisitos-producto.md) - Borrador v0.1 de requisitos para empresas privadas
 
 - [Fuente: disposiciones STPS, DOF 16/12/2026](fuentes/dof-2026-12-16-disposiciones-registro-jornada.md) - Transcripción del texto íntegro
+- [Competidores](competidores.md) - Comparativa de funciones y precios, y huecos por comprobar
 - [Guion de entrevistas](entrevistas.md) - Preguntas para validar con constructoras y exportadoras; se modifica conforme avancemos
 
 ## Siguiente paso
