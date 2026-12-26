@@ -11,6 +11,7 @@
 
 - [Fuente: disposiciones STPS, DOF 16/12/2026](fuentes/dof-2026-12-16-disposiciones-registro-jornada.md) - Transcripción del texto íntegro
 - [Características del MVP](mvp.md) - Funciones, exclusiones, pruebas y condiciones antes de construir
+- [Prototipo visual](prototipo/index.html) - Pantallas navegables con datos de ejemplo; se abre en el navegador
 - [Competidores](competidores.md) - Comparativa de funciones y precios, y huecos por comprobar
 - [Guion de entrevistas](entrevistas.md) - Preguntas para validar con constructoras y exportadoras; se modifica conforme avancemos
 

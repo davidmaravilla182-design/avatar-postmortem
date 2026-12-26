@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Un día entre dos obras</title>
+<meta name="claude:search" content="Prototipo navegable de un registro de jornada para constructoras, con datos de ejemplo. Se recorre el día de un trabajador que cambia de obra sin señal y se ve desde el celular del encargado, la liga del trabajador, el panel de la constructora y la vista del subcontratista. Amarillo de maquinaria sobre blanco, con líneas de tiempo por persona. También: reloj checador, control de asistencia en obra, maqueta de app.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1915);--ink:light-dark(#1b1912,#f4f1e6);--mut:light-dark(#5f5a4a,#b8b19c);--line:light-dark(#dedacb,#3b382d);--soft:light-dark(#f5f2e7,#25231c);--yel:#ffc629;--dark:#1b1912;
+--T:light-dark(#2257c4,#6d9bff);--N:light-dark(#c2401c,#ff8a63);--onbar:light-dark(#fff,#14130f);--ok:light-dark(#1c6b3c,#7fd6a0);--warn:light-dark(#8c2f0c,#ffb193);--warnbg:light-dark(#ffe9df,#45251a);--okbg:light-dark(#e2f3e7,#1d3a28)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,46px)}h2{font-size:30px}h3{font-size:21px}p{margin:0}
+.wrap{max-width:1240px;margin:auto;padding-inline:clamp(16px,4vw,40px)}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;touch-action:manipulation;border:0;border-radius:10px;min-height:44px;padding:8px 16px;font-weight:600;background:var(--soft)}
+button:active{transform:scale(.98)}button:disabled{opacity:.5;cursor:default;transform:none}
+:focus-visible{outline:3px solid var(--T);outline-offset:2px}
+.pri{background:var(--yel);color:var(--dark)}
+.lin{background:none;border:1.5px solid var(--line)}
+input,select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.mut{color:var(--mut)}.sm{font-size:14px}
+/* franja */
+.top{background:var(--yel);color:var(--dark);padding-block:22px 18px}
+.top .hd{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:end;justify-content:space-between}
+.top p{max-width:56ch}
+.pasos{display:flex;gap:8px;overflow-x:auto;margin-top:16px;padding:3px 3px 6px;scrollbar-width:none}
+.pasos button{flex:1 0 158px;text-align:left;background:#ffdf85;color:var(--dark);padding:10px 12px;line-height:1.25;font-weight:500;font-size:15px;align-self:stretch}
+.pasos b{display:block;font:700 20px "Barlow Condensed",sans-serif}
+.pasos [aria-current=step]{background:var(--dark);color:#fff}
+/* vistas */
+nav{border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav button{flex:none;background:none;border-radius:0;color:var(--mut);padding:12px 14px;border-bottom:4px solid transparent}
+nav [aria-pressed=true]{color:var(--ink);border-color:var(--yel)}
+main{padding-block:28px 56px}
+.duo{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start;max-width:1000px;margin:auto}
+.lado{display:grid;gap:18px;padding-top:12px}
+.lado ul{margin:0;padding-left:20px;display:grid;gap:8px}
+/* celular */
+.cel{background:#1b1912;border-radius:42px;padding:11px;box-shadow:0 0 0 2px #45413300,0 14px 30px #0002}
+.pan{background:var(--bg);border-radius:32px;height:690px;overflow:hidden;display:flex;flex-direction:column}
+.bar{display:flex;justify-content:space-between;padding:11px 24px 7px;font-weight:600;font-size:14px}
+.cab{padding:8px 18px 14px;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.cue{flex:1;overflow-y:auto;padding:16px 18px;display:grid;gap:14px;align-content:start;overscroll-behavior:contain}
+.pie{padding:12px 18px 20px;display:grid;gap:8px;border-top:1px solid var(--line)}
+.pie button,.big{min-height:56px;font-size:18px}
+.avi{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:15px;font-weight:500}
+.avi.ok{background:var(--okbg);color:var(--ok)}
+.per{display:flex;gap:11px;align-items:center;padding-block:9px;border-bottom:1px solid var(--line);line-height:1.3}
+.per>div{flex:1}.per:last-child{border:0}
+.ava{flex:none!important;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--soft)}
+.chip{display:inline-block;font-size:13px;font-weight:600;border-radius:6px;padding:2px 8px;background:var(--soft);white-space:nowrap}
+.chip.w{background:var(--warnbg);color:var(--warn)}.chip.o{background:var(--okbg);color:var(--ok)}
+.vis{background:#2a2820;border-radius:18px;padding:26px;display:grid;place-items:center;gap:12px;color:#fff;text-align:center}
+.cred{background:#fff;color:#1b1912;border-radius:12px;padding:14px;width:178px;line-height:1.25}
+.cred svg,.qr svg{width:100%;display:block}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.seg button{padding:6px 4px;font-size:15px;line-height:1.15}
+.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.dots{display:flex;gap:14px;justify-content:center}
+.dots i{width:15px;height:15px;border-radius:50%;border:2px solid var(--ink)}.dots i.f{background:var(--ink)}
+.tec{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tec button{min-height:52px;font-size:22px}
+.hora{font:700 64px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+/* tiempo */
+.eje,.pista{position:relative}
+.eje{height:20px;font-size:13px;color:var(--mut)}.eje span{position:absolute;transform:translateX(-50%)}
+.pista{height:34px;border-radius:7px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/7)),var(--soft)}
+.pista i{position:absolute;top:0;bottom:0;border-radius:6px;font-style:normal;font-size:13px;font-weight:600;color:var(--onbar);display:grid;place-items:center;overflow:hidden;white-space:nowrap}
+.T{background:var(--T)}.N{background:var(--N)}
+.pista .dud{background:repeating-linear-gradient(45deg,var(--N) 0 5px,transparent 5px 10px)}.pista .dud.T{background:repeating-linear-gradient(45deg,var(--T) 0 5px,transparent 5px 10px)}
+.pista .ex{top:auto;height:6px;border-radius:0;background:var(--yel)}
+.fila{display:grid;grid-template-columns:190px minmax(0,1fr) 82px 176px;gap:16px;align-items:center;padding-block:10px;border-top:1px solid var(--line);line-height:1.3}
+.fila .h{font:700 23px "Barlow Condensed",sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+.fila .h small{display:block;font:500 13px Barlow,sans-serif;color:var(--mut)}
+.fila.e{border:0;padding:0}.fila button{font-size:14px;padding:6px 12px;width:100%}
+.enc{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:end;margin-bottom:18px}
+.obras{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:26px}
+.ob{border-radius:14px;padding:18px 20px;color:var(--onbar);display:flex;flex-wrap:wrap;gap:6px 26px;align-items:end}
+.ob h3{width:100%}.ob b{display:block;font:700 40px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.ob p{width:100%;font-size:14px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:34px;align-items:start}
+.dos section{display:grid;gap:12px}
+.dia{display:grid;grid-template-columns:44px 1fr 62px;gap:10px;align-items:center;font-size:15px}
+.dia .pista{height:16px}.dia b{text-align:right;font-variant-numeric:tabular-nums}
+.vv{display:grid;grid-template-columns:1fr 1fr;gap:20px}.vv ul{margin:6px 0 0;padding-left:18px}
+dialog{width:min(680px,calc(100vw - 24px));max-height:88dvh;border:0;border-radius:18px;padding:22px;background:var(--bg);color:var(--ink);overflow:auto}
+dialog::backdrop{background:#000a}dialog>div{display:grid;gap:14px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0;font-size:15px}dt{color:var(--mut)}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+pre{background:var(--soft);border-radius:10px;padding:14px;margin:0;overflow-x:auto;font-size:13px;line-height:1.5}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid var(--line)}
+.fin{display:flex;gap:10px;flex-wrap:wrap}
+footer{background:var(--soft);padding-block:20px;font-size:14px;color:var(--mut)}
+.sig{display:flex;justify-content:center;margin-top:28px}
+@media(hover:hover) and (pointer:fine){button:not(:disabled):hover{filter:brightness(.95)}}
+@media(max-width:820px){.duo{grid-template-columns:minmax(0,1fr);justify-items:center}.duo>*{width:100%;max-width:420px}.dos,.obras{grid-template-columns:minmax(0,1fr)}
+.fila{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.fila .eje,.fila .pista{grid-column:1/-1;grid-row:2}.fila .est{grid-column:1/-1}.fila.e>:not(.eje){display:none}}
+@media(max-width:460px){.vv{grid-template-columns:1fr}.cel{border-radius:34px;padding:7px}.pan{border-radius:27px;height:640px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div class="hd"><h1>Un día entre dos obras</h1><p>Prototipo para tocar. Personas, empresas y cifras son de ejemplo; nada se guarda ni se envía.</p></div>
+<div class="pasos" id="pasos" aria-label="Momentos del día"></div>
+</div></header>
+<nav aria-label="Quién lo ve"><div class="wrap" id="nav"></div></nav>
+<main><div class="wrap" id="v"></div></main>
+<footer><div class="wrap">Viernes 15 de enero de 2027, fecha simulada. Es una muestra de pantallas: no es un producto terminado ni prueba el cumplimiento de las disposiciones de la STPS.</div></footer>
+<dialog id="dlg" aria-label="Detalle"></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const hm=t=>`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`,hh=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0'),mx=n=>'$'+Math.round(n).toLocaleString('es-MX');
+const O={T:'Torre Mirador',N:'Nave Poniente'},E={C:'Constructora Ejemplo',S:'Eléctrica Muestra'};
+const K={entrada:'Entrada',cambio:'Cambio de obra',desc:'Inicia descanso',fin:'Termina descanso',salida:'Salida'};
+const W0=[['martin','Martín Solís','Albañil','C',95],['julio','Julio Becerra','Fierrero','C',105],['lidia','Lidia Franco','Operadora de grúa','C',140],['rosa','Rosa Cruz','Ayudante general','C',75],['omar','Omar Téllez','Carpintero','C',110],['ivan','Iván Rueda','Electricista','S',0],['noe','Noé Paredes','Ayudante electricista','S',0]].map(([id,n,p,e,c])=>({id,n,p,e,c}));
+const B=[];
+const dia=(w,o,a,b)=>{B.push({w,o,t:a,k:'entrada'},{w,o,t:780,k:'desc'},{w,o,t:840,k:'fin'});if(b)B.push({w,o,t:b,k:'salida'})};
+dia('julio','T',418,958);dia('lidia','T',422,962);dia('rosa','N',415,955);dia('omar','N',418,0);dia('ivan','T',480,1020);dia('noe','N',485,1025);
+B.forEach(e=>e.off=e.o==='N'&&e.t>=755);
+const G=[{w:'martin',o:'T',t:420,k:'entrada'},{w:'martin',o:'N',t:760,k:'cambio',off:true},{w:'martin',o:'N',t:840,k:'desc',off:true},{w:'martin',o:'N',t:900,k:'fin',off:true},{w:'martin',o:'N',t:1080,k:'salida',off:true}];
+const M=[{h:'7:00',x:'Martín entra a la primera obra',v:'encargado',t:420,o:'T',on:true},{h:'12:40',x:'Lo mandan a otra obra, sin señal',v:'encargado',t:760,o:'N',on:false},{h:'18:00',x:'Sale, todavía sin señal',v:'encargado',t:1080,o:'N',on:false},{h:'18:20',x:'Vuelve la señal y la oficina ve el día',v:'constructora',t:1100,o:'N',on:true},{h:'18:25',x:'Martín revisa y acepta su semana',v:'trabajador',t:1105,o:'N',on:true},{h:'18:30',x:'El subcontratista ve solo a su gente',v:'subcontratista',t:1110,o:'N',on:true}];
+const V={encargado:'Encargado de obra',trabajador:'Trabajador',constructora:'Constructora',subcontratista:'Subcontratista'};
+let S={m:0,v:'encargado',t:420,o:'T',on:true,c:[],nw:[],ph:'lista',w:'martin',k:'',pin:'',last:null,ac:null,tr:false,tw:'semana',msg:''};
+const W=()=>W0.concat(S.nw),wk=id=>W().find(x=>x.id===id);
+const ini=n=>esc(n.split(' ').map(x=>x[0]).slice(0,2).join(''));
+const evs=of=>B.concat(S.c).filter(e=>e.t<=S.t&&(!of||S.on||!e.off)).sort((a,b)=>a.t-b.t);
+const pend=()=>S.on?0:evs().filter(e=>e.off).length;
+// tramos de una persona; el tiempo extra es lo que pasa de 8 horas
+function calc(id,of){
+  const l=evs(of).filter(e=>e.w===id),g=[];let op=null,br=false,cam=false;
+  for(const e of l){
+    if(op&&e.k!=='fin'){op.b=e.t;g.push(op);op=null}
+    if(e.k==='cambio')cam=true;
+    br=e.k==='desc';
+    if(['entrada','cambio','fin'].includes(e.k))op={o:e.o,a:e.t};
+  }
+  let falta=false;
+  if(op){falta=S.t>=1100;op.b=of&&!S.on&&op.o==='N'?Math.min(S.t,755):S.t;op.vivo=true;op.dud=falta;if(op.b>op.a)g.push(op)}
+  let m=0;for(const s of g){s.x=0;if(s.dud)continue;const d=s.b-s.a;s.x=Math.max(0,Math.min(d,m+d-480));m+=d}
+  return{l,g,m,x:Math.max(0,m-480),en:op?op.o:null,br,cam,falta,corr:l.find(e=>e.corr)};
+}
+const pos=t=>(t-360)/840*100;
+const eje=()=>`<div class="eje">${[8,10,12,14,16,18].map(h=>`<span style="left:${pos(h*60)}%">${h}</span>`).join('')}</div>`;
+const pista=g=>`<div class="pista" role="img" aria-label="${g.map(s=>`${O[s.o]} de ${hm(s.a)} a ${s.dud?'sin salida':hm(s.b)}`).join(', ')||'Sin registros'}">${g.map(s=>`<i class="${s.dud?'dud ':''}${s.o}" style="left:${pos(s.a)}%;width:${pos(s.b)-pos(s.a)}%">${!s.dud&&s.b-s.a>=150?hm(s.b-s.a)+' h':''}</i>${s.x?`<i class="ex" style="left:${pos(s.b-s.x)}%;width:${pos(s.b)-pos(s.b-s.x)}%"></i>`:''}`).join('')}</div>`;
+function qr(id){let s=0;for(const c of id)s=(s*31+c.charCodeAt(0))>>>0;let r='';const f=(x,y)=>r+=`<rect x="${x}" y="${y}" width="1.04" height="1.04"/>`;
+  const eye=(x,y)=>x<8&&y<8||x>12&&y<8||x<8&&y>12;
+  for(let y=0;y<21;y++)for(let x=0;x<21;x++){s=(s*1103515245+12345)>>>0;if(!eye(x,y)&&(s>>>16)%2)f(x,y)}
+  for(const[a,b]of[[0,0],[14,0],[0,14]])r+=`<path fill-rule="evenodd" d="M${a} ${b}h7v7h-7zM${a+1} ${b+1}v5h5v-5z"/><rect x="${a+2}" y="${b+2}" width="3" height="3"/>`;
+  return`<svg viewBox="0 0 21 21" fill="#1b1912" role="img" aria-label="Credencial QR de ejemplo">${r}</svg>`}
+const opc=id=>{const c=calc(id);return c.en?(c.en!==S.o?['cambio']:['salida','desc']):c.br?(c.l.at(-1).o===S.o?['fin','salida']:['cambio']):['entrada']};
+const cel=x=>`<div class="cel"><div class="pan"><div class="bar"><span>${hm(S.t)}</span><span>${S.on?'Con señal':'Sin señal'}</span></div>${x}</div></div>`;
+const sig=()=>S.m<5?`<button class="pri" data-a="paso" data-x="${S.m+1}">Siguiente: ${M[S.m+1].h}, ${M[S.m+1].x.toLowerCase().replace('martín','Martín')}</button>`:`<button class="pri" data-a="paso" data-x="0">Volver a empezar el día</button>`;
+
+function encargado(){
+  const p=pend(),w=wk(S.w);let x;
+  if(S.ph==='lista'){
+    const aqui=W().map(w=>({w,c:calc(w.id)})).filter(({c})=>c.en===S.o||c.br&&c.l.at(-1).o===S.o);
+    x=`<div class="cab"><label for="obra">Estás registrando en<select id="obra" data-c="obra">${Object.keys(O).map(k=>`<option value="${k}" ${k===S.o?'selected':''}>${O[k]}</option>`).join('')}</select></label></div>
+    <div class="cue">${S.on?'':`<div class="avi">Puedes seguir registrando. ${p} ${p===1?'registro guardado':'registros guardados'} en este celular; se ${p===1?'envía':'envían'} al volver la señal.</div>`}
+    <h3>${aqui.length} ${aqui.length===1?'persona':'personas'} en esta obra</h3><div>${aqui.map(({w,c})=>`<div class="per"><span class="ava">${ini(w.n)}</span><div><b>${esc(w.n)}</b><br><span class="sm mut">${esc(w.p)}${w.e==='S'?' · '+E.S:''}</span></div><span class="chip">${c.br?'Descanso':'Desde '+hm(c.l.filter(e=>['entrada','cambio'].includes(e.k)).at(-1).t)}</span></div>`).join('')||'<p class="mut">Todavía no llega nadie. Escanea la primera credencial.</p>'}</div></div>
+    <div class="pie"><button class="pri" data-a="scan">Escanear credencial</button></div>`;
+  }else if(S.ph==='scan'){
+    x=`<div class="cab"><h3>Escanear credencial</h3></div><div class="cue"><div class="vis"><div class="cred">${qr(w.id)}<div style="margin-top:9px"><b>${esc(w.n)}</b><br><span class="sm">${esc(w.p)}</span></div></div><span class="sm">Apunta al QR, impreso o en su celular</span></div>
+    <label for="quien">Persona de la muestra<select id="quien" data-c="quien">${W().map(w=>`<option value="${esc(w.id)}" ${w.id===S.w?'selected':''}>${esc(w.n)}</option>`).join('')}</select></label></div>
+    <div class="pie"><button class="pri" data-a="leer">Leer credencial de ${esc(w.n.split(' ')[0])}</button><button class="lin" data-a="lista">Cancelar</button></div>`;
+  }else if(S.ph==='pin'){
+    const c=calc(w.id);
+    x=`<div class="cab"><h3>${esc(w.n)}</h3><span class="sm mut">${esc(w.p)} · ${E[w.e]}</span></div><div class="cue">
+    ${S.k==='cambio'?`<div class="avi">Venía de ${O[c.en||c.l.at(-1).o]}. Se cierra ese tramo a las ${hm(S.t)} y empieza aquí. Las horas se suman.</div>`:''}
+    <div class="seg">${opc(w.id).map(k=>`<button data-a="k" data-x="${k}" aria-pressed="${k===S.k}">${K[k]}</button>`).join('')}</div>
+    <p style="text-align:center"><b>${esc(w.n.split(' ')[0])}, escribe tu PIN</b><br><span class="sm mut">En la muestra sirve cualquiera</span></p>
+    <div class="dots" aria-label="${S.pin.length} de 4 dígitos">${[0,1,2,3].map(i=>`<i class="${i<S.pin.length?'f':''}"></i>`).join('')}</div>
+    <div class="tec">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-a="n" data-x="${n}">${n}</button>`).join('')}<button data-a="lista" style="font-size:15px;padding:4px">Cancelar</button><button data-a="n" data-x="0">0</button><button data-a="bor" style="font-size:15px;padding:4px">Borrar</button></div></div>`;
+  }else if(S.ph==='foto'){
+    x=`<div class="cab"><h3>Foto de evidencia</h3></div><div class="cue"><div class="vis"><svg viewBox="0 0 200 200" width="230" role="img" aria-label="Retrato ilustrado con casco"><rect width="200" height="200" rx="14" fill="#8fb4c9"/><path d="M0 130h60V60h16v70h124v70H0z" fill="#6c93a9"/><path d="M32 200c4-42 34-54 68-54s64 12 68 54z" fill="#f0672a"/><path d="M70 152l12 48h-14l-10-43zm60 0l-12 48h14l10-43z" fill="#ffe06a"/><path d="M84 128h32v24q-16 14-32 0z" fill="#a8693f"/><ellipse cx="100" cy="104" rx="31" ry="36" fill="#c17f50"/><path d="M62 88q2-44 38-44t38 44z" fill="#ffc629"/><path d="M94 44h12v36H94z" fill="#e5a90c"/><path d="M56 86h88q4 8-4 8H60q-8 0-4-8z" fill="#e5a90c"/><circle cx="88" cy="106" r="3.4" fill="#2b1a10"/><circle cx="112" cy="106" r="3.4" fill="#2b1a10"/><path d="M88 121q12 8 24 0" fill="none" stroke="#6d3d20" stroke-width="3" stroke-linecap="round"/></svg></div><p class="sm mut">Solo queda como evidencia. No hay reconocimiento facial.</p></div>
+    <div class="pie"><button class="pri" data-a="foto">Tomar foto y registrar</button><button class="lin" data-a="lista">Cancelar</button></div>`;
+  }else{
+    const e=S.last,c=calc(e.w);
+    x=`<div class="cue" style="align-content:center;text-align:center;flex:1"><div class="hora">${hm(e.t)}</div><h2>${K[e.k]} registrada</h2><p><b>${esc(w.n)}</b><br>${O[e.o]}</p>
+    <div class="avi ${e.off?'':'ok'}">${e.off?`Guardada en el celular con su hora original. ${pend()} por enviar.`:'Ya la recibió la oficina.'}</div>
+    ${c.m?`<div style="text-align:left;display:grid;gap:6px"><b>Su día: ${hm(c.m)} h${c.x?`, ${hm(c.x)} extra`:''}</b>${pista(c.g)}</div>`:''}</div>
+    <div class="pie"><button class="lin" data-a="lista">Registrar a otra persona</button></div>`.replace('Cambio de obra registrada','Cambio de obra registrado').replace(/(Inicia|Termina) descanso registrada/,'Descanso registrado');
+  }
+  const T=[['Martín llega a Torre Mirador','Toca «Escanear credencial» y sigue los pasos. Martín no necesita celular: basta su QR, su PIN y una foto.'],['Lo cambian a Nave Poniente','No hay señal y Martín no estaba en la lista de esta obra. Regístralo igual: el sistema detecta que venía de la otra.'],['Termina en Nave Poniente','Sigue sin señal. Registra su salida y mira cómo se juntan las dos obras en una sola jornada.']][S.m]||['Registro en obra','El encargado registra a su cuadrilla desde su propio celular.'];
+  return`<div class="duo">${cel(x)}<div class="lado"><h2>${T[0]}</h2><p>${T[1]}</p><ul><li>La hora la pone el sistema, no el encargado.</li><li>La ubicación se toma solo al registrar.</li><li>Los registros no se pueden borrar.</li></ul><div>${sig()}</div></div></div>`;
+}
+const SEM=[['Lun','T',480],['Mar','T',480],['Mié','N',540],['Jue','T',480]];
+function trabajador(){
+  const c=calc('martin',true),listo=c.l.at(-1)?.k==='salida',tot=c.m+1980,ext=c.x+60;let x;
+  if(S.tw==='qr')x=`<div class="cue" style="justify-items:center;text-align:center"><h2>Tu credencial</h2><div class="qr" style="background:#fff;padding:18px;border-radius:14px;width:250px">${qr('martin')}</div><p><b>Martín Solís</b><br>Albañil</p><p class="mut sm">Sirve en todas las obras. Si la pierdes, pide otra y esta deja de funcionar.</p></div>`;
+  else x=`<div class="cue"><h2>Tu semana</h2><p><span class="hora">${hm(tot)}</span> h<br><span class="mut">11 al 15 de enero, ${hm(ext)} h extra</span></p>
+   <div style="display:grid;gap:9px">${SEM.map(([d,o,m])=>`<div class="dia"><span>${d}</span><div class="pista"><i class="${o}" style="left:0;width:${m/660*100}%"></i></div><b>${hm(m)}</b></div>`).join('')}<div class="dia"><span>Vie</span><div class="pista">${(()=>{let a=0;return c.g.map(s=>{const l=a;a+=s.b-s.a;return`<i class="${s.o}" style="left:${l/660*100}%;width:${(s.b-s.a)/660*100}%"></i>`}).join('')})()}</div><b>${hm(c.m)}</b></div></div>
+   <div><h3>Hoy</h3>${c.l.map(e=>`<div class="per"><div>${K[e.k]}<br><span class="sm mut">${O[e.o]}</span></div><b>${hm(e.t)}</b></div>`).join('')||'<p class="mut">Sin registros recibidos.</p>'}</div>
+   ${S.ac?`<div class="avi ${S.ac.ok?'ok':''}">${S.ac.ok?'Aceptaste tu semana. La oficina ya lo ve.':'Aclaración enviada: «'+esc(S.ac.x)+'». Tus registros originales se conservan.'}</div>`:''}</div>
+   ${S.ac?'':S.tw==='acl'?`<form class="pie" id="facl"><label for="acl">¿Qué no coincide?<textarea id="acl" rows="2" maxlength="200" required placeholder="Ej. El viernes salí más tarde"></textarea></label><button class="pri">Enviar aclaración</button><button type="button" class="lin" data-a="tw" data-x="semana">Cancelar</button></form>`:`<div class="pie">${listo?'':'<p class="sm mut">Podrás aceptar cuando termine tu semana.</p>'}<button class="pri" data-a="acepta" ${listo?'':'disabled'}>Aceptar mi semana</button><button class="lin" data-a="tw" data-x="acl">Pedir una aclaración</button></div>`}`;
+  x=`<div class="cab"><div class="seg"><button data-a="tw" data-x="semana" aria-pressed="${S.tw!=='qr'}">Mi semana</button><button data-a="tw" data-x="qr" aria-pressed="${S.tw==='qr'}">Mi QR</button></div></div>`+x;
+  return`<div class="duo">${cel(x)}<div class="lado"><h2>Martín ve lo mismo que la oficina</h2><p>Entra con una liga personal, sin instalar nada. Si no tiene celular, puede revisarlo con el encargado.</p><ul><li>Consulta sus horas de todas las obras.</li><li>Acepta su semana o explica qué no coincide.</li><li>Tiene 15 días para pedir una aclaración; si llega después, se recibe y queda marcada.</li></ul><div>${sig()}</div></div></div>`;
+}
+function filas(list,due){return`<div class="fila e"><span></span>${eje()}<span></span><span></span></div>`+list.map(w=>{const c=calc(w.id,true);let e='';
+  if(c.falta)e=due?`<button class="pri" data-a="corr" data-x="${esc(w.id)}">Falta salida: corregir</button>`:'<span class="chip w">Falta salida</span>';
+  else if(due&&w.id==='martin'&&S.ac)e=S.ac.ok?'<span class="chip o">Aceptó su semana</span>':'<button data-a="hist" data-x="martin">Pidió aclaración: ver</button>';
+  else if(due&&c.cam&&!S.tr&&w.id==='martin')e='<button data-a="tras">Revisar traslado</button>';
+  else if(c.corr)e=`<button data-a="hist" data-x="${esc(w.id)}">Corregido: ver rastro</button>`;
+  else e=c.en?'<span class="chip o">En obra</span>':c.br?'<span class="chip">En descanso</span>':c.l.length?'<span class="chip">Terminó</span>':'<span class="chip">Sin registros</span>';
+  return`<div class="fila"><div><b>${esc(w.n)}</b><br><span class="sm mut">${due&&w.e==='S'?E.S:esc(w.p)}</span></div>${pista(c.g)}<div class="h">${hm(c.m)}${c.x?`<small>${hm(c.x)} extra</small>`:''}</div><div class="est">${e}</div></div>`}).join('')}
+function constructora(){
+  const t={T:{m:0,s:0,c:0,p:0},N:{m:0,s:0,c:0,p:0}};
+  for(const w of W()){const c=calc(w.id,true);if(c.en&&!c.falta)t[c.en].p++;for(const s of c.g){if(s.dud)continue;const d=s.b-s.a;t[s.o][w.e==='C'?'m':'s']+=d;t[s.o].c+=(d+s.x)/60*w.c}}
+  return`<div class="enc"><div><h2>${E.C}: hoy en tus obras</h2><p class="mut">Viernes 15 de enero, ${hm(S.t)}</p></div><button class="lin" data-a="rep" data-x="martin">Ver reporte de Martín</button></div>
+  ${S.on?'':`<div class="avi" style="margin-bottom:16px">Nave Poniente no tiene señal desde las 12:35. Lo que registren allá aparecerá al reconectarse.</div>`}
+  <div class="obras">${['T','N'].map(o=>`<div class="ob ${o}"><h3>${O[o]}</h3><div><b>${hm(t[o].m)}</b>horas propias</div><div><b>${hm(t[o].s)}</b>del subcontratista</div><div><b>${mx(t[o].c)}</b>mano de obra propia</div><p>${t[o].p} ${t[o].p===1?'persona':'personas'} en obra ahora</p></div>`).join('')}</div>
+  <h3 style="margin-bottom:8px">Quién trabajó, dónde y cuánto</h3>${filas(W(),true)}
+  <p class="sm mut" style="margin-top:14px">Azul: Torre Mirador. Rojo: Nave Poniente. Amarillo: tiempo extra, después de 8 horas. El costo es un estimado con el pago por hora que captura la empresa y el tiempo extra al doble; no es la nómina ni incluye cuotas.</p><div class="sig">${sig()}</div>`;
+}
+function subcontratista(){
+  const l=W().filter(w=>w.e==='S');
+  return`<div class="enc"><div><h2>${E.S}: tu gente en obra</h2><p class="mut">Te invitó ${E.C}. No pagas por usarlo.</p></div></div>${filas(l,false)}
+  <div class="dos"><section><h3>Dar de alta a una persona</h3><form id="falta" style="display:grid;gap:12px"><label for="an">Nombre<input id="an" required maxlength="50" autocomplete="off" placeholder="Nombre y apellido"></label><label for="ap">Puesto<input id="ap" required maxlength="40" autocomplete="off" placeholder="Ej. Plomero"></label><button class="pri">Dar de alta</button><p class="sm mut">${S.msg?esc(S.msg):'Usa datos inventados. En la versión real también se pide la CURP.'}</p></form></section>
+  <section><h3>Qué comparte con la constructora</h3><div class="vv"><div><b>Sí ve</b><ul><li>Quién está en su obra</li><li>Puesto y horas ahí</li><li>Entradas y salidas</li></ul></div><div><b>No ve</b><ul><li>CURP</li><li>Sueldos ni costos</li><li>Tus obras con otros clientes</li></ul></div></div><p>Cada empresa conserva los registros de su propia gente y genera sus propios reportes.</p></section></div><div class="sig">${sig()}</div>`;
+}
+function abrir(h){$('dlg').innerHTML=`<div>${h}</div>`;if(!$('dlg').open)$('dlg').showModal()}
+const cer='<button type="button" class="lin" data-a="cerrar">Cerrar</button>';
+function hist(id){const c=calc(id,true),w=wk(id);abrir(`<h2>Rastro de ${esc(w.n)}</h2><table><tr><th>Hora</th><th>Registro</th><th>Cómo quedó</th></tr>${c.l.map(e=>`<tr><td>${hm(e.t)}</td><td>${K[e.k]}<br><span class="sm mut">${O[e.o]}</span></td><td>${e.corr?`Agregado por la oficina a las ${hm(e.corr.t)}<br><span class="sm">Motivo: ${esc(e.corr.x)}</span>`:e.off?'Sin señal, hora original':'Con señal'}</td></tr>`).join('')}${c.corr?'<tr><td>18:20</td><td>Falta salida</td><td>Detectada por el sistema</td></tr>':''}</table>${c.corr?'<p>La falta de salida sigue visible. La corrección se agregó; no reemplazó nada.</p>':''}${id==='martin'&&S.ac&&!S.ac.ok?`<div class="avi">Martín escribió: «${esc(S.ac.x)}»</div>`:''}<div class="fin">${cer}</div>`)}
+let fmt='PDF';
+function rep(){const c=calc('martin',true),R=c.g.filter(s=>!s.vivo).map(s=>({obra:O[s.o],inicio:hh(s.a),fin:hh(s.b),ordinarias:hh(s.b-s.a-s.x),extra:hh(s.x)}));
+  const j={patron:E.C,rfc:'RFC-DE-EJEMPLO',trabajador:'Martín Solís',curp:'CURP-DE-EJEMPLO',puesto:'Albañil',fecha:'2027-01-15',tramos:R,descansos:c.l.some(e=>e.k==='fin')?[{inicio:'14:00',fin:'15:00'}]:[],incidencias:c.cam?['Cambio de obra 12:40'+(S.tr?', traslado confirmado':', traslado por revisar')]:[],aceptacion:S.ac?(S.ac.ok?'Aceptada':'Con aclaración'):'Pendiente'};
+  const cs=v=>/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;
+  const pdf=`<dl><dt>Patrón</dt><dd>${j.patron}</dd><dt>RFC</dt><dd>${j.rfc}</dd><dt>Trabajador</dt><dd>${j.trabajador}</dd><dt>CURP</dt><dd>${j.curp}</dd><dt>Puesto</dt><dd>${j.puesto}</dd><dt>Fecha</dt><dd>15 de enero de 2027</dd></dl><table><tr><th>Obra</th><th>Inicio</th><th>Fin</th><th>Ordinarias</th><th>Extra</th></tr>${R.map(r=>`<tr><td>${r.obra}</td><td>${r.inicio}</td><td>${r.fin}</td><td>${r.ordinarias}</td><td>${r.extra}</td></tr>`).join('')}<tr><th>Total</th><td></td><td></td><th>${hh(R.length?R.reduce((a,_,i)=>a+c.g[i].b-c.g[i].a-c.g[i].x,0):0)}</th><th>${hh(R.reduce((a,_,i)=>a+c.g[i].x,0))}</th></tr></table><dl><dt>Descansos</dt><dd>${j.descansos.map(d=>d.inicio+' a '+d.fin).join()||'Ninguno'}</dd><dt>Incidencias</dt><dd>${j.incidencias.join()||'Ninguna'}</dd><dt>Semana</dt><dd>${j.aceptacion}</dd></dl>`;
+  const csv=['trabajador,curp,puesto,fecha,obra,inicio,fin,ordinarias,extra',...R.map(r=>[j.trabajador,j.curp,j.puesto,j.fecha,r.obra,r.inicio,r.fin,r.ordinarias,r.extra].map(cs).join())].join('\n');
+  abrir(`<h2>Reporte de jornada</h2><div class="seg">${['PDF','CSV','JSON'].map(f=>`<button data-a="fmt" data-x="${f}" aria-pressed="${f===fmt}">${f}</button>`).join('')}</div>${fmt==='PDF'?pdf:`<pre>${esc(fmt==='CSV'?csv:JSON.stringify(j,null,2))}</pre>`}<p class="sm mut">Vista previa. En la versión real se descarga en los tres formatos.</p><div class="fin">${cer}</div>`)}
+function pinta(foco){
+  $('pasos').innerHTML=M.map((m,i)=>`<button data-a="paso" data-x="${i}" ${i===S.m?'aria-current="step"':''}><b>${m.h}</b>${m.x}</button>`).join('');
+  $('nav').innerHTML=Object.keys(V).map(k=>`<button data-a="vista" data-x="${k}" aria-pressed="${k===S.v}">${V[k]}</button>`).join('');
+  $('v').innerHTML={encargado,trabajador,constructora,subcontratista}[S.v]();
+  if(foco)document.querySelector(foco)?.focus({preventScroll:true});
+}
+function paso(i){const m=M[i];Object.assign(S,{m:i,v:m.v,t:m.t,o:m.o,on:m.on,ph:'lista',w:'martin',pin:'',tw:'semana',msg:''});
+  S.c=S.c.filter(e=>e.w!=='martin'&&e.t<m.t).concat(G.filter(e=>e.t<m.t));
+  if(i<3){S.ac=null;S.tr=false;S.c=S.c.filter(e=>!e.corr)}
+  pinta(`#pasos [data-x="${i}"]`);
+  const p=$('pasos'),b=p.children[i];p.scrollTo({left:b.offsetLeft-p.offsetLeft-16});
+  scrollTo({top:0});}
+const A={
+  paso:x=>paso(+x),vista:x=>{S.v=x;try{history.replaceState(null,'','#'+x)}catch{}pinta(`#nav [data-x="${x}"]`)},
+  lista:()=>{S.ph='lista';S.pin='';pinta('[data-a=scan]')},scan:()=>{S.ph='scan';pinta('[data-a=leer]')},
+  leer:()=>{S.ph='pin';S.pin='';S.k=opc(S.w)[0];pinta('[data-a=n]')},k:x=>{S.k=x;pinta(`[data-a=k][data-x=${x}]`)},
+  n:x=>{S.pin+=x;if(S.pin.length>=4){S.ph='foto';S.pin='';pinta('[data-a=foto]')}else pinta(`[data-a=n][data-x="${x}"]`)},bor:()=>{S.pin=S.pin.slice(0,-1);pinta('[data-a=bor]')},
+  foto:()=>{const e={w:S.w,o:S.o,t:S.t,k:S.k,off:!S.on};S.c.push(e);S.last=e;S.ph='ok';pinta('[data-a=lista]')},
+  tw:x=>{S.tw=x;pinta(x==='acl'?'#acl':`[data-a=tw][data-x=${x}]`)},acepta:()=>{S.ac={ok:true};pinta()},
+  tras:()=>abrir(`<h2>Traslado de Martín</h2><p>Estuvo registrado en Torre Mirador desde las 7:00 y volvió a registrarse en Nave Poniente a las 12:40. El camino quedó dentro del tiempo de Torre Mirador.</p><p>Confírmalo si el traslado fue por trabajo. La decisión queda en el rastro.</p><div class="fin"><button class="pri" data-a="trasok">Confirmar traslado</button>${cer}</div>`),
+  trasok:()=>{S.tr=true;$('dlg').close();pinta()},
+  corr:x=>abrir(`<h2>Agregar salida de ${esc(wk(x).n)}</h2><p>Su último registro es de las ${hm(calc(x,true).l.at(-1).t)}. El original no se modifica.</p><form id="fcorr" data-w="${esc(x)}" style="display:grid;gap:12px"><label for="ch">Hora de salida<input id="ch" type="time" value="17:30" required></label><label for="cm">Motivo<input id="cm" required maxlength="120" value="Olvidó registrar su salida; lo confirmó el encargado"></label><p class="avi" id="cerr" hidden></p><div class="fin"><button class="pri">Guardar corrección</button>${cer}</div></form>`),
+  hist,rep,fmt:x=>{fmt=x;rep();document.querySelector(`#dlg [data-x=${x}]`).focus()},cerrar:()=>$('dlg').close()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.x)});
+document.addEventListener('change',e=>{const c=e.target.dataset.c;if(c==='obra'){S.o=e.target.value;pinta('#obra')}if(c==='quien'){S.w=e.target.value;pinta('#quien')}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+  if(f.id==='facl'){const x=$('acl').value.trim();if(x){S.ac={x};S.tw='semana';pinta()}}
+  if(f.id==='falta'){const n=$('an').value.trim(),p=$('ap').value.trim();if(!n||!p)return;S.nw.push({id:'n'+S.nw.length,n,p,e:'S',c:0});S.msg=`${n} ya puede registrarse en obra. Aparece en la lista del encargado.`;pinta('#an')}
+  if(f.id==='fcorr'){const[a,b]=$('ch').value.split(':').map(Number),t=a*60+b,id=f.dataset.w,l=calc(id,true).l.at(-1),x=$('cm').value.trim();
+    if(!(t>l.t&&t<=S.t)||!x){$('cerr').hidden=false;$('cerr').textContent=x?`La salida debe quedar entre las ${hm(l.t+1)} y las ${hm(S.t)}.`:'Escribe el motivo.';return}
+    S.c.push({w:id,o:l.o,t,k:'salida',corr:{t:S.t,x}});$('dlg').close();pinta()}
+});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(V[h]&&h!==S.v){S.v=h;pinta()}});
+const hot=self.claude?.hot;hot?.snapshot?.(()=>S);
+const start=d=>{if(d&&d.v)S={...S,...d};else if(V[location.hash.slice(1)]){const h=location.hash.slice(1);if(h!=='encargado')paso(M.findIndex(m=>m.v===h))}pinta()};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
