@@ -1,6 +1,6 @@
 # Características del MVP
 
-> Borrador v0.1, 26 de diciembre de 2026. **Todavía no se construye.**
+> Borrador v0.2, 26 de diciembre de 2026. **Todavía no se construye.**
 > Se basa en los [requisitos](requisitos-producto.md), los [competidores](competidores.md) y las [disposiciones del DOF](fuentes/dof-2026-12-16-disposiciones-registro-jornada.md). Si hay diferencia de alcance con los requisitos, manda este documento.
 > Se toman ideas de funciones comunes en el mercado, no el diseño, los textos ni el código de nadie.
 
@@ -33,6 +33,10 @@ Un registro de jornada para constructoras que **sigue al trabajador entre obras,
 
 **Diferenciador:** la jornada de los subcontratistas en el mismo sistema, con una identidad por trabajador que sirve en cualquier obra. No se encontró en ningún competidor. **Falta validar que alguien lo necesite y pueda exigirlo.**
 
+## Prioridad: que sea simple
+
+La pantalla con la que abre el dueño responde una sola pregunta: **¿cuántas personas registradas en cada obra faltaron hoy y el encargado ya anotó el motivo?** Horas, costos y reportes quedan un paso atrás. El encargado solo hace dos cosas: registrar a quien llega y anotar por qué faltó alguien.
+
 ## Usuarios
 
 | Rol | Qué hace | Dónde |
@@ -43,6 +47,16 @@ Un registro de jornada para constructoras que **sigue al trabajador entre obras,
 | Subcontratista | Da de alta a su gente y ve sus propios registros | Web, sin costo |
 
 ## Funciones
+
+### 0. Faltas y consulta (lo principal)
+- F31. Cada trabajador tiene una obra asignada y cada obra una hora límite de llegada, que define la empresa. Antes de esa hora aparece «por llegar»; después, «faltó».
+- F32. El dueño ve por obra: cuántos faltaron de cuántos registrados, quiénes son y el motivo, o «Sin motivo».
+- F33. El encargado anota el motivo con un toque: permiso, motivo de salud, vacaciones, incapacidad, no avisó u otro. No se piden diagnósticos. Queda quién lo anotó y a qué hora; si se cambia, el anterior se conserva.
+- F34. Quien se registra en otra obra no cuenta como falta.
+- F35. Consulta por persona, obra y día, con filtro de solo faltas.
+- F36. Si una obra está sin señal, se avisa que sus datos pueden no estar al día.
+
+Por definir: hora límite por obra, días de descanso de cada trabajador y si las faltas del personal de subcontratistas cuentan en el mismo total.
 
 ### 1. Altas
 - F1. Empresa con razón social y RFC o registro patronal.
@@ -100,6 +114,8 @@ Nómina, conexión con IMSS o REPSE, NOM-151, reconocimiento facial, NFC, WhatsA
 6. Un trabajador de subcontratista checa en obra: su patrón ve todo; la constructora solo lo permitido.
 7. El reporte se compara contra la disposición 4ª sin que falte ningún dato.
 8. Una cuadrilla de 30 personas entra en menos de 10 minutos *(meta por confirmar en obra)*.
+9. El dueño sabe cuántos faltaron y cuántos no tienen motivo en menos de 10 segundos, sin ayuda *(meta por confirmar)*.
+10. Una falta anotada sin señal llega después con su hora original.
 
 ## Piloto
 

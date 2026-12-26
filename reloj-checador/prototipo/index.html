@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Un día entre dos obras</title>
-<meta name="claude:search" content="Prototipo navegable de un registro de jornada para constructoras, con datos de ejemplo. Se recorre el día de un trabajador que cambia de obra sin señal y se ve desde el celular del encargado, la liga del trabajador, el panel de la constructora y la vista del subcontratista. Amarillo de maquinaria sobre blanco, con líneas de tiempo por persona. También: reloj checador, control de asistencia en obra, maqueta de app.">
+<meta name="claude:search" content="Prototipo navegable de un registro de asistencia para constructoras, con datos de ejemplo. El dueño ve cuántas personas faltaron en cada obra y si el encargado ya anotó el motivo, y puede consultar la semana por persona, obra o día. También muestra el celular del encargado y a un trabajador que cambia de obra sin señal. Amarillo de maquinaria sobre blanco. También: reloj checador, control de asistencia en obra, maqueta de app.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1a1915);--ink:light-dark(#1b1912,#f4f1e6);--mut:light-dark(#5f5a4a,#b8b19c);--line:light-dark(#dedacb,#3b382d);--soft:light-dark(#f5f2e7,#25231c);--yel:#ffc629;--dark:#1b1912;
@@ -30,7 +30,7 @@ label{display:grid;gap:4px;font-weight:600;font-size:15px}
 .top .hd{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:end;justify-content:space-between}
 .top p{max-width:56ch}
 .pasos{display:flex;gap:8px;overflow-x:auto;margin-top:16px;padding:3px 3px 6px;scrollbar-width:none}
-.pasos button{flex:1 0 158px;text-align:left;background:#ffdf85;color:var(--dark);padding:10px 12px;line-height:1.25;font-weight:500;font-size:15px;align-self:stretch}
+.pasos button{flex:1 0 168px;text-align:left;background:#ffdf85;color:var(--dark);padding:10px 12px;line-height:1.25;font-weight:500;font-size:15px;align-self:stretch}
 .pasos b{display:block;font:700 20px "Barlow Condensed",sans-serif}
 .pasos [aria-current=step]{background:var(--dark);color:#fff}
 /* vistas */
@@ -42,6 +42,18 @@ main{padding-block:28px 56px}
 .duo{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start;max-width:1000px;margin:auto}
 .lado{display:grid;gap:18px;padding-top:12px}
 .lado ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.falt{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.fo{border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.fo header{padding:16px 20px;color:var(--onbar);display:flex;justify-content:space-between;gap:12px;align-items:end}
+.fo header b{font:700 44px/1 "Barlow Condensed",sans-serif}.fo .in{padding:6px 20px 14px}
+.tot{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:end;margin-bottom:22px}.tot b{font:700 clamp(64px,11vw,104px)/.85 "Barlow Condensed",sans-serif}
+.tot p{flex:1;font-size:19px;line-height:1.35}
+.sub{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:24px}.sub [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.fil{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:12px;align-items:end;margin-bottom:16px}
+.fil .ck{display:flex;align-items:center;gap:8px;min-height:44px}.fil .ck input{width:22px;min-height:22px;accent-color:var(--T)}
+.res{display:grid;grid-template-columns:70px 1.3fr 1.5fr 1.6fr;gap:14px;padding-block:11px;border-top:1px solid var(--line);align-items:center;line-height:1.3}
+nav .otra{font-weight:500;font-size:15px}nav .otra:first-of-type{margin-left:auto}
+.mot{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mot button{min-height:56px;line-height:1.2}
 /* celular */
 .cel{background:#1b1912;border-radius:42px;padding:11px;box-shadow:0 0 0 2px #45413300,0 14px 30px #0002}
 .pan{background:var(--bg);border-radius:32px;height:690px;overflow:hidden;display:flex;flex-direction:column}
@@ -99,7 +111,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 footer{background:var(--soft);padding-block:20px;font-size:14px;color:var(--mut)}
 .sig{display:flex;justify-content:center;margin-top:28px}
 @media(hover:hover) and (pointer:fine){button:not(:disabled):hover{filter:brightness(.95)}}
-@media(max-width:820px){.duo{grid-template-columns:minmax(0,1fr);justify-items:center}.duo>*{width:100%;max-width:420px}.dos,.obras{grid-template-columns:minmax(0,1fr)}
+@media(max-width:820px){.duo{grid-template-columns:minmax(0,1fr);justify-items:center}.duo>*{width:100%;max-width:420px}.dos,.obras,.falt{grid-template-columns:minmax(0,1fr)}.fil{grid-template-columns:1fr 1fr}.fil>:first-child{grid-column:1/-1}.fil .ck{grid-column:1/-1}.res{grid-template-columns:44px minmax(0,1fr);gap:2px 12px}.res>:nth-child(n+3){grid-column:2}nav .otra:first-of-type{margin-left:0}
 .fila{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.fila .eje,.fila .pista{grid-column:1/-1;grid-row:2}.fila .est{grid-column:1/-1}.fila.e>:not(.eje){display:none}}
 @media(max-width:460px){.vv{grid-template-columns:1fr}.cel{border-radius:34px;padding:7px}.pan{border-radius:27px;height:640px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -120,15 +132,19 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 const hm=t=>`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`,hh=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0'),mx=n=>'$'+Math.round(n).toLocaleString('es-MX');
 const O={T:'Torre Mirador',N:'Nave Poniente'},E={C:'Constructora Ejemplo',S:'Eléctrica Muestra'};
 const K={entrada:'Entrada',cambio:'Cambio de obra',desc:'Inicia descanso',fin:'Termina descanso',salida:'Salida'};
-const W0=[['martin','Martín Solís','Albañil','C',95],['julio','Julio Becerra','Fierrero','C',105],['lidia','Lidia Franco','Operadora de grúa','C',140],['rosa','Rosa Cruz','Ayudante general','C',75],['omar','Omar Téllez','Carpintero','C',110],['ivan','Iván Rueda','Electricista','S',0],['noe','Noé Paredes','Ayudante electricista','S',0]].map(([id,n,p,e,c])=>({id,n,p,e,c}));
+const W0=[['martin','Martín Solís','Albañil','C',95],['julio','Julio Becerra','Fierrero','C',105],['lidia','Lidia Franco','Operadora de grúa','C',140],['rosa','Rosa Cruz','Ayudante general','C',75],['omar','Omar Téllez','Carpintero','C',110],['ivan','Iván Rueda','Electricista','S',0],['noe','Noé Paredes','Ayudante electricista','S',0],['saul','Saúl Medina','Albañil','C',95],['pedro','Pedro Aguirre','Peón','C',70],['nora','Nora Ibarra','Ayudante general','C',75]].map(([id,n,p,e,c])=>({id,n,p,e,c}));
+const AS={martin:'T',julio:'T',lidia:'T',ivan:'T',saul:'T',pedro:'T',rosa:'N',omar:'N',noe:'N',nora:'N'};
+const MO=['Permiso','Motivo de salud','Vacaciones','Incapacidad','No avisó'];
+const HI={pedro:{0:'No avisó',3:''},nora:{2:'Incapacidad',3:'Incapacidad'},lidia:{1:'Permiso'}};
+const D=['Lunes','Martes','Miércoles','Jueves','Viernes'];
 const B=[];
 const dia=(w,o,a,b)=>{B.push({w,o,t:a,k:'entrada'},{w,o,t:780,k:'desc'},{w,o,t:840,k:'fin'});if(b)B.push({w,o,t:b,k:'salida'})};
 dia('julio','T',418,958);dia('lidia','T',422,962);dia('rosa','N',415,955);dia('omar','N',418,0);dia('ivan','T',480,1020);dia('noe','N',485,1025);
 B.forEach(e=>e.off=e.o==='N'&&e.t>=755);
 const G=[{w:'martin',o:'T',t:420,k:'entrada'},{w:'martin',o:'N',t:760,k:'cambio',off:true},{w:'martin',o:'N',t:840,k:'desc',off:true},{w:'martin',o:'N',t:900,k:'fin',off:true},{w:'martin',o:'N',t:1080,k:'salida',off:true}];
-const M=[{h:'7:00',x:'Martín entra a la primera obra',v:'encargado',t:420,o:'T',on:true},{h:'12:40',x:'Lo mandan a otra obra, sin señal',v:'encargado',t:760,o:'N',on:false},{h:'18:00',x:'Sale, todavía sin señal',v:'encargado',t:1080,o:'N',on:false},{h:'18:20',x:'Vuelve la señal y la oficina ve el día',v:'constructora',t:1100,o:'N',on:true},{h:'18:25',x:'Martín revisa y acepta su semana',v:'trabajador',t:1105,o:'N',on:true},{h:'18:30',x:'El subcontratista ve solo a su gente',v:'subcontratista',t:1110,o:'N',on:true}];
-const V={encargado:'Encargado de obra',trabajador:'Trabajador',constructora:'Constructora',subcontratista:'Subcontratista'};
-let S={m:0,v:'encargado',t:420,o:'T',on:true,c:[],nw:[],ph:'lista',w:'martin',k:'',pin:'',last:null,ac:null,tr:false,tw:'semana',msg:''};
+const M=[{h:'7:00',x:'Martín entra a la obra',v:'encargado',t:420,o:'T',on:true},{h:'8:30',x:'El encargado anota por qué faltaron',v:'encargado',t:510,o:'T',on:true},{h:'9:00',x:'El dueño ve quién faltó',v:'constructora',t:540,o:'T',on:true,d:'faltas'},{h:'12:40',x:'Martín cambia de obra, sin señal',v:'encargado',t:760,o:'N',on:false},{h:'18:20',x:'El dueño consulta el día',v:'constructora',t:1100,o:'N',on:true,d:'consultar'}];
+const V={constructora:'Dueño',encargado:'Encargado de obra',trabajador:'Trabajador',subcontratista:'Subcontratista'};
+let S={m:0,v:'encargado',t:420,o:'T',on:true,c:[],nw:[],ph:'lista',w:'martin',k:'',pin:'',last:null,ac:null,tr:false,tw:'semana',msg:'',ver:2,mo:{},d:'faltas',fw:'',q:{n:'',o:'',d:'',f:true}};
 const W=()=>W0.concat(S.nw),wk=id=>W().find(x=>x.id===id);
 const ini=n=>esc(n.split(' ').map(x=>x[0]).slice(0,2).join(''));
 const evs=of=>B.concat(S.c).filter(e=>e.t<=S.t&&(!of||S.on||!e.off)).sort((a,b)=>a.t-b.t);
@@ -147,6 +163,10 @@ function calc(id,of){
   let m=0;for(const s of g){s.x=0;if(s.dud)continue;const d=s.b-s.a;s.x=Math.max(0,Math.min(d,m+d-480));m+=d}
   return{l,g,m,x:Math.max(0,m-480),en:op?op.o:null,br,cam,falta,corr:l.find(e=>e.corr)};
 }
+// motivos: el dueño solo ve los que ya llegaron
+const mot=(id,of)=>{const m=S.mo[id]||(id==='nora'?{x:'Incapacidad',t:470}:null);return m&&m.t<=S.t&&(!of||S.on||!m.off)?m:null};
+const LIM=495; // 8:15, después de esa hora ya cuenta como falta
+const aus=(o,of)=>W().filter(w=>AS[w.id]===o&&!calc(w.id,of).l.length),asg=o=>W().filter(w=>AS[w.id]===o).length;
 const pos=t=>(t-360)/840*100;
 const eje=()=>`<div class="eje">${[8,10,12,14,16,18].map(h=>`<span style="left:${pos(h*60)}%">${h}</span>`).join('')}</div>`;
 const pista=g=>`<div class="pista" role="img" aria-label="${g.map(s=>`${O[s.o]} de ${hm(s.a)} a ${s.dud?'sin salida':hm(s.b)}`).join(', ')||'Sin registros'}">${g.map(s=>`<i class="${s.dud?'dud ':''}${s.o}" style="left:${pos(s.a)}%;width:${pos(s.b)-pos(s.a)}%">${!s.dud&&s.b-s.a>=150?hm(s.b-s.a)+' h':''}</i>${s.x?`<i class="ex" style="left:${pos(s.b-s.x)}%;width:${pos(s.b)-pos(s.b-s.x)}%"></i>`:''}`).join('')}</div>`;
@@ -157,7 +177,7 @@ function qr(id){let s=0;for(const c of id)s=(s*31+c.charCodeAt(0))>>>0;let r='';
   return`<svg viewBox="0 0 21 21" fill="#1b1912" role="img" aria-label="Credencial QR de ejemplo">${r}</svg>`}
 const opc=id=>{const c=calc(id);return c.en?(c.en!==S.o?['cambio']:['salida','desc']):c.br?(c.l.at(-1).o===S.o?['fin','salida']:['cambio']):['entrada']};
 const cel=x=>`<div class="cel"><div class="pan"><div class="bar"><span>${hm(S.t)}</span><span>${S.on?'Con señal':'Sin señal'}</span></div>${x}</div></div>`;
-const sig=()=>S.m<5?`<button class="pri" data-a="paso" data-x="${S.m+1}">Siguiente: ${M[S.m+1].h}, ${M[S.m+1].x.toLowerCase().replace('martín','Martín')}</button>`:`<button class="pri" data-a="paso" data-x="0">Volver a empezar el día</button>`;
+const sig=()=>S.m<4?`<button class="pri" data-a="paso" data-x="${S.m+1}">Siguiente: ${M[S.m+1].h}, ${M[S.m+1].x.toLowerCase().replace('martín','Martín')}</button>`:`<button class="pri" data-a="paso" data-x="0">Volver a empezar el día</button>`;
 
 function encargado(){
   const p=pend(),w=wk(S.w);let x;
@@ -165,8 +185,11 @@ function encargado(){
     const aqui=W().map(w=>({w,c:calc(w.id)})).filter(({c})=>c.en===S.o||c.br&&c.l.at(-1).o===S.o);
     x=`<div class="cab"><label for="obra">Estás registrando en<select id="obra" data-c="obra">${Object.keys(O).map(k=>`<option value="${k}" ${k===S.o?'selected':''}>${O[k]}</option>`).join('')}</select></label></div>
     <div class="cue">${S.on?'':`<div class="avi">Puedes seguir registrando. ${p} ${p===1?'registro guardado':'registros guardados'} en este celular; se ${p===1?'envía':'envían'} al volver la señal.</div>`}
+    ${(()=>{const a=aus(S.o);return a.length?`<h3>${S.t<LIM?'Por llegar':'Faltaron'}: ${a.length} de ${asg(S.o)}</h3><div>${a.map(w=>{const m=mot(w.id);return`<div class="per"><div><b>${esc(w.n)}</b><br><span class="sm mut">${m?esc(m.x):esc(w.p)}</span></div>${S.t<LIM?'':`<button class="${m?'':'pri'}" data-a="mot" data-x="${esc(w.id)}" aria-label="${m?'Cambiar':'Poner'} motivo de ${esc(w.n)}">${m?'Cambiar':'Poner motivo'}</button>`}</div>`}).join('')}</div>`:''})()}
     <h3>${aqui.length} ${aqui.length===1?'persona':'personas'} en esta obra</h3><div>${aqui.map(({w,c})=>`<div class="per"><span class="ava">${ini(w.n)}</span><div><b>${esc(w.n)}</b><br><span class="sm mut">${esc(w.p)}${w.e==='S'?' · '+E.S:''}</span></div><span class="chip">${c.br?'Descanso':'Desde '+hm(c.l.filter(e=>['entrada','cambio'].includes(e.k)).at(-1).t)}</span></div>`).join('')||'<p class="mut">Todavía no llega nadie. Escanea la primera credencial.</p>'}</div></div>
     <div class="pie"><button class="pri" data-a="scan">Escanear credencial</button></div>`;
+  }else if(S.ph==='mot'){const f=wk(S.fw);
+    x=`<div class="cab"><h3>¿Por qué faltó ${esc(f.n)}?</h3></div><div class="cue"><div class="mot">${MO.map(m=>`<button data-a="pon" data-x="${m}" ${mot(f.id)?.x===m?'aria-pressed="true"':''}>${m}</button>`).join('')}</div><form id="fmot" style="display:grid;gap:8px"><label for="otro">Otro motivo<input id="otro" maxlength="60" required autocomplete="off" placeholder="Escríbelo corto"></label><button class="lin">Guardar otro motivo</button></form><p class="sm mut">Basta el motivo general. No escribas diagnósticos.</p></div><div class="pie"><button class="lin" data-a="lista">Cancelar</button></div>`;
   }else if(S.ph==='scan'){
     x=`<div class="cab"><h3>Escanear credencial</h3></div><div class="cue"><div class="vis"><div class="cred">${qr(w.id)}<div style="margin-top:9px"><b>${esc(w.n)}</b><br><span class="sm">${esc(w.p)}</span></div></div><span class="sm">Apunta al QR, impreso o en su celular</span></div>
     <label for="quien">Persona de la muestra<select id="quien" data-c="quien">${W().map(w=>`<option value="${esc(w.id)}" ${w.id===S.w?'selected':''}>${esc(w.n)}</option>`).join('')}</select></label></div>
@@ -189,8 +212,8 @@ function encargado(){
     ${c.m?`<div style="text-align:left;display:grid;gap:6px"><b>Su día: ${hm(c.m)} h${c.x?`, ${hm(c.x)} extra`:''}</b>${pista(c.g)}</div>`:''}</div>
     <div class="pie"><button class="lin" data-a="lista">Registrar a otra persona</button></div>`.replace('Cambio de obra registrada','Cambio de obra registrado').replace(/(Inicia|Termina) descanso registrada/,'Descanso registrado');
   }
-  const T=[['Martín llega a Torre Mirador','Toca «Escanear credencial» y sigue los pasos. Martín no necesita celular: basta su QR, su PIN y una foto.'],['Lo cambian a Nave Poniente','No hay señal y Martín no estaba en la lista de esta obra. Regístralo igual: el sistema detecta que venía de la otra.'],['Termina en Nave Poniente','Sigue sin señal. Registra su salida y mira cómo se juntan las dos obras en una sola jornada.']][S.m]||['Registro en obra','El encargado registra a su cuadrilla desde su propio celular.'];
-  return`<div class="duo">${cel(x)}<div class="lado"><h2>${T[0]}</h2><p>${T[1]}</p><ul><li>La hora la pone el sistema, no el encargado.</li><li>La ubicación se toma solo al registrar.</li><li>Los registros no se pueden borrar.</li></ul><div>${sig()}</div></div></div>`;
+  const T={0:['Martín llega a Torre Mirador','Toca «Escanear credencial» y sigue los pasos. Martín no necesita celular: basta su QR, su PIN y una foto.'],1:['Faltaron Saúl y Pedro','Pon el motivo de uno y deja al otro sin motivo. Luego mira cómo lo ve el dueño.'],3:['Lo cambian a Nave Poniente','No hay señal y Martín no era de esta obra. Regístralo igual: el sistema detecta que venía de la otra y no lo cuenta como falta.']}[S.m]||['Registro en obra','El encargado registra a su cuadrilla desde su propio celular.'];
+  return`<div class="duo">${cel(x)}<div class="lado"><h2>${T[0]}</h2><p>${T[1]}</p><ul><li>Solo hace dos cosas: registrar a quien llega y anotar por qué faltó alguien.</li><li>La hora la pone el sistema, no el encargado.</li></ul><div>${sig()}</div></div></div>`;
 }
 const SEM=[['Lun','T',480],['Mar','T',480],['Mié','N',540],['Jue','T',480]];
 function trabajador(){
@@ -202,7 +225,7 @@ function trabajador(){
    ${S.ac?`<div class="avi ${S.ac.ok?'ok':''}">${S.ac.ok?'Aceptaste tu semana. La oficina ya lo ve.':'Aclaración enviada: «'+esc(S.ac.x)+'». Tus registros originales se conservan.'}</div>`:''}</div>
    ${S.ac?'':S.tw==='acl'?`<form class="pie" id="facl"><label for="acl">¿Qué no coincide?<textarea id="acl" rows="2" maxlength="200" required placeholder="Ej. El viernes salí más tarde"></textarea></label><button class="pri">Enviar aclaración</button><button type="button" class="lin" data-a="tw" data-x="semana">Cancelar</button></form>`:`<div class="pie">${listo?'':'<p class="sm mut">Podrás aceptar cuando termine tu semana.</p>'}<button class="pri" data-a="acepta" ${listo?'':'disabled'}>Aceptar mi semana</button><button class="lin" data-a="tw" data-x="acl">Pedir una aclaración</button></div>`}`;
   x=`<div class="cab"><div class="seg"><button data-a="tw" data-x="semana" aria-pressed="${S.tw!=='qr'}">Mi semana</button><button data-a="tw" data-x="qr" aria-pressed="${S.tw==='qr'}">Mi QR</button></div></div>`+x;
-  return`<div class="duo">${cel(x)}<div class="lado"><h2>Martín ve lo mismo que la oficina</h2><p>Entra con una liga personal, sin instalar nada. Si no tiene celular, puede revisarlo con el encargado.</p><ul><li>Consulta sus horas de todas las obras.</li><li>Acepta su semana o explica qué no coincide.</li><li>Tiene 15 días para pedir una aclaración; si llega después, se recibe y queda marcada.</li></ul><div>${sig()}</div></div></div>`;
+  return`<div class="duo">${cel(x)}<div class="lado"><h2>Martín puede revisar sus horas</h2><p>Entra con una liga personal, sin instalar nada. Si no tiene celular, puede revisarlo con el encargado.</p><ul><li>Consulta sus horas de todas las obras.</li><li>Acepta su semana o explica qué no coincide.</li><li>Tiene 15 días para pedir una aclaración; si llega después, se recibe y queda marcada.</li></ul><div>${sig()}</div></div></div>`;
 }
 function filas(list,due){return`<div class="fila e"><span></span>${eje()}<span></span><span></span></div>`+list.map(w=>{const c=calc(w.id,true);let e='';
   if(c.falta)e=due?`<button class="pri" data-a="corr" data-x="${esc(w.id)}">Falta salida: corregir</button>`:'<span class="chip w">Falta salida</span>';
@@ -211,13 +234,28 @@ function filas(list,due){return`<div class="fila e"><span></span>${eje()}<span><
   else if(c.corr)e=`<button data-a="hist" data-x="${esc(w.id)}">Corregido: ver rastro</button>`;
   else e=c.en?'<span class="chip o">En obra</span>':c.br?'<span class="chip">En descanso</span>':c.l.length?'<span class="chip">Terminó</span>':'<span class="chip">Sin registros</span>';
   return`<div class="fila"><div><b>${esc(w.n)}</b><br><span class="sm mut">${due&&w.e==='S'?E.S:esc(w.p)}</span></div>${pista(c.g)}<div class="h">${hm(c.m)}${c.x?`<small>${hm(c.x)} extra</small>`:''}</div><div class="est">${e}</div></div>`}).join('')}
+function reg(){const R=[];
+  for(const w of W()){if(!AS[w.id])continue;
+    D.forEach((d,i)=>{if(i<4){const h=HI[w.id]?.[i];if(h!==undefined)R.push({i,w,o:AS[w.id],f:true,x:h});else{const o=w.id==='martin'&&i===2?'N':AS[w.id];R.push({i,w,o,m:w.id==='martin'&&i===2?540:480})}}
+      else{const c=calc(w.id,true);if(!c.l.length)R.push({i,w,o:AS[w.id],f:S.t>=LIM,pl:S.t<LIM,x:mot(w.id,true)?.x||''});else R.push({i,w,o:[...new Set(c.l.map(e=>e.o))].join(''),m:c.m,c,hoy:true})}})}
+  return R.sort((a,b)=>b.i-a.i)}
+const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function resul(){const q=S.q,R=reg().filter(r=>(!q.f||r.f)&&(!q.n||norm(r.w.n).includes(norm(q.n)))&&(!q.o||r.o.includes(q.o))&&(q.d===''||r.i===+q.d)),f=R.filter(r=>r.f),sm=f.filter(r=>!r.x).length;
+  return`<p style="margin-bottom:10px"><b>${R.length} ${R.length===1?'resultado':'resultados'}</b><span class="mut">: ${f.length} ${f.length===1?'falta':'faltas'}, ${sm} sin motivo</span></p>`+(R.map(r=>`<div class="res"><span class="mut">${D[r.i].slice(0,3)} ${11+r.i}</span><div><b>${esc(r.w.n)}</b>${r.w.e==='S'?`<br><span class="sm mut">${E.S}</span>`:''}</div><span>${[...r.o].map(o=>O[o]).join(' y ')}</span><div>${r.f?`Faltó <span class="chip ${r.x?'':'w'}">${esc(r.x||'Sin motivo')}</span>`:r.pl?'<span class="chip">Por llegar</span>':r.c?.falta?'<span class="chip w">Falta su salida</span>':`${hm(r.m)} h${r.hoy?` <button class="lin" style="font-size:14px;padding:4px 10px" data-a="hist" data-x="${esc(r.w.id)}">Ver registros</button>`:''}`}</div></div>`).join('')||'<p class="mut">Nada coincide. Quita un filtro o cambia el nombre.</p>')}
 function constructora(){
+  const tabs=`<div class="sub">${[['faltas','Quién faltó'],['consultar','Consultar'],['horas','Horas y costo']].map(([k,n])=>`<button data-a="d" data-x="${k}" aria-pressed="${k===S.d}">${n}</button>`).join('')}</div>`;
+  if(S.d==='consultar')return tabs+`<h2 style="margin-bottom:16px">Consultar la semana</h2><div class="fil"><label for="qn">Persona<input id="qn" type="search" data-q="n" value="${esc(S.q.n)}" placeholder="Escribe un nombre" autocomplete="off"></label><label for="qo">Obra<select id="qo" data-q="o"><option value="">Todas</option>${Object.keys(O).map(k=>`<option value="${k}" ${S.q.o===k?'selected':''}>${O[k]}</option>`).join('')}</select></label><label for="qd">Día<select id="qd" data-q="d"><option value="">Toda la semana</option>${D.map((d,i)=>`<option value="${i}" ${S.q.d===String(i)?'selected':''}>${d} ${11+i}${i===4?' (hoy)':''}</option>`).join('')}</select></label><label class="ck" for="qf"><input id="qf" type="checkbox" data-q="f" ${S.q.f?'checked':''}>Solo faltas</label></div><div id="res" aria-live="polite">${resul()}</div><div class="sig">${sig()}</div>`;
+  if(S.d==='faltas'){const te=S.t<LIM,L=['T','N'].map(o=>({o,a:aus(o,true),n:asg(o)})),n=L[0].a.length+L[1].a.length,sm=L.flatMap(l=>l.a).filter(w=>!mot(w.id,true)).length;
+    return tabs+`<div class="tot"><b>${n}</b><p><strong>${te?(n===1?'persona por llegar':'personas por llegar'):(n===1?'persona faltó hoy':'personas faltaron hoy')}</strong>, de ${L[0].n+L[1].n} registradas<br>${te?'Desde las 8:15 cuentan como falta.':sm?`${sm} sin motivo`:n?'Todas tienen motivo':'Todos llegaron'}</p></div>
+    <div class="falt">${L.map(({o,a,n})=>`<section class="fo"><header class="${o}"><h3>${O[o]}</h3><div style="text-align:right"><b>${a.length}</b> de ${n}</div></header><div class="in">${a.map(w=>{const m=mot(w.id,true);return`<div class="per"><div><b>${esc(w.n)}</b><br><span class="sm mut">${w.e==='S'?E.S:esc(w.p)}</span></div>${te?'':`<div style="text-align:right"><span class="chip ${m?'':'w'}" style="white-space:normal">${m?esc(m.x):'Sin motivo'}</span>${m?`<br><span class="sm mut">Anotado ${hm(m.t)}</span>`:''}</div>`}</div>`}).join('')||'<p style="padding-block:12px">No falta nadie.</p>'}</div></section>`).join('')}</div>
+    ${S.on?'':'<div class="avi" style="margin-top:16px">Nave Poniente no tiene señal desde las 12:35. Lo que registren allá aparecerá al reconectarse.</div>'}
+    <p class="sm mut" style="margin-top:14px">Quien se registra en otra obra no cuenta como falta.</p><div class="sig">${sig()}</div>`}
   const t={T:{m:0,s:0,c:0,p:0},N:{m:0,s:0,c:0,p:0}};
   for(const w of W()){const c=calc(w.id,true);if(c.en&&!c.falta)t[c.en].p++;for(const s of c.g){if(s.dud)continue;const d=s.b-s.a;t[s.o][w.e==='C'?'m':'s']+=d;t[s.o].c+=(d+s.x)/60*w.c}}
-  return`<div class="enc"><div><h2>${E.C}: hoy en tus obras</h2><p class="mut">Viernes 15 de enero, ${hm(S.t)}</p></div><button class="lin" data-a="rep" data-x="martin">Ver reporte de Martín</button></div>
+  return tabs+`<div class="enc"><div><h2>Horas y costo de hoy</h2><p class="mut">Viernes 15 de enero, ${hm(S.t)}</p></div><button class="lin" data-a="rep" data-x="martin">Ver reporte de Martín</button></div>
   ${S.on?'':`<div class="avi" style="margin-bottom:16px">Nave Poniente no tiene señal desde las 12:35. Lo que registren allá aparecerá al reconectarse.</div>`}
   <div class="obras">${['T','N'].map(o=>`<div class="ob ${o}"><h3>${O[o]}</h3><div><b>${hm(t[o].m)}</b>horas propias</div><div><b>${hm(t[o].s)}</b>del subcontratista</div><div><b>${mx(t[o].c)}</b>mano de obra propia</div><p>${t[o].p} ${t[o].p===1?'persona':'personas'} en obra ahora</p></div>`).join('')}</div>
-  <h3 style="margin-bottom:8px">Quién trabajó, dónde y cuánto</h3>${filas(W(),true)}
+  <h3 style="margin-bottom:8px">Quién trabajó, dónde y cuánto</h3>${filas(W().filter(w=>calc(w.id,true).l.length),true)}
   <p class="sm mut" style="margin-top:14px">Azul: Torre Mirador. Rojo: Nave Poniente. Amarillo: tiempo extra, después de 8 horas. El costo es un estimado con el pago por hora que captura la empresa y el tiempo extra al doble; no es la nómina ni incluye cuotas.</p><div class="sig">${sig()}</div>`;
 }
 function subcontratista(){
@@ -238,17 +276,19 @@ function rep(){const c=calc('martin',true),R=c.g.filter(s=>!s.vivo).map(s=>({obr
   abrir(`<h2>Reporte de jornada</h2><div class="seg">${['PDF','CSV','JSON'].map(f=>`<button data-a="fmt" data-x="${f}" aria-pressed="${f===fmt}">${f}</button>`).join('')}</div>${fmt==='PDF'?pdf:`<pre>${esc(fmt==='CSV'?csv:JSON.stringify(j,null,2))}</pre>`}<p class="sm mut">Vista previa. En la versión real se descarga en los tres formatos.</p><div class="fin">${cer}</div>`)}
 function pinta(foco){
   $('pasos').innerHTML=M.map((m,i)=>`<button data-a="paso" data-x="${i}" ${i===S.m?'aria-current="step"':''}><b>${m.h}</b>${m.x}</button>`).join('');
-  $('nav').innerHTML=Object.keys(V).map(k=>`<button data-a="vista" data-x="${k}" aria-pressed="${k===S.v}">${V[k]}</button>`).join('');
+  $('nav').innerHTML=Object.keys(V).map((k,i)=>`<button data-a="vista" data-x="${k}" aria-pressed="${k===S.v}" ${i>1?'class="otra"':''}>${V[k]}</button>`).join('');
   $('v').innerHTML={encargado,trabajador,constructora,subcontratista}[S.v]();
   if(foco)document.querySelector(foco)?.focus({preventScroll:true});
 }
-function paso(i){const m=M[i];Object.assign(S,{m:i,v:m.v,t:m.t,o:m.o,on:m.on,ph:'lista',w:'martin',pin:'',tw:'semana',msg:''});
+function paso(i,ini){const m=M[i];Object.assign(S,{m:i,v:m.v,t:m.t,o:m.o,on:m.on,ph:'lista',w:'martin',pin:'',tw:'semana',msg:'',d:m.d||S.d});
   S.c=S.c.filter(e=>e.w!=='martin'&&e.t<m.t).concat(G.filter(e=>e.t<m.t));
-  if(i<3){S.ac=null;S.tr=false;S.c=S.c.filter(e=>!e.corr)}
-  pinta(`#pasos [data-x="${i}"]`);
+  if(i<2)S.mo={};else if(!S.mo.saul)S.mo.saul={x:'Permiso',t:510};
+  if(i<4){S.ac=null;S.tr=false;S.c=S.c.filter(e=>!e.corr)}
+  pinta(ini?'':`#pasos [data-x="${i}"]`);
   const p=$('pasos'),b=p.children[i];p.scrollTo({left:b.offsetLeft-p.offsetLeft-16});
-  scrollTo({top:0});}
+  if(!ini)scrollTo({top:0});}
 const A={
+  d:x=>{S.d=x;pinta(`[data-a=d][data-x=${x}]`)},mot:x=>{S.fw=x;S.ph='mot';pinta('[data-a=pon]')},pon:x=>{S.mo[S.fw]={x,t:S.t,off:!S.on};S.ph='lista';pinta('[data-a=scan]')},
   paso:x=>paso(+x),vista:x=>{S.v=x;try{history.replaceState(null,'','#'+x)}catch{}pinta(`#nav [data-x="${x}"]`)},
   lista:()=>{S.ph='lista';S.pin='';pinta('[data-a=scan]')},scan:()=>{S.ph='scan';pinta('[data-a=leer]')},
   leer:()=>{S.ph='pin';S.pin='';S.k=opc(S.w)[0];pinta('[data-a=n]')},k:x=>{S.k=x;pinta(`[data-a=k][data-x=${x}]`)},
@@ -261,7 +301,9 @@ const A={
   hist,rep,fmt:x=>{fmt=x;rep();document.querySelector(`#dlg [data-x=${x}]`).focus()},cerrar:()=>$('dlg').close()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.x)});
 document.addEventListener('change',e=>{const c=e.target.dataset.c;if(c==='obra'){S.o=e.target.value;pinta('#obra')}if(c==='quien'){S.w=e.target.value;pinta('#quien')}});
+document.addEventListener('input',e=>{const k=e.target.dataset.q;if(k){S.q[k]=k==='f'?e.target.checked:e.target.value;$('res').innerHTML=resul()}});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+  if(f.id==='fmot'){const x=$('otro').value.trim();if(x)A.pon(x)}
   if(f.id==='facl'){const x=$('acl').value.trim();if(x){S.ac={x};S.tw='semana';pinta()}}
   if(f.id==='falta'){const n=$('an').value.trim(),p=$('ap').value.trim();if(!n||!p)return;S.nw.push({id:'n'+S.nw.length,n,p,e:'S',c:0});S.msg=`${n} ya puede registrarse en obra. Aparece en la lista del encargado.`;pinta('#an')}
   if(f.id==='fcorr'){const[a,b]=$('ch').value.split(':').map(Number),t=a*60+b,id=f.dataset.w,l=calc(id,true).l.at(-1),x=$('cm').value.trim();
@@ -270,7 +312,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
 });
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(V[h]&&h!==S.v){S.v=h;pinta()}});
 const hot=self.claude?.hot;hot?.snapshot?.(()=>S);
-const start=d=>{if(d&&d.v)S={...S,...d};else if(V[location.hash.slice(1)]){const h=location.hash.slice(1);if(h!=='encargado')paso(M.findIndex(m=>m.v===h))}pinta()};
+const start=d=>{const h=location.hash.slice(1);if(d&&d.ver===2){S={...S,...d};return pinta()}paso(h==='encargado'?0:h&&V[h]&&h!=='constructora'?4:2,true);if(V[h]&&h!==S.v){S.v=h;pinta()}};
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>
