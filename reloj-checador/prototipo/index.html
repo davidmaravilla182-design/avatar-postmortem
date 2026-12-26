@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Un día entre dos obras</title>
+<meta name="claude:search" content="Prototipo navegable de un registro de asistencia para constructoras, con datos de ejemplo. El dueño recibe un aviso cada mañana y ve cuántas personas faltaron en cada obra y si el encargado ya anotó el motivo, y puede consultar la semana por persona, obra o día. La oficina prepara el reporte de jornada en PDF, CSV o JSON. También muestra el celular del encargado y a un trabajador que cambia de obra sin señal. Amarillo de maquinaria sobre blanco. También: reloj checador, control de asistencia en obra, maqueta de app.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1915);--ink:light-dark(#1b1912,#f4f1e6);--mut:light-dark(#5f5a4a,#b8b19c);--line:light-dark(#dedacb,#3b382d);--soft:light-dark(#f5f2e7,#25231c);--yel:#ffc629;--dark:#1b1912;
+--T:light-dark(#2257c4,#6d9bff);--N:light-dark(#c2401c,#ff8a63);--onbar:light-dark(#fff,#14130f);--ok:light-dark(#1c6b3c,#7fd6a0);--warn:light-dark(#8c2f0c,#ffb193);--warnbg:light-dark(#ffe9df,#45251a);--okbg:light-dark(#e2f3e7,#1d3a28)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,46px)}h2{font-size:30px}h3{font-size:21px}p{margin:0}
+.wrap{max-width:1240px;margin:auto;padding-inline:clamp(16px,4vw,40px)}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;touch-action:manipulation;border:0;border-radius:10px;min-height:44px;padding:8px 16px;font-weight:600;background:var(--soft)}
+button:active{transform:scale(.98)}button:disabled{opacity:.5;cursor:default;transform:none}
+:focus-visible{outline:3px solid var(--T);outline-offset:2px}
+.pri{background:var(--yel);color:var(--dark)}
+.lin{background:none;border:1.5px solid var(--line)}
+input,select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.mut{color:var(--mut)}.sm{font-size:14px}
+/* franja */
+.top{background:var(--yel);color:var(--dark);padding-block:22px 18px}
+.top .hd{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:end;justify-content:space-between}
+.top p{max-width:56ch}
+.pasos{display:flex;gap:8px;overflow-x:auto;margin-top:16px;padding:3px 3px 6px;scrollbar-width:none}
+.pasos button{flex:1 0 168px;text-align:left;background:#ffdf85;color:var(--dark);padding:10px 12px;line-height:1.25;font-weight:500;font-size:15px;align-self:stretch}
+.pasos b{display:block;font:700 20px "Barlow Condensed",sans-serif}
+.pasos [aria-current=step]{background:var(--dark);color:#fff}
+/* vistas */
+nav{border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav button{flex:none;background:none;border-radius:0;color:var(--mut);padding:12px 14px;border-bottom:4px solid transparent}
+nav [aria-pressed=true]{color:var(--ink);border-color:var(--yel)}
+main{padding-block:28px 56px}
+.duo{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start;max-width:1000px;margin:auto}
+.lado{display:grid;gap:18px;padding-top:12px}
+.lado ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.falt{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.fo{border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.fo header{padding:16px 20px;color:var(--onbar);display:flex;justify-content:space-between;gap:12px;align-items:end}
+.fo header b{font:700 44px/1 "Barlow Condensed",sans-serif}.fo .in{padding:6px 20px 14px}
+.tot{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:end;margin-bottom:22px}.tot b{font:700 clamp(64px,11vw,104px)/.85 "Barlow Condensed",sans-serif}
+.tot p{flex:1;font-size:19px;line-height:1.35}
+.sub{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:24px}.sub [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.fil{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:12px;align-items:end;margin-bottom:16px}
+.fil .ck{display:flex;align-items:center;gap:8px;min-height:44px}.fil .ck input{width:22px;min-height:22px;accent-color:var(--T)}
+.res{display:grid;grid-template-columns:70px 1.3fr 1.5fr 1.6fr;gap:14px;padding-block:11px;border-top:1px solid var(--line);align-items:center;line-height:1.3}
+nav .otra{font-weight:500;font-size:15px}nav .otra:first-of-type{margin-left:auto}
+.mot{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mot button{min-height:56px;line-height:1.2}
+/* aviso */
+.blo{flex:1;background:#2257c4;color:#fff;padding:44px 14px 20px;display:flex;flex-direction:column;gap:6px;text-align:center}
+.blo .hora{font-size:88px}.noti{margin-top:34px;background:#fff;color:#1b1912;border-radius:18px;padding:14px 16px;text-align:left;font-weight:400;line-height:1.4;width:100%}
+.noti span{display:flex;justify-content:space-between;font-size:14px;color:#5f5a4a}.noti b{display:block;font-size:19px;margin-block:4px 2px}
+.ajs{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;background:var(--soft);border-radius:12px;padding:10px 12px 10px 18px;margin-top:20px}.ajs button{background:var(--bg)}
+.ck2{display:flex;gap:10px;align-items:center;min-height:44px}.ck2 input{width:22px;min-height:22px;flex:none;accent-color:var(--T)}
+/* oficina */
+.rev{background:var(--warnbg);border-radius:14px;padding:18px 20px;margin-top:8px}.rev.ok{background:var(--okbg);color:var(--ok)}
+.rev .per{border-color:light-dark(#e8c9ba,#6a3d2c)}.rev .per button{background:var(--bg)}.rev .per+p{margin-top:10px}
+.hoja{border:1.5px solid var(--line);border-radius:6px;padding:clamp(16px,3vw,34px)}
+.hoja h4{margin:22px 0 2px;font-size:18px}.hoja table{min-width:800px;table-layout:fixed;font-size:14px;font-variant-numeric:tabular-nums}.hoja td{vertical-align:top}.hoja .scroll,.scroll{overflow-x:auto}
+.hoja th:nth-child(1){width:66px}.hoja th:nth-child(2){width:190px}.hoja th:nth-child(n+3):nth-child(-n+6){width:62px}.hoja th:nth-child(7){width:112px}
+.fil.f2{grid-template-columns:1fr 1fr}.fil.f2>*{grid-column:auto}@media(max-width:560px){.fil.f2{grid-template-columns:minmax(0,1fr)}}
+pre{max-height:460px;overflow:auto}
+/* celular */
+.cel{background:#1b1912;border-radius:42px;padding:11px;box-shadow:0 0 0 2px #45413300,0 14px 30px #0002}
+.pan{background:var(--bg);border-radius:32px;height:690px;overflow:hidden;display:flex;flex-direction:column}
+.bar{display:flex;justify-content:space-between;padding:11px 24px 7px;font-weight:600;font-size:14px}
+.cab{padding:8px 18px 14px;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.cue{flex:1;overflow-y:auto;padding:16px 18px;display:grid;gap:14px;align-content:start;overscroll-behavior:contain}
+.pie{padding:12px 18px 20px;display:grid;gap:8px;border-top:1px solid var(--line)}
+.pie button,.big{min-height:56px;font-size:18px}
+.avi{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:15px;font-weight:500}
+.avi.ok{background:var(--okbg);color:var(--ok)}
+.per{display:flex;gap:11px;align-items:center;padding-block:9px;border-bottom:1px solid var(--line);line-height:1.3}
+.per>div{flex:1}.per:last-child{border:0}
+.ava{flex:none!important;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--soft)}
+.chip{display:inline-block;font-size:13px;font-weight:600;border-radius:6px;padding:2px 8px;background:var(--soft);white-space:nowrap}
+.chip.w{background:var(--warnbg);color:var(--warn)}.chip.o{background:var(--okbg);color:var(--ok)}
+.vis{background:#2a2820;border-radius:18px;padding:26px;display:grid;place-items:center;gap:12px;color:#fff;text-align:center}
+.cred{background:#fff;color:#1b1912;border-radius:12px;padding:14px;width:178px;line-height:1.25}
+.cred svg,.qr svg{width:100%;display:block}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.seg button{padding:6px 4px;font-size:15px;line-height:1.15}
+.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.dots{display:flex;gap:14px;justify-content:center}
+.dots i{width:15px;height:15px;border-radius:50%;border:2px solid var(--ink)}.dots i.f{background:var(--ink)}
+.tec{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tec button{min-height:52px;font-size:22px}
+.hora{font:700 64px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+/* tiempo */
+.eje,.pista{position:relative}
+.eje{height:20px;font-size:13px;color:var(--mut)}.eje span{position:absolute;transform:translateX(-50%)}
+.pista{height:34px;border-radius:7px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/7)),var(--soft)}
+.pista i{position:absolute;top:0;bottom:0;border-radius:6px;font-style:normal;font-size:13px;font-weight:600;color:var(--onbar);display:grid;place-items:center;overflow:hidden;white-space:nowrap}
+.T{background:var(--T)}.N{background:var(--N)}
+.pista .dud{background:repeating-linear-gradient(45deg,var(--N) 0 5px,transparent 5px 10px)}.pista .dud.T{background:repeating-linear-gradient(45deg,var(--T) 0 5px,transparent 5px 10px)}
+.pista .ex{top:auto;height:6px;border-radius:0;background:var(--yel)}
+.fila{display:grid;grid-template-columns:190px minmax(0,1fr) 82px 176px;gap:16px;align-items:center;padding-block:10px;border-top:1px solid var(--line);line-height:1.3}
+.fila .h{font:700 23px "Barlow Condensed",sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+.fila .h small{display:block;font:500 13px Barlow,sans-serif;color:var(--mut)}
+.fila.e{border:0;padding:0}.fila button{font-size:14px;padding:6px 12px;width:100%}
+.enc{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:end;margin-bottom:18px}
+.obras{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:26px}
+.ob{border-radius:14px;padding:18px 20px;color:var(--onbar);display:flex;flex-wrap:wrap;gap:6px 26px;align-items:end}
+.ob h3{width:100%}.ob b{display:block;font:700 40px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.ob p{width:100%;font-size:14px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:34px;align-items:start}
+.dos section{display:grid;gap:12px}
+.dia{display:grid;grid-template-columns:44px 1fr 62px;gap:10px;align-items:center;font-size:15px}
+.dia .pista{height:16px}.dia b{text-align:right;font-variant-numeric:tabular-nums}
+.vv{display:grid;grid-template-columns:1fr 1fr;gap:20px}.vv ul{margin:6px 0 0;padding-left:18px}
+dialog{width:min(680px,calc(100vw - 24px));max-height:88dvh;border:0;border-radius:18px;padding:22px;background:var(--bg);color:var(--ink);overflow:auto}
+dialog::backdrop{background:#000a}dialog>div{display:grid;gap:14px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0;font-size:15px}dt{color:var(--mut)}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+pre{background:var(--soft);border-radius:10px;padding:14px;margin:0;overflow-x:auto;font-size:13px;line-height:1.5}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid var(--line)}
+.fin{display:flex;gap:10px;flex-wrap:wrap}
+footer{background:var(--soft);padding-block:20px;font-size:14px;color:var(--mut)}
+.sig{display:flex;justify-content:center;margin-top:28px}
+@media(hover:hover) and (pointer:fine){button:not(:disabled):hover{filter:brightness(.95)}}
+@media(max-width:820px){.duo{grid-template-columns:minmax(0,1fr);justify-items:center}.duo>*{width:100%;max-width:420px}.dos,.obras,.falt{grid-template-columns:minmax(0,1fr)}.fil{grid-template-columns:1fr 1fr}.fil>:first-child{grid-column:1/-1}.fil .ck{grid-column:1/-1}.res{grid-template-columns:44px minmax(0,1fr);gap:2px 12px}.res>:nth-child(n+3){grid-column:2}nav .otra:first-of-type{margin-left:0}
+.fila{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.fila .eje,.fila .pista{grid-column:1/-1;grid-row:2}.fila .est{grid-column:1/-1}.fila.e>:not(.eje){display:none}}
+@media(max-width:460px){.vv{grid-template-columns:1fr}.cel{border-radius:34px;padding:7px}.pan{border-radius:27px;height:640px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div class="hd"><h1>Un día entre dos obras</h1><p>Prototipo para tocar. Personas, empresas y cifras son de ejemplo; nada se guarda ni se envía.</p></div>
+<div class="pasos" id="pasos" aria-label="Momentos del día"></div>
+</div></header>
+<nav aria-label="Quién lo ve"><div class="wrap" id="nav"></div></nav>
+<main><div class="wrap" id="v"></div></main>
+<footer><div class="wrap">Viernes 15 de enero de 2027, fecha simulada. Es una muestra de pantallas: no es un producto terminado ni prueba el cumplimiento de las disposiciones de la STPS.</div></footer>
+<dialog id="dlg" aria-label="Detalle"></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const hm=t=>`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`,hh=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0'),mx=n=>'$'+Math.round(n).toLocaleString('es-MX');
+const O={T:'Torre Mirador',N:'Nave Poniente'},E={C:'Constructora Ejemplo',S:'Eléctrica Muestra'};
+const K={entrada:'Entrada',cambio:'Cambio de obra',desc:'Inicia descanso',fin:'Termina descanso',salida:'Salida'};
+const W0=[['martin','Martín Solís','Albañil','C',95],['julio','Julio Becerra','Fierrero','C',105],['lidia','Lidia Franco','Operadora de grúa','C',140],['rosa','Rosa Cruz','Ayudante general','C',75],['omar','Omar Téllez','Carpintero','C',110],['ivan','Iván Rueda','Electricista','S',0],['noe','Noé Paredes','Ayudante electricista','S',0],['saul','Saúl Medina','Albañil','C',95],['pedro','Pedro Aguirre','Peón','C',70],['nora','Nora Ibarra','Ayudante general','C',75]].map(([id,n,p,e,c])=>({id,n,p,e,c}));
+const AS={martin:'T',julio:'T',lidia:'T',ivan:'T',saul:'T',pedro:'T',rosa:'N',omar:'N',noe:'N',nora:'N'};
+const MO=['Permiso','Motivo de salud','Vacaciones','Incapacidad','No avisó'];
+const HI={pedro:{0:'No avisó',3:''},nora:{2:'Incapacidad',3:'Incapacidad'},lidia:{1:'Permiso'}};
+const D=['Lunes','Martes','Miércoles','Jueves','Viernes'];
+const B=[];
+const dia=(w,o,a,b)=>{B.push({w,o,t:a,k:'entrada'},{w,o,t:780,k:'desc'},{w,o,t:840,k:'fin'});if(b)B.push({w,o,t:b,k:'salida'})};
+dia('julio','T',418,958);dia('lidia','T',422,962);dia('rosa','N',415,955);dia('omar','N',418,0);dia('ivan','T',480,1020);dia('noe','N',485,1025);
+B.forEach(e=>e.off=e.o==='N'&&e.t>=755);
+const G=[{w:'martin',o:'T',t:420,k:'entrada'},{w:'martin',o:'N',t:760,k:'cambio',off:true},{w:'martin',o:'N',t:840,k:'desc',off:true},{w:'martin',o:'N',t:900,k:'fin',off:true},{w:'martin',o:'N',t:1080,k:'salida',off:true}];
+const M=[{h:'7:00',x:'Martín entra a la obra',v:'encargado',t:420,o:'T',on:true},{h:'8:30',x:'El encargado anota por qué faltaron',v:'encargado',t:510,o:'T',on:true},{h:'9:00',x:'Al dueño le llega el aviso',v:'constructora',t:540,o:'T',on:true,d:'aviso'},{h:'12:40',x:'Martín cambia de obra, sin señal',v:'encargado',t:760,o:'N',on:false},{h:'18:20',x:'El dueño consulta el día',v:'constructora',t:1100,o:'N',on:true,d:'consultar'},{h:'18:30',x:'La oficina prepara el reporte',v:'oficina',t:1110,o:'N',on:true}];
+const V={constructora:'Dueño',encargado:'Encargado de obra',oficina:'Oficina',trabajador:'Trabajador',subcontratista:'Subcontratista'};
+let S={m:0,v:'encargado',t:420,o:'T',on:true,c:[],nw:[],ph:'lista',w:'martin',k:'',pin:'',last:null,ac:null,tr:false,tw:'semana',msg:'',ver:4,hi:{},cu:{},rp:{w:'',p:'sem',f:'PDF'},ch:{},mo:{},d:'aviso',av:{t:540,on:true,cero:true},fw:'',q:{n:'',o:'',d:'',f:true}};
+const W=()=>W0.concat(S.nw),wk=id=>W().find(x=>x.id===id);
+const ini=n=>esc(n.split(' ').map(x=>x[0]).slice(0,2).join(''));
+const evs=of=>B.concat(S.c).filter(e=>e.t<=S.t&&(!of||S.on||!e.off)).sort((a,b)=>a.t-b.t);
+const pend=()=>S.on?0:evs().filter(e=>e.off).length;
+// tramos de una persona; el tiempo extra es lo que pasa de 8 horas
+function calc(id,of){
+  const l=evs(of).filter(e=>e.w===id),g=[];let op=null,br=false,cam=false;
+  for(const e of l){
+    if(op&&e.k!=='fin'){op.b=e.t;g.push(op);op=null}
+    if(e.k==='cambio')cam=true;
+    br=e.k==='desc';
+    if(['entrada','cambio','fin'].includes(e.k))op={o:e.o,a:e.t};
+  }
+  let falta=false;
+  if(op){falta=S.t>=1100;op.b=of&&!S.on&&op.o==='N'?Math.min(S.t,755):S.t;op.vivo=true;op.dud=falta;if(op.b>op.a)g.push(op)}
+  let m=0;for(const s of g){s.x=0;if(s.dud)continue;const d=s.b-s.a;s.x=Math.max(0,Math.min(d,m+d-480));m+=d}
+  return{l,g,m,x:Math.max(0,m-480),en:op?op.o:null,br,cam,falta,corr:l.find(e=>e.corr)};
+}
+// motivos: el dueño solo ve los que ya llegaron
+const mot=(id,of)=>{const m=S.mo[id]||(id==='nora'?{x:'Incapacidad',t:470}:null);return m&&m.t<=S.t&&(!of||S.on||!m.off)?m:null};
+const hora=()=>{M[2].t=S.av.t;M[2].h=hm(S.av.t)};
+const LIM=495; // 8:15, después de esa hora ya cuenta como falta
+const aus=(o,of)=>W().filter(w=>AS[w.id]===o&&!calc(w.id,of).l.length),asg=o=>W().filter(w=>AS[w.id]===o).length;
+const pos=t=>(t-360)/840*100;
+const eje=()=>`<div class="eje">${[8,10,12,14,16,18].map(h=>`<span style="left:${pos(h*60)}%">${h}</span>`).join('')}</div>`;
+const pista=g=>`<div class="pista" role="img" aria-label="${g.map(s=>`${O[s.o]} de ${hm(s.a)} a ${s.dud?'sin salida':hm(s.b)}`).join(', ')||'Sin registros'}">${g.map(s=>`<i class="${s.dud?'dud ':''}${s.o}" style="left:${pos(s.a)}%;width:${pos(s.b)-pos(s.a)}%">${!s.dud&&s.b-s.a>=150?hm(s.b-s.a)+' h':''}</i>${s.x?`<i class="ex" style="left:${pos(s.b-s.x)}%;width:${pos(s.b)-pos(s.b-s.x)}%"></i>`:''}`).join('')}</div>`;
+function qr(id){let s=0;for(const c of id)s=(s*31+c.charCodeAt(0))>>>0;let r='';const f=(x,y)=>r+=`<rect x="${x}" y="${y}" width="1.04" height="1.04"/>`;
+  const eye=(x,y)=>x<8&&y<8||x>12&&y<8||x<8&&y>12;
+  for(let y=0;y<21;y++)for(let x=0;x<21;x++){s=(s*1103515245+12345)>>>0;if(!eye(x,y)&&(s>>>16)%2)f(x,y)}
+  for(const[a,b]of[[0,0],[14,0],[0,14]])r+=`<path fill-rule="evenodd" d="M${a} ${b}h7v7h-7zM${a+1} ${b+1}v5h5v-5z"/><rect x="${a+2}" y="${b+2}" width="3" height="3"/>`;
+  return`<svg viewBox="0 0 21 21" fill="#1b1912" role="img" aria-label="Credencial QR de ejemplo">${r}</svg>`}
+const opc=id=>{const c=calc(id);return c.en?(c.en!==S.o?['cambio']:['salida','desc']):c.br?(c.l.at(-1).o===S.o?['fin','salida']:['cambio']):['entrada']};
+const cel=x=>`<div class="cel"><div class="pan"><div class="bar"><span>${hm(S.t)}</span><span>${S.on?'Con señal':'Sin señal'}</span></div>${x}</div></div>`;
+const sig=()=>S.m<5?`<button class="pri" data-a="paso" data-x="${S.m+1}">Siguiente: ${M[S.m+1].h}, ${M[S.m+1].x.toLowerCase().replace('martín','Martín')}</button>`:`<button class="pri" data-a="paso" data-x="0">Volver a empezar el día</button>`;
+
+function encargado(){
+  const p=pend(),w=wk(S.w);let x;
+  if(S.ph==='lista'){
+    const aqui=W().map(w=>({w,c:calc(w.id)})).filter(({c})=>c.en===S.o||c.br&&c.l.at(-1).o===S.o);
+    x=`<div class="cab"><label for="obra">Estás registrando en<select id="obra" data-c="obra">${Object.keys(O).map(k=>`<option value="${k}" ${k===S.o?'selected':''}>${O[k]}</option>`).join('')}</select></label></div>
+    <div class="cue">${S.on?'':`<div class="avi">Puedes seguir registrando. ${p} ${p===1?'registro guardado':'registros guardados'} en este celular; se ${p===1?'envía':'envían'} al volver la señal.</div>`}
+    ${(()=>{const a=aus(S.o);return a.length?`<h3>${S.t<LIM?'Por llegar':'Faltaron'}: ${a.length} de ${asg(S.o)}</h3><div>${a.map(w=>{const m=mot(w.id);return`<div class="per"><div><b>${esc(w.n)}</b><br><span class="sm mut">${m?esc(m.x):esc(w.p)}</span></div>${S.t<LIM?'':`<button class="${m?'':'pri'}" data-a="mot" data-x="${esc(w.id)}" aria-label="${m?'Cambiar':'Poner'} motivo de ${esc(w.n)}">${m?'Cambiar':'Poner motivo'}</button>`}</div>`}).join('')}</div>`:''})()}
+    <h3>${aqui.length} ${aqui.length===1?'persona':'personas'} en esta obra</h3><div>${aqui.map(({w,c})=>`<div class="per"><span class="ava">${ini(w.n)}</span><div><b>${esc(w.n)}</b><br><span class="sm mut">${esc(w.p)}${w.e==='S'?' · '+E.S:''}</span></div><span class="chip">${c.br?'Descanso':'Desde '+hm(c.l.filter(e=>['entrada','cambio'].includes(e.k)).at(-1).t)}</span></div>`).join('')||'<p class="mut">Todavía no llega nadie. Escanea la primera credencial.</p>'}</div></div>
+    <div class="pie"><button class="pri" data-a="scan">Escanear credencial</button></div>`;
+  }else if(S.ph==='mot'){const f=wk(S.fw);
+    x=`<div class="cab"><h3>¿Por qué faltó ${esc(f.n)}?</h3></div><div class="cue"><div class="mot">${MO.map(m=>`<button data-a="pon" data-x="${m}" ${mot(f.id)?.x===m?'aria-pressed="true"':''}>${m}</button>`).join('')}</div><form id="fmot" style="display:grid;gap:8px"><label for="otro">Otro motivo<input id="otro" maxlength="60" required autocomplete="off" placeholder="Escríbelo corto"></label><button class="lin">Guardar otro motivo</button></form><p class="sm mut">Basta el motivo general. No escribas diagnósticos.</p></div><div class="pie"><button class="lin" data-a="lista">Cancelar</button></div>`;
+  }else if(S.ph==='scan'){
+    x=`<div class="cab"><h3>Escanear credencial</h3></div><div class="cue"><div class="vis"><div class="cred">${qr(w.id)}<div style="margin-top:9px"><b>${esc(w.n)}</b><br><span class="sm">${esc(w.p)}</span></div></div><span class="sm">Apunta al QR, impreso o en su celular</span></div>
+    <label for="quien">Persona de la muestra<select id="quien" data-c="quien">${W().map(w=>`<option value="${esc(w.id)}" ${w.id===S.w?'selected':''}>${esc(w.n)}</option>`).join('')}</select></label></div>
+    <div class="pie"><button class="pri" data-a="leer">Leer credencial de ${esc(w.n.split(' ')[0])}</button><button class="lin" data-a="lista">Cancelar</button></div>`;
+  }else if(S.ph==='pin'){
+    const c=calc(w.id);
+    x=`<div class="cab"><h3>${esc(w.n)}</h3><span class="sm mut">${esc(w.p)} · ${E[w.e]}</span></div><div class="cue">
+    ${S.k==='cambio'?`<div class="avi">Venía de ${O[c.en||c.l.at(-1).o]}. Se cierra ese tramo a las ${hm(S.t)} y empieza aquí. Las horas se suman.</div>`:''}
+    <div class="seg">${opc(w.id).map(k=>`<button data-a="k" data-x="${k}" aria-pressed="${k===S.k}">${K[k]}</button>`).join('')}</div>
+    <p style="text-align:center"><b>${esc(w.n.split(' ')[0])}, escribe tu PIN</b><br><span class="sm mut">En la muestra sirve cualquiera</span></p>
+    <div class="dots" aria-label="${S.pin.length} de 4 dígitos">${[0,1,2,3].map(i=>`<i class="${i<S.pin.length?'f':''}"></i>`).join('')}</div>
+    <div class="tec">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-a="n" data-x="${n}">${n}</button>`).join('')}<button data-a="lista" style="font-size:15px;padding:4px">Cancelar</button><button data-a="n" data-x="0">0</button><button data-a="bor" style="font-size:15px;padding:4px">Borrar</button></div></div>`;
+  }else if(S.ph==='foto'){
+    x=`<div class="cab"><h3>Foto de evidencia</h3></div><div class="cue"><div class="vis"><svg viewBox="0 0 200 200" width="230" role="img" aria-label="Retrato ilustrado con casco"><rect width="200" height="200" rx="14" fill="#8fb4c9"/><path d="M0 130h60V60h16v70h124v70H0z" fill="#6c93a9"/><path d="M32 200c4-42 34-54 68-54s64 12 68 54z" fill="#f0672a"/><path d="M70 152l12 48h-14l-10-43zm60 0l-12 48h14l10-43z" fill="#ffe06a"/><path d="M84 128h32v24q-16 14-32 0z" fill="#a8693f"/><ellipse cx="100" cy="104" rx="31" ry="36" fill="#c17f50"/><path d="M62 88q2-44 38-44t38 44z" fill="#ffc629"/><path d="M94 44h12v36H94z" fill="#e5a90c"/><path d="M56 86h88q4 8-4 8H60q-8 0-4-8z" fill="#e5a90c"/><circle cx="88" cy="106" r="3.4" fill="#2b1a10"/><circle cx="112" cy="106" r="3.4" fill="#2b1a10"/><path d="M88 121q12 8 24 0" fill="none" stroke="#6d3d20" stroke-width="3" stroke-linecap="round"/></svg></div><p class="sm mut">Solo queda como evidencia. No hay reconocimiento facial.</p></div>
+    <div class="pie"><button class="pri" data-a="foto">Tomar foto y registrar</button><button class="lin" data-a="lista">Cancelar</button></div>`;
+  }else{
+    const e=S.last,c=calc(e.w);
+    x=`<div class="cue" style="align-content:center;text-align:center;flex:1"><div class="hora">${hm(e.t)}</div><h2>${K[e.k]} registrada</h2><p><b>${esc(w.n)}</b><br>${O[e.o]}</p>
+    <div class="avi ${e.off?'':'ok'}">${e.off?`Guardada en el celular con su hora original. ${pend()} por enviar.`:'Ya la recibió la oficina.'}</div>
+    ${c.m?`<div style="text-align:left;display:grid;gap:6px"><b>Su día: ${hm(c.m)} h${c.x?`, ${hm(c.x)} extra`:''}</b>${pista(c.g)}</div>`:''}</div>
+    <div class="pie"><button class="lin" data-a="lista">Registrar a otra persona</button></div>`.replace('Cambio de obra registrada','Cambio de obra registrado').replace(/(Inicia|Termina) descanso registrada/,'Descanso registrado');
+  }
+  const T={0:['Martín llega a Torre Mirador','Toca «Escanear credencial» y sigue los pasos. Martín no necesita celular: basta su QR, su PIN y una foto.'],1:['Faltaron Saúl y Pedro','Pon el motivo de uno y deja al otro sin motivo. Luego mira cómo lo ve el dueño.'],3:['Lo cambian a Nave Poniente','No hay señal y Martín no era de esta obra. Regístralo igual: el sistema detecta que venía de la otra y no lo cuenta como falta.']}[S.m]||['Registro en obra','El encargado registra a su cuadrilla desde su propio celular.'];
+  return`<div class="duo">${cel(x)}<div class="lado"><h2>${T[0]}</h2><p>${T[1]}</p><ul><li>Solo hace dos cosas: registrar a quien llega y anotar por qué faltó alguien.</li><li>La hora la pone el sistema, no el encargado.</li></ul><div>${sig()}</div></div></div>`;
+}
+const SEM=[['Lun','T',480],['Mar','T',480],['Mié','N',540],['Jue','T',480]];
+function trabajador(){
+  const c=calc('martin',true),listo=c.l.at(-1)?.k==='salida',tot=c.m+1980,ext=c.x+60;let x;
+  if(S.tw==='qr')x=`<div class="cue" style="justify-items:center;text-align:center"><h2>Tu credencial</h2><div class="qr" style="background:#fff;padding:18px;border-radius:14px;width:250px">${qr('martin')}</div><p><b>Martín Solís</b><br>Albañil</p><p class="mut sm">Sirve en todas las obras. Si la pierdes, pide otra y esta deja de funcionar.</p></div>`;
+  else x=`<div class="cue"><h2>Tu semana</h2><p><span class="hora">${hm(tot)}</span> h<br><span class="mut">11 al 15 de enero, ${hm(ext)} h extra</span></p>
+   <div style="display:grid;gap:9px">${SEM.map(([d,o,m])=>`<div class="dia"><span>${d}</span><div class="pista"><i class="${o}" style="left:0;width:${m/660*100}%"></i></div><b>${hm(m)}</b></div>`).join('')}<div class="dia"><span>Vie</span><div class="pista">${(()=>{let a=0;return c.g.map(s=>{const l=a;a+=s.b-s.a;return`<i class="${s.o}" style="left:${l/660*100}%;width:${(s.b-s.a)/660*100}%"></i>`}).join('')})()}</div><b>${hm(c.m)}</b></div></div>
+   <div><h3>Hoy</h3>${c.l.map(e=>`<div class="per"><div>${K[e.k]}<br><span class="sm mut">${O[e.o]}</span></div><b>${hm(e.t)}</b></div>`).join('')||'<p class="mut">Sin registros recibidos.</p>'}</div>
+   ${S.ac?`<div class="avi ${S.ac.ok?'ok':''}">${S.ac.ok?'Aceptaste tu semana. La oficina ya lo ve.':'Aclaración enviada: «'+esc(S.ac.x)+'». Tus registros originales se conservan.'}</div>`:''}</div>
+   ${S.ac?'':S.tw==='acl'?`<form class="pie" id="facl"><label for="acl">¿Qué no coincide?<textarea id="acl" rows="2" maxlength="200" required placeholder="Ej. El viernes salí más tarde"></textarea></label><button class="pri">Enviar aclaración</button><button type="button" class="lin" data-a="tw" data-x="semana">Cancelar</button></form>`:`<div class="pie">${listo?'':'<p class="sm mut">Podrás aceptar cuando termine tu semana.</p>'}<button class="pri" data-a="acepta" ${listo?'':'disabled'}>Aceptar mi semana</button><button class="lin" data-a="tw" data-x="acl">Pedir una aclaración</button></div>`}`;
+  x=`<div class="cab"><div class="seg"><button data-a="tw" data-x="semana" aria-pressed="${S.tw!=='qr'}">Mi semana</button><button data-a="tw" data-x="qr" aria-pressed="${S.tw==='qr'}">Mi QR</button></div></div>`+x;
+  return`<div class="duo">${cel(x)}<div class="lado"><h2>Martín puede revisar sus horas</h2><p>Entra con una liga personal, sin instalar nada. Si no tiene celular, puede revisarlo con el encargado.</p><ul><li>Consulta sus horas de todas las obras.</li><li>Acepta su semana o explica qué no coincide.</li><li>Tiene 15 días para pedir una aclaración; si llega después, se recibe y queda marcada.</li></ul><div>${sig()}</div></div></div>`;
+}
+function filas(list,due){return`<div class="fila e"><span></span>${eje()}<span></span><span></span></div>`+list.map(w=>{const c=calc(w.id,true);let e='';
+  if(c.falta)e=due?`<button class="pri" data-a="corr" data-x="${esc(w.id)}">Falta salida: corregir</button>`:'<span class="chip w">Falta salida</span>';
+  else if(due&&w.id==='martin'&&S.ac)e=S.ac.ok?'<span class="chip o">Aceptó su semana</span>':'<button data-a="hist" data-x="martin">Pidió aclaración: ver</button>';
+  else if(due&&c.cam&&!S.tr&&w.id==='martin')e='<button data-a="tras">Revisar traslado</button>';
+  else if(c.corr)e=`<button data-a="hist" data-x="${esc(w.id)}">Corregido: ver rastro</button>`;
+  else e=c.en?'<span class="chip o">En obra</span>':c.br?'<span class="chip">En descanso</span>':c.l.length?'<span class="chip">Terminó</span>':'<span class="chip">Sin registros</span>';
+  return`<div class="fila"><div><b>${esc(w.n)}</b><br><span class="sm mut">${due&&w.e==='S'?E.S:esc(w.p)}</span></div>${pista(c.g)}<div class="h">${hm(c.m)}${c.x?`<small>${hm(c.x)} extra</small>`:''}</div><div class="est">${e}</div></div>`}).join('')}
+function reg(){const R=[];
+  for(const w of W()){if(!AS[w.id])continue;
+    D.forEach((d,i)=>{if(i<4){const h=HI[w.id]?.[i];if(h!==undefined)R.push({i,w,o:AS[w.id],f:true,x:h||S.hi[w.id+i]?.x||''});else{const o=w.id==='martin'&&i===2?'N':AS[w.id];R.push({i,w,o,m:w.id==='martin'&&i===2?540:480})}}
+      else{const c=calc(w.id,true);if(!c.l.length)R.push({i,w,o:AS[w.id],f:S.t>=LIM,pl:S.t<LIM,x:mot(w.id,true)?.x||''});else R.push({i,w,o:[...new Set(c.l.map(e=>e.o))].join(''),m:c.m,c,hoy:true})}})}
+  return R.sort((a,b)=>b.i-a.i)}
+const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function resul(){const q=S.q,R=reg().filter(r=>(!q.f||r.f)&&(!q.n||norm(r.w.n).includes(norm(q.n)))&&(!q.o||r.o.includes(q.o))&&(q.d===''||r.i===+q.d)),f=R.filter(r=>r.f),sm=f.filter(r=>!r.x).length;
+  return`<p style="margin-bottom:10px"><b>${R.length} ${R.length===1?'resultado':'resultados'}</b><span class="mut">: ${f.length} ${f.length===1?'falta':'faltas'}, ${sm} sin motivo</span></p>`+(R.map(r=>`<div class="res"><span class="mut">${D[r.i].slice(0,3)} ${11+r.i}</span><div><b>${esc(r.w.n)}</b>${r.w.e==='S'?`<br><span class="sm mut">${E.S}</span>`:''}</div><span>${[...r.o].map(o=>O[o]).join(' y ')}</span><div>${r.f?`Faltó <span class="chip ${r.x?'':'w'}">${esc(r.x||'Sin motivo')}</span>`:r.pl?'<span class="chip">Por llegar</span>':r.c?.falta?'<span class="chip w">Falta su salida</span>':`${hm(r.m)} h${r.hoy?` <button class="lin" style="font-size:14px;padding:4px 10px" data-a="hist" data-x="${esc(r.w.id)}">Ver registros</button>`:''}`}</div></div>`).join('')||'<p class="mut">Nada coincide. Quita un filtro o cambia el nombre.</p>')}
+const ajus=()=>`<div class="ajs"><span>Aviso diario: <b>${S.av.on?hm(S.av.t):'apagado'}</b></span><button data-a="aj">Cambiar aviso</button></div>`;
+function constructora(){
+  if(S.d==='aviso'){
+    const L=['T','N'].map(o=>{const a=aus(o,true);return{o,n:a.length,sm:a.filter(w=>!mot(w.id,true)).length}}),n=L[0].n+L[1].n,hay=S.av.on&&(n||S.av.cero);
+    return`<div class="duo"><div class="cel"><div class="pan" style="color:#fff;background:#2257c4"><div class="bar"><span></span><span>Con señal</span></div><div class="blo"><div>Viernes 15 de enero</div><div class="hora">${hm(S.t)}</div>${hay?`<button class="noti" data-a="d" data-x="faltas"><span><i style="font-style:normal">Control de obra</i>ahora</span><b>${n?`${n===1?'Faltó':'Faltaron'} ${n} de ${asg('T')+asg('N')}`:'Hoy llegaron todos'}</b>${L.filter(l=>l.n).map(l=>`${O[l.o]}: ${l.n}${l.sm?`, ${l.sm} sin motivo`:', con motivo'}`).join('<br>')}</button><p style="margin-top:10px">Toca el aviso para ver quiénes</p>`:`<p style="margin-top:34px">El aviso está apagado.</p>`}</div></div></div>
+    <div class="lado"><h2>El aviso llega solo cada mañana</h2><p>El dueño se entera sin abrir la app. Si quiere ver quiénes faltaron, toca el aviso.</p><ul><li>Dice cuántos faltaron por obra y cuántos no tienen motivo.</li><li>No muestra nombres ni motivos en la pantalla bloqueada.</li></ul>${ajus()}<div>${hay?'<button class="pri" data-a="d" data-x="faltas">Abrir el aviso</button>':sig()}</div></div></div>`}
+  const tabs=`<div class="sub">${[['faltas','Quién faltó'],['consultar','Consultar'],['horas','Horas y costo']].map(([k,n])=>`<button data-a="d" data-x="${k}" aria-pressed="${k===S.d}">${n}</button>`).join('')}</div>`;
+  if(S.d==='consultar')return tabs+`<h2 style="margin-bottom:16px">Consultar la semana</h2><div class="fil"><label for="qn">Persona<input id="qn" type="search" data-q="n" value="${esc(S.q.n)}" placeholder="Escribe un nombre" autocomplete="off"></label><label for="qo">Obra<select id="qo" data-q="o"><option value="">Todas</option>${Object.keys(O).map(k=>`<option value="${k}" ${S.q.o===k?'selected':''}>${O[k]}</option>`).join('')}</select></label><label for="qd">Día<select id="qd" data-q="d"><option value="">Toda la semana</option>${D.map((d,i)=>`<option value="${i}" ${S.q.d===String(i)?'selected':''}>${d} ${11+i}${i===4?' (hoy)':''}</option>`).join('')}</select></label><label class="ck" for="qf"><input id="qf" type="checkbox" data-q="f" ${S.q.f?'checked':''}>Solo faltas</label></div><div id="res" aria-live="polite">${resul()}</div><div class="sig">${sig()}</div>`;
+  if(S.d==='faltas'){const te=S.t<LIM,L=['T','N'].map(o=>({o,a:aus(o,true),n:asg(o)})),n=L[0].a.length+L[1].a.length,sm=L.flatMap(l=>l.a).filter(w=>!mot(w.id,true)).length;
+    return tabs+`<div class="tot"><b>${n}</b><p><strong>${te?(n===1?'persona por llegar':'personas por llegar'):(n===1?'persona faltó hoy':'personas faltaron hoy')}</strong>, de ${L[0].n+L[1].n} registradas<br>${te?'Desde las 8:15 cuentan como falta.':sm?`${sm} sin motivo`:n?'Todas tienen motivo':'Todos llegaron'}</p></div>
+    <div class="falt">${L.map(({o,a,n})=>`<section class="fo"><header class="${o}"><h3>${O[o]}</h3><div style="text-align:right"><b>${a.length}</b> de ${n}</div></header><div class="in">${a.map(w=>{const m=mot(w.id,true);return`<div class="per"><div><b>${esc(w.n)}</b><br><span class="sm mut">${w.e==='S'?E.S:esc(w.p)}</span></div>${te?'':`<div style="text-align:right"><span class="chip ${m?'':'w'}" style="white-space:normal">${m?esc(m.x):'Sin motivo'}</span>${m?`<br><span class="sm mut">Anotado ${hm(m.t)}${m.of?', oficina':''}</span>`:''}</div>`}</div>`}).join('')||'<p style="padding-block:12px">No falta nadie.</p>'}</div></section>`).join('')}</div>
+    ${S.on?'':'<div class="avi" style="margin-top:16px">Nave Poniente no tiene señal desde las 12:35. Lo que registren allá aparecerá al reconectarse.</div>'}
+    <p class="sm mut" style="margin-top:14px">Quien se registra en otra obra no cuenta como falta.</p>${ajus()}<div class="sig">${sig()}</div>`}
+  const t={T:{m:0,s:0,c:0,p:0},N:{m:0,s:0,c:0,p:0}};
+  for(const w of W()){const c=calc(w.id,true);if(c.en&&!c.falta)t[c.en].p++;for(const s of c.g){if(s.dud)continue;const d=s.b-s.a;t[s.o][w.e==='C'?'m':'s']+=d;t[s.o].c+=(d+s.x)/60*w.c}}
+  return tabs+`<div class="enc"><div><h2>Horas y costo de hoy</h2><p class="mut">Viernes 15 de enero, ${hm(S.t)}</p></div><button class="lin" data-a="rep" data-x="martin">Reporte de Martín</button></div>
+  ${S.on?'':`<div class="avi" style="margin-bottom:16px">Nave Poniente no tiene señal desde las 12:35. Lo que registren allá aparecerá al reconectarse.</div>`}
+  <div class="obras">${['T','N'].map(o=>`<div class="ob ${o}"><h3>${O[o]}</h3><div><b>${hm(t[o].m)}</b>horas propias</div><div><b>${hm(t[o].s)}</b>del subcontratista</div><div><b>${mx(t[o].c)}</b>mano de obra propia</div><p>${t[o].p} ${t[o].p===1?'persona':'personas'} en obra ahora</p></div>`).join('')}</div>
+  <h3 style="margin-bottom:8px">Quién trabajó, dónde y cuánto</h3>${filas(W().filter(w=>calc(w.id,true).l.length),true)}
+  <p class="sm mut" style="margin-top:14px">Azul: Torre Mirador. Rojo: Nave Poniente. Amarillo: tiempo extra, después de 8 horas. El costo es un estimado con el pago por hora que captura la empresa y el tiempo extra al doble; no es la nómina ni incluye cuotas.</p><div class="sig">${sig()}</div>`;
+}
+function subcontratista(){
+  const l=W().filter(w=>w.e==='S');
+  return`<div class="enc"><div><h2>${E.S}: tu gente en obra</h2><p class="mut">Te invitó ${E.C}. No pagas por usarlo.</p></div></div>${filas(l,false)}
+  <div class="dos"><section><h3>Dar de alta a una persona</h3><form id="falta" style="display:grid;gap:12px"><label for="an">Nombre<input id="an" required maxlength="50" autocomplete="off" placeholder="Nombre y apellido"></label><label for="ap">Puesto<input id="ap" required maxlength="40" autocomplete="off" placeholder="Ej. Plomero"></label><button class="pri">Dar de alta</button><p class="sm mut">${S.msg?esc(S.msg):'Usa datos inventados. En la versión real también se pide la CURP.'}</p></form></section>
+  <section><h3>Qué comparte con la constructora</h3><div class="vv"><div><b>Sí ve</b><ul><li>Quién está en su obra</li><li>Puesto y horas ahí</li><li>Entradas y salidas</li></ul></div><div><b>No ve</b><ul><li>CURP</li><li>Sueldos ni costos</li><li>Tus obras con otros clientes</li></ul></div></div><p>Cada empresa conserva los registros de su propia gente y genera sus propios reportes.</p></section></div><div class="sig">${sig()}</div>`;
+}
+function abrir(h){$('dlg').innerHTML=`<div>${h}</div>`;if(!$('dlg').open)$('dlg').showModal()}
+const cer='<button type="button" class="lin" data-a="cerrar">Cerrar</button>';
+function hist(id){const c=calc(id,true),w=wk(id);abrir(`<h2>Rastro de ${esc(w.n)}</h2><table><tr><th>Hora</th><th>Registro</th><th>Cómo quedó</th></tr>${c.l.map(e=>`<tr><td>${hm(e.t)}</td><td>${K[e.k]}<br><span class="sm mut">${O[e.o]}</span></td><td>${e.corr?`Agregado por la oficina a las ${hm(e.corr.t)}<br><span class="sm">Motivo: ${esc(e.corr.x)}</span>`:e.off?'Sin señal, hora original':'Con señal'}</td></tr>`).join('')}${c.corr?'<tr><td>18:20</td><td>Falta salida</td><td>Detectada por el sistema</td></tr>':''}</table>${c.corr?'<p>La falta de salida sigue visible. La corrección se agregó; no reemplazó nada.</p>':''}${id==='martin'&&S.ac&&!S.ac.ok?`<div class="avi">Martín escribió: «${esc(S.ac.x)}»</div>`:''}<div class="fin">${cer}</div>`)}
+// reporte de jornada: campos de la disposición cuarta
+const curp=w=>S.cu[w.id]||(w.id==='rosa'?'':'CURP-DE-EJEMPLO'),propios=()=>W().filter(w=>w.e==='C');
+function filaRep(x){const f={fecha:`2027-01-${11+x.i}`,obra:[...x.o].map(o=>O[o]).join(' y '),inicio:'',fin:'',ordinarias:'',extra:'',descanso:'',incidencia:''};
+  if(x.pl)return{...f,incidencia:'Por llegar'};
+  if(x.f)return{...f,incidencia:x.x?'Falta: '+x.x:'Falta sin motivo'};
+  if(!x.hoy)return{...f,inicio:'07:00',fin:hh(480+x.m),ordinarias:'08:00',extra:hh(x.m-480),descanso:'13:00 a 14:00'};
+  const c=x.c,l=c.l,a=l.find(e=>e.k==='desc'),b=l.find(e=>e.k==='fin'),u=l.at(-1),cb=l.find(e=>e.k==='cambio'),ya=u.k==='salida',n=[];
+  if(cb)n.push('Cambio de obra '+hh(cb.t));if(c.corr)n.push('Salida agregada por la oficina: '+c.corr.corr.x);if(!ya)n.push(c.falta?'Falta registro de salida':'Jornada en curso');
+  return{...f,inicio:hh(l[0].t),fin:ya?hh(u.t):'',ordinarias:ya?hh(c.m-c.x):'',extra:ya?hh(c.x):'',descanso:a?hh(a.t)+(b?' a '+hh(b.t):''):'',incidencia:n.join('; ')}}
+function datos(){const R=reg().filter(x=>S.rp.p==='sem'||x.i===4).sort((a,b)=>a.i-b.i);
+  return propios().filter(w=>!S.rp.w||w.id===S.rp.w).map(w=>({w,raw:R.filter(x=>x.w.id===w.id)})).map(({w,raw})=>({w,raw,filas:raw.map(filaRep)}))}
+function pendientes(D0){const P=[];for(const{w,raw}of D0){if(!curp(w))P.push({w,t:'Falta su CURP',a:'curp',b:'Completar'});
+  for(const x of raw){const d=`${D[x.i].toLowerCase()} ${11+x.i}`;if(x.f&&!x.x)P.push({w,t:`Faltó el ${d} y no tiene motivo`,a:'motof',b:'Poner motivo',i:x.i});if(x.c?.falta)P.push({w,t:`No registró su salida el ${d}`,a:'corr',b:'Corregir'})}}return P}
+function salida(D0){const f=S.rp.f,base=w=>({patron:E.C,rfc:'RFC-DE-EJEMPLO',trabajador:w.n,curp:curp(w)||'FALTA',puesto:w.p,emitido_por:'Oficina de ejemplo',emitido:'2027-01-15 '+hh(S.t)});
+  if(f==='JSON')return`<pre tabindex="0">${esc(JSON.stringify(D0.map(({w,filas})=>({...base(w),registros:filas})),null,2))}</pre>`;
+  if(f==='CSV'){const q=v=>/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v,R=D0.flatMap(({w,filas})=>filas.map(x=>({...base(w),...x})));return`<pre tabindex="0">${esc(R.length?[Object.keys(R[0]).join(),...R.map(x=>Object.values(x).map(q).join())].join('\n'):'')}</pre>`}
+  return`<div class="hoja"><h3>Registro de jornada laboral</h3><p class="sm">${E.C}. RFC: RFC-DE-EJEMPLO. ${S.rp.p==='sem'?'Del 11 al 15 de enero de 2027':'15 de enero de 2027'}<br>Emitido por: Oficina de ejemplo, 15 de enero de 2027, ${hm(S.t)}</p>${D0.map(({w,filas})=>`<h4>${esc(w.n)}</h4><p class="sm">CURP: ${curp(w)?esc(curp(w)):'<b>falta</b>'}. Puesto: ${esc(w.p)}</p><div class="scroll" tabindex="0"><table><tr><th>Fecha</th><th>Obra</th><th>Inicio</th><th>Fin</th><th>Ordin.</th><th>Extra</th><th>Descanso</th><th>Incidencia</th></tr>${filas.map(x=>`<tr>${[x.fecha.slice(8)+' ene',x.obra,x.inicio,x.fin,x.ordinarias,x.extra,x.descanso,x.incidencia].map(v=>`<td>${esc(v)||'–'}</td>`).join('')}</tr>`).join('')}</table></div>`).join('')}</div>`}
+function oficina(){const D0=datos(),P=pendientes(D0),rp=S.rp;
+  return`<h2>Reporte de jornada para la autoridad</h2><p class="mut" style="margin:4px 0 18px">Para quien lleva la contabilidad o la parte legal. Elige, revisa y exporta.</p>
+  <div class="fil f2"><label for="rw">Quién<select id="rw" data-r="w"><option value="">Todo el personal propio</option>${propios().map(w=>`<option value="${esc(w.id)}" ${rp.w===w.id?'selected':''}>${esc(w.n)}</option>`).join('')}</select></label><label for="rp">Periodo<select id="rp" data-r="p"><option value="sem">Semana del 11 al 15 de enero</option><option value="hoy" ${rp.p==='hoy'?'selected':''}>Solo hoy, 15 de enero</option></select></label></div>
+  <section class="rev ${P.length?'':'ok'}"><h3>${P.length?`${P.length} ${P.length===1?'dato por completar':'datos por completar'}`:'Sin datos pendientes'}</h3>${P.length?P.map(p=>`<div class="per"><div><b>${esc(p.w.n)}</b><br>${p.t}</div><button data-a="${p.a}" data-x="${esc(p.w.id)}${p.a==='motof'?'|'+p.i:''}" aria-label="${p.b}: ${esc(p.w.n)}, ${p.t}">${p.b}</button></div>`).join('')+'<p class="sm">Puedes exportar aun así. Lo que falte sale marcado, nunca inventado.</p>':'<p>El reporte trae los datos que pide la disposición cuarta.</p>'}</section>
+  <div class="enc" style="margin:30px 0 12px"><h3>Así sale el reporte</h3><div class="seg" style="width:min(100%,330px)">${['PDF','CSV','JSON'].map(f=>`<button data-a="fmt" data-x="${f}" aria-pressed="${f===rp.f}">${f}</button>`).join('')}</div></div>${salida(D0)}
+  <p class="sm mut" style="margin-top:10px">Vista previa: en la versión real se descarga. La regla pide poder exportar en PDF y además en JSON o CSV. Cada empresa exporta a su propia gente; los subcontratistas generan el suyo.</p>
+  <section style="margin-top:32px"><h3>El reporte no basta para estar en regla</h3><p style="margin:6px 0 8px">Marca lo que ya revisaste con tu abogado:</p>${[['c','Contratos o reglamento adaptados al registro electrónico'],['k','Toda la gente capacitada para registrar y consultar'],['r','Registros guardados: el último año y uno más después de la baja']].map(([k,t])=>`<label class="ck2" for="ch${k}" style="display:flex;font-weight:500"><input type="checkbox" id="ch${k}" data-ch="${k}" ${S.ch[k]?'checked':''}>${t}</label>`).join('')}</section><div class="sig">${sig()}</div>`}
+function pinta(foco){
+  $('pasos').innerHTML=M.map((m,i)=>`<button data-a="paso" data-x="${i}" ${i===S.m?'aria-current="step"':''}><b>${m.h}</b>${m.x}</button>`).join('');
+  $('nav').innerHTML=Object.keys(V).map((k,i)=>`<button data-a="vista" data-x="${k}" aria-pressed="${k===S.v}" ${i>2?'class="otra"':''}>${V[k]}</button>`).join('');
+  $('v').innerHTML={encargado,trabajador,constructora,oficina,subcontratista}[S.v]();
+  if(foco)document.querySelector(foco)?.focus({preventScroll:true});
+}
+function paso(i,ini){const m=M[i];Object.assign(S,{m:i,v:m.v,t:m.t,o:m.o,on:m.on,ph:'lista',w:'martin',pin:'',tw:'semana',msg:'',d:m.d||S.d});if(i===5)S.rp={w:'',p:'sem',f:'PDF'};
+  S.c=S.c.filter(e=>e.w!=='martin'&&e.t<m.t).concat(G.filter(e=>e.t<m.t));
+  if(i<2){S.mo={};S.hi={};S.cu={}}else if(!S.mo.saul)S.mo.saul={x:'Permiso',t:510};
+  if(i<4){S.ac=null;S.tr=false;S.c=S.c.filter(e=>!e.corr)}
+  pinta(ini?'':`#pasos [data-x="${i}"]`);
+  const p=$('pasos'),b=p.children[i];p.scrollTo({left:b.offsetLeft-p.offsetLeft-16});
+  if(!ini)scrollTo({top:0});}
+const A={
+  d:x=>{S.d=x;pinta(`.sub [data-x=${x}]`)},
+  aj:()=>abrir(`<h2>Aviso de faltas</h2><form id="faj" style="display:grid;gap:12px"><label class="ck2" for="jo"><input type="checkbox" id="jo" ${S.av.on?'checked':''}>Recibir el aviso cada mañana</label><label for="jh">Hora<select id="jh">${[525,540,570,600].map(t=>`<option value="${t}" ${t===S.av.t?'selected':''}>${hm(t)}</option>`).join('')}</select></label><label class="ck2" for="jc"><input type="checkbox" id="jc" ${S.av.cero?'checked':''}>Avisarme también cuando lleguen todos</label><p class="sm mut">Conviene dejar unos minutos después de la hora límite, para que el encargado anote los motivos.</p><div class="fin"><button class="pri">Guardar aviso</button>${cer}</div></form>`),
+  mot:x=>{S.fw=x;S.ph='mot';pinta('[data-a=pon]')},pon:x=>{S.mo[S.fw]={x,t:S.t,off:!S.on};S.ph='lista';pinta('[data-a=scan]')},
+  paso:x=>paso(+x),vista:x=>{S.v=x;if(S.d==='aviso'&&S.m!==2)S.d='faltas';try{history.replaceState(null,'','#'+x)}catch{}pinta(`#nav [data-x="${x}"]`)},
+  lista:()=>{S.ph='lista';S.pin='';pinta('[data-a=scan]')},scan:()=>{S.ph='scan';pinta('[data-a=leer]')},
+  leer:()=>{S.ph='pin';S.pin='';S.k=opc(S.w)[0];pinta('[data-a=n]')},k:x=>{S.k=x;pinta(`[data-a=k][data-x=${x}]`)},
+  n:x=>{S.pin+=x;if(S.pin.length>=4){S.ph='foto';S.pin='';pinta('[data-a=foto]')}else pinta(`[data-a=n][data-x="${x}"]`)},bor:()=>{S.pin=S.pin.slice(0,-1);pinta('[data-a=bor]')},
+  foto:()=>{const e={w:S.w,o:S.o,t:S.t,k:S.k,off:!S.on};S.c.push(e);S.last=e;S.ph='ok';pinta('[data-a=lista]')},
+  tw:x=>{S.tw=x;pinta(x==='acl'?'#acl':`[data-a=tw][data-x=${x}]`)},acepta:()=>{S.ac={ok:true};pinta()},
+  tras:()=>abrir(`<h2>Traslado de Martín</h2><p>Estuvo registrado en Torre Mirador desde las 7:00 y volvió a registrarse en Nave Poniente a las 12:40. El camino quedó dentro del tiempo de Torre Mirador.</p><p>Confírmalo si el traslado fue por trabajo. La decisión queda en el rastro.</p><div class="fin"><button class="pri" data-a="trasok">Confirmar traslado</button>${cer}</div>`),
+  trasok:()=>{S.tr=true;$('dlg').close();pinta()},
+  corr:x=>abrir(`<h2>Agregar salida de ${esc(wk(x).n)}</h2><p>Su último registro es de las ${hm(calc(x,true).l.at(-1).t)}. El original no se modifica.</p><form id="fcorr" data-w="${esc(x)}" style="display:grid;gap:12px"><label for="ch">Hora de salida<input id="ch" type="time" value="17:30" required></label><label for="cm">Motivo<input id="cm" required maxlength="120" value="Olvidó registrar su salida; lo confirmó el encargado"></label><p class="avi" id="cerr" hidden></p><div class="fin"><button class="pri">Guardar corrección</button>${cer}</div></form>`),
+  hist,rep:x=>{S.rp={w:x,p:'hoy',f:'PDF'};A.vista('oficina');scrollTo({top:0})},fmt:x=>{S.rp.f=x;pinta(`[data-a=fmt][data-x=${x}]`)},
+  curp:x=>abrir(`<h2>CURP de ${esc(wk(x).n)}</h2><form id="fcu" data-w="${esc(x)}" style="display:grid;gap:12px"><label for="cu">CURP, 18 caracteres<input id="cu" maxlength="18" required autocomplete="off" value="AAAA010101MDFAAA09" style="text-transform:uppercase"></label><p class="sm mut">Es una clave inventada. No escribas la de una persona real.</p><p class="avi" id="cuer" hidden></p><div class="fin"><button class="pri">Guardar CURP</button>${cer}</div></form>`),
+  motof:x=>{const[w,i]=x.split('|');abrir(`<h2>¿Por qué faltó ${esc(wk(w).n)} el ${D[i].toLowerCase()}?</h2><form id="fmo" data-w="${esc(w)}" data-i="${i}" style="display:grid;gap:12px"><label for="mo">Motivo<select id="mo">${MO.map(m=>`<option>${m}</option>`).join('')}</select></label><p class="sm mut">Confírmalo antes con el encargado. Queda anotado que lo puso la oficina.</p><div class="fin"><button class="pri">Guardar motivo</button>${cer}</div></form>`)},
+  cerrar:()=>$('dlg').close()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.x)});
+document.addEventListener('change',e=>{const d=e.target.dataset;if(d.r){S.rp[d.r]=e.target.value;return pinta('#'+e.target.id)}if(d.ch){S.ch[d.ch]=e.target.checked;return}const c=e.target.dataset.c;if(c==='obra'){S.o=e.target.value;pinta('#obra')}if(c==='quien'){S.w=e.target.value;pinta('#quien')}});
+document.addEventListener('input',e=>{const k=e.target.dataset.q;if(k){S.q[k]=k==='f'?e.target.checked:e.target.value;$('res').innerHTML=resul()}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+  if(f.id==='fcu'){const v=$('cu').value.trim().toUpperCase();if(!/^[A-Z]{4}\d{6}[HMX][A-Z]{5}[A-Z0-9]\d$/.test(v)){$('cuer').hidden=false;$('cuer').textContent='Revisa la CURP: no tiene el formato correcto.';return}S.cu[f.dataset.w]=v;$('dlg').close();pinta()}
+  if(f.id==='fmo'){const w=f.dataset.w,i=+f.dataset.i,m={x:$('mo').value,t:S.t,of:true};if(i===4)S.mo[w]=m;else S.hi[w+i]=m;$('dlg').close();pinta()}
+  if(f.id==='faj'){S.av={on:$('jo').checked,t:+$('jh').value,cero:$('jc').checked};hora();if(S.m===2)S.t=S.av.t;$('dlg').close();pinta('[data-a=aj]')}
+  if(f.id==='fmot'){const x=$('otro').value.trim();if(x)A.pon(x)}
+  if(f.id==='facl'){const x=$('acl').value.trim();if(x){S.ac={x};S.tw='semana';pinta()}}
+  if(f.id==='falta'){const n=$('an').value.trim(),p=$('ap').value.trim();if(!n||!p)return;S.nw.push({id:'n'+S.nw.length,n,p,e:'S',c:0});S.msg=`${n} ya puede registrarse en obra. Aparece en la lista del encargado.`;pinta('#an')}
+  if(f.id==='fcorr'){const[a,b]=$('ch').value.split(':').map(Number),t=a*60+b,id=f.dataset.w,l=calc(id,true).l.at(-1),x=$('cm').value.trim();
+    if(!(t>l.t&&t<=S.t)||!x){$('cerr').hidden=false;$('cerr').textContent=x?`La salida debe quedar entre las ${hm(l.t+1)} y las ${hm(S.t)}.`:'Escribe el motivo.';return}
+    S.c.push({w:id,o:l.o,t,k:'salida',corr:{t:S.t,x}});$('dlg').close();pinta()}
+});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(V[h]&&h!==S.v){S.v=h;pinta()}});
+const hot=self.claude?.hot;hot?.snapshot?.(()=>S);
+const start=d=>{const h=location.hash.slice(1);if(d&&d.ver===4){S={...S,...d};hora();return pinta()}paso(h==='encargado'?0:h==='oficina'?5:h&&V[h]&&h!=='constructora'?4:2,true);if(V[h]&&h!==S.v){S.v=h;pinta()}};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
