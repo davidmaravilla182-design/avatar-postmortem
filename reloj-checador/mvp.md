@@ -1,6 +1,6 @@
 # Características del MVP
 
-> Borrador v0.2, 26 de diciembre de 2026. **Todavía no se construye.**
+> Borrador v0.3, 26 de diciembre de 2026. **Todavía no se construye.**
 > Se basa en los [requisitos](requisitos-producto.md), los [competidores](competidores.md) y las [disposiciones del DOF](fuentes/dof-2026-12-16-disposiciones-registro-jornada.md). Si hay diferencia de alcance con los requisitos, manda este documento.
 > Se toman ideas de funciones comunes en el mercado, no el diseño, los textos ni el código de nadie.
 
@@ -55,6 +55,12 @@ La pantalla con la que abre el dueño responde una sola pregunta: **¿cuántas p
 - F34. Quien se registra en otra obra no cuenta como falta.
 - F35. Consulta por persona, obra y día, con filtro de solo faltas.
 - F36. Si una obra está sin señal, se avisa que sus datos pueden no estar al día.
+- F37. **Aviso diario al dueño**, a la hora que elija: cuántos faltaron por obra y cuántos siguen sin motivo. Al tocarlo se abre la lista.
+- F38. El aviso no lleva nombres ni motivos, porque puede verse en la pantalla bloqueada.
+- F39. Si una obra no ha enviado datos, el aviso lo dice («Nave Poniente: sin datos desde las 7:40») y no da sus faltas por ciertas.
+- F40. El aviso se puede apagar y se elige si llega también cuando no faltó nadie. Uno por día; los motivos que se anoten después se ven en la app.
+
+Canal del aviso, por definir: notificación de la app o correo para empezar. WhatsApp requiere una cuenta de empresa y cobra por mensaje; se agregaría si los clientes lo piden.
 
 Por definir: hora límite por obra, días de descanso de cada trabajador y si las faltas del personal de subcontratistas cuentan en el mismo total.
 
@@ -116,6 +122,7 @@ Nómina, conexión con IMSS o REPSE, NOM-151, reconocimiento facial, NFC, WhatsA
 8. Una cuadrilla de 30 personas entra en menos de 10 minutos *(meta por confirmar en obra)*.
 9. El dueño sabe cuántos faltaron y cuántos no tienen motivo en menos de 10 segundos, sin ayuda *(meta por confirmar)*.
 10. Una falta anotada sin señal llega después con su hora original.
+11. El aviso llega a la hora elegida, una sola vez, y advierte si falta información de una obra.
 
 ## Piloto
 

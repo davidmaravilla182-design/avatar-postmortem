@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Un día entre dos obras</title>
-<meta name="claude:search" content="Prototipo navegable de un registro de asistencia para constructoras, con datos de ejemplo. El dueño ve cuántas personas faltaron en cada obra y si el encargado ya anotó el motivo, y puede consultar la semana por persona, obra o día. También muestra el celular del encargado y a un trabajador que cambia de obra sin señal. Amarillo de maquinaria sobre blanco. También: reloj checador, control de asistencia en obra, maqueta de app.">
+<meta name="claude:search" content="Prototipo navegable de un registro de asistencia para constructoras, con datos de ejemplo. El dueño recibe un aviso cada mañana y ve cuántas personas faltaron en cada obra y si el encargado ya anotó el motivo, y puede consultar la semana por persona, obra o día. También muestra el celular del encargado y a un trabajador que cambia de obra sin señal. Amarillo de maquinaria sobre blanco. También: reloj checador, control de asistencia en obra, maqueta de app.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1a1915);--ink:light-dark(#1b1912,#f4f1e6);--mut:light-dark(#5f5a4a,#b8b19c);--line:light-dark(#dedacb,#3b382d);--soft:light-dark(#f5f2e7,#25231c);--yel:#ffc629;--dark:#1b1912;
@@ -54,6 +54,12 @@ main{padding-block:28px 56px}
 .res{display:grid;grid-template-columns:70px 1.3fr 1.5fr 1.6fr;gap:14px;padding-block:11px;border-top:1px solid var(--line);align-items:center;line-height:1.3}
 nav .otra{font-weight:500;font-size:15px}nav .otra:first-of-type{margin-left:auto}
 .mot{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mot button{min-height:56px;line-height:1.2}
+/* aviso */
+.blo{flex:1;background:#2257c4;color:#fff;padding:44px 14px 20px;display:flex;flex-direction:column;gap:6px;text-align:center}
+.blo .hora{font-size:88px}.noti{margin-top:34px;background:#fff;color:#1b1912;border-radius:18px;padding:14px 16px;text-align:left;font-weight:400;line-height:1.4;width:100%}
+.noti span{display:flex;justify-content:space-between;font-size:14px;color:#5f5a4a}.noti b{display:block;font-size:19px;margin-block:4px 2px}
+.ajs{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;background:var(--soft);border-radius:12px;padding:10px 12px 10px 18px;margin-top:20px}.ajs button{background:var(--bg)}
+.ck2{display:flex;gap:10px;align-items:center;min-height:44px}.ck2 input{width:22px;min-height:22px;flex:none;accent-color:var(--T)}
 /* celular */
 .cel{background:#1b1912;border-radius:42px;padding:11px;box-shadow:0 0 0 2px #45413300,0 14px 30px #0002}
 .pan{background:var(--bg);border-radius:32px;height:690px;overflow:hidden;display:flex;flex-direction:column}
@@ -142,9 +148,9 @@ const dia=(w,o,a,b)=>{B.push({w,o,t:a,k:'entrada'},{w,o,t:780,k:'desc'},{w,o,t:8
 dia('julio','T',418,958);dia('lidia','T',422,962);dia('rosa','N',415,955);dia('omar','N',418,0);dia('ivan','T',480,1020);dia('noe','N',485,1025);
 B.forEach(e=>e.off=e.o==='N'&&e.t>=755);
 const G=[{w:'martin',o:'T',t:420,k:'entrada'},{w:'martin',o:'N',t:760,k:'cambio',off:true},{w:'martin',o:'N',t:840,k:'desc',off:true},{w:'martin',o:'N',t:900,k:'fin',off:true},{w:'martin',o:'N',t:1080,k:'salida',off:true}];
-const M=[{h:'7:00',x:'Martín entra a la obra',v:'encargado',t:420,o:'T',on:true},{h:'8:30',x:'El encargado anota por qué faltaron',v:'encargado',t:510,o:'T',on:true},{h:'9:00',x:'El dueño ve quién faltó',v:'constructora',t:540,o:'T',on:true,d:'faltas'},{h:'12:40',x:'Martín cambia de obra, sin señal',v:'encargado',t:760,o:'N',on:false},{h:'18:20',x:'El dueño consulta el día',v:'constructora',t:1100,o:'N',on:true,d:'consultar'}];
+const M=[{h:'7:00',x:'Martín entra a la obra',v:'encargado',t:420,o:'T',on:true},{h:'8:30',x:'El encargado anota por qué faltaron',v:'encargado',t:510,o:'T',on:true},{h:'9:00',x:'Al dueño le llega el aviso',v:'constructora',t:540,o:'T',on:true,d:'aviso'},{h:'12:40',x:'Martín cambia de obra, sin señal',v:'encargado',t:760,o:'N',on:false},{h:'18:20',x:'El dueño consulta el día',v:'constructora',t:1100,o:'N',on:true,d:'consultar'}];
 const V={constructora:'Dueño',encargado:'Encargado de obra',trabajador:'Trabajador',subcontratista:'Subcontratista'};
-let S={m:0,v:'encargado',t:420,o:'T',on:true,c:[],nw:[],ph:'lista',w:'martin',k:'',pin:'',last:null,ac:null,tr:false,tw:'semana',msg:'',ver:2,mo:{},d:'faltas',fw:'',q:{n:'',o:'',d:'',f:true}};
+let S={m:0,v:'encargado',t:420,o:'T',on:true,c:[],nw:[],ph:'lista',w:'martin',k:'',pin:'',last:null,ac:null,tr:false,tw:'semana',msg:'',ver:3,mo:{},d:'aviso',av:{t:540,on:true,cero:true},fw:'',q:{n:'',o:'',d:'',f:true}};
 const W=()=>W0.concat(S.nw),wk=id=>W().find(x=>x.id===id);
 const ini=n=>esc(n.split(' ').map(x=>x[0]).slice(0,2).join(''));
 const evs=of=>B.concat(S.c).filter(e=>e.t<=S.t&&(!of||S.on||!e.off)).sort((a,b)=>a.t-b.t);
@@ -165,6 +171,7 @@ function calc(id,of){
 }
 // motivos: el dueño solo ve los que ya llegaron
 const mot=(id,of)=>{const m=S.mo[id]||(id==='nora'?{x:'Incapacidad',t:470}:null);return m&&m.t<=S.t&&(!of||S.on||!m.off)?m:null};
+const hora=()=>{M[2].t=S.av.t;M[2].h=hm(S.av.t)};
 const LIM=495; // 8:15, después de esa hora ya cuenta como falta
 const aus=(o,of)=>W().filter(w=>AS[w.id]===o&&!calc(w.id,of).l.length),asg=o=>W().filter(w=>AS[w.id]===o).length;
 const pos=t=>(t-360)/840*100;
@@ -242,14 +249,19 @@ function reg(){const R=[];
 const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function resul(){const q=S.q,R=reg().filter(r=>(!q.f||r.f)&&(!q.n||norm(r.w.n).includes(norm(q.n)))&&(!q.o||r.o.includes(q.o))&&(q.d===''||r.i===+q.d)),f=R.filter(r=>r.f),sm=f.filter(r=>!r.x).length;
   return`<p style="margin-bottom:10px"><b>${R.length} ${R.length===1?'resultado':'resultados'}</b><span class="mut">: ${f.length} ${f.length===1?'falta':'faltas'}, ${sm} sin motivo</span></p>`+(R.map(r=>`<div class="res"><span class="mut">${D[r.i].slice(0,3)} ${11+r.i}</span><div><b>${esc(r.w.n)}</b>${r.w.e==='S'?`<br><span class="sm mut">${E.S}</span>`:''}</div><span>${[...r.o].map(o=>O[o]).join(' y ')}</span><div>${r.f?`Faltó <span class="chip ${r.x?'':'w'}">${esc(r.x||'Sin motivo')}</span>`:r.pl?'<span class="chip">Por llegar</span>':r.c?.falta?'<span class="chip w">Falta su salida</span>':`${hm(r.m)} h${r.hoy?` <button class="lin" style="font-size:14px;padding:4px 10px" data-a="hist" data-x="${esc(r.w.id)}">Ver registros</button>`:''}`}</div></div>`).join('')||'<p class="mut">Nada coincide. Quita un filtro o cambia el nombre.</p>')}
+const ajus=()=>`<div class="ajs"><span>Aviso diario: <b>${S.av.on?hm(S.av.t):'apagado'}</b></span><button data-a="aj">Cambiar aviso</button></div>`;
 function constructora(){
+  if(S.d==='aviso'){
+    const L=['T','N'].map(o=>{const a=aus(o,true);return{o,n:a.length,sm:a.filter(w=>!mot(w.id,true)).length}}),n=L[0].n+L[1].n,hay=S.av.on&&(n||S.av.cero);
+    return`<div class="duo"><div class="cel"><div class="pan" style="color:#fff;background:#2257c4"><div class="bar"><span></span><span>Con señal</span></div><div class="blo"><div>Viernes 15 de enero</div><div class="hora">${hm(S.t)}</div>${hay?`<button class="noti" data-a="d" data-x="faltas"><span><i style="font-style:normal">Control de obra</i>ahora</span><b>${n?`${n===1?'Faltó':'Faltaron'} ${n} de ${asg('T')+asg('N')}`:'Hoy llegaron todos'}</b>${L.filter(l=>l.n).map(l=>`${O[l.o]}: ${l.n}${l.sm?`, ${l.sm} sin motivo`:', con motivo'}`).join('<br>')}</button><p style="margin-top:10px">Toca el aviso para ver quiénes</p>`:`<p style="margin-top:34px">El aviso está apagado.</p>`}</div></div></div>
+    <div class="lado"><h2>El aviso llega solo cada mañana</h2><p>El dueño se entera sin abrir la app. Si quiere ver quiénes faltaron, toca el aviso.</p><ul><li>Dice cuántos faltaron por obra y cuántos no tienen motivo.</li><li>No muestra nombres ni motivos en la pantalla bloqueada.</li></ul>${ajus()}<div>${hay?'<button class="pri" data-a="d" data-x="faltas">Abrir el aviso</button>':sig()}</div></div></div>`}
   const tabs=`<div class="sub">${[['faltas','Quién faltó'],['consultar','Consultar'],['horas','Horas y costo']].map(([k,n])=>`<button data-a="d" data-x="${k}" aria-pressed="${k===S.d}">${n}</button>`).join('')}</div>`;
   if(S.d==='consultar')return tabs+`<h2 style="margin-bottom:16px">Consultar la semana</h2><div class="fil"><label for="qn">Persona<input id="qn" type="search" data-q="n" value="${esc(S.q.n)}" placeholder="Escribe un nombre" autocomplete="off"></label><label for="qo">Obra<select id="qo" data-q="o"><option value="">Todas</option>${Object.keys(O).map(k=>`<option value="${k}" ${S.q.o===k?'selected':''}>${O[k]}</option>`).join('')}</select></label><label for="qd">Día<select id="qd" data-q="d"><option value="">Toda la semana</option>${D.map((d,i)=>`<option value="${i}" ${S.q.d===String(i)?'selected':''}>${d} ${11+i}${i===4?' (hoy)':''}</option>`).join('')}</select></label><label class="ck" for="qf"><input id="qf" type="checkbox" data-q="f" ${S.q.f?'checked':''}>Solo faltas</label></div><div id="res" aria-live="polite">${resul()}</div><div class="sig">${sig()}</div>`;
   if(S.d==='faltas'){const te=S.t<LIM,L=['T','N'].map(o=>({o,a:aus(o,true),n:asg(o)})),n=L[0].a.length+L[1].a.length,sm=L.flatMap(l=>l.a).filter(w=>!mot(w.id,true)).length;
     return tabs+`<div class="tot"><b>${n}</b><p><strong>${te?(n===1?'persona por llegar':'personas por llegar'):(n===1?'persona faltó hoy':'personas faltaron hoy')}</strong>, de ${L[0].n+L[1].n} registradas<br>${te?'Desde las 8:15 cuentan como falta.':sm?`${sm} sin motivo`:n?'Todas tienen motivo':'Todos llegaron'}</p></div>
     <div class="falt">${L.map(({o,a,n})=>`<section class="fo"><header class="${o}"><h3>${O[o]}</h3><div style="text-align:right"><b>${a.length}</b> de ${n}</div></header><div class="in">${a.map(w=>{const m=mot(w.id,true);return`<div class="per"><div><b>${esc(w.n)}</b><br><span class="sm mut">${w.e==='S'?E.S:esc(w.p)}</span></div>${te?'':`<div style="text-align:right"><span class="chip ${m?'':'w'}" style="white-space:normal">${m?esc(m.x):'Sin motivo'}</span>${m?`<br><span class="sm mut">Anotado ${hm(m.t)}</span>`:''}</div>`}</div>`}).join('')||'<p style="padding-block:12px">No falta nadie.</p>'}</div></section>`).join('')}</div>
     ${S.on?'':'<div class="avi" style="margin-top:16px">Nave Poniente no tiene señal desde las 12:35. Lo que registren allá aparecerá al reconectarse.</div>'}
-    <p class="sm mut" style="margin-top:14px">Quien se registra en otra obra no cuenta como falta.</p><div class="sig">${sig()}</div>`}
+    <p class="sm mut" style="margin-top:14px">Quien se registra en otra obra no cuenta como falta.</p>${ajus()}<div class="sig">${sig()}</div>`}
   const t={T:{m:0,s:0,c:0,p:0},N:{m:0,s:0,c:0,p:0}};
   for(const w of W()){const c=calc(w.id,true);if(c.en&&!c.falta)t[c.en].p++;for(const s of c.g){if(s.dud)continue;const d=s.b-s.a;t[s.o][w.e==='C'?'m':'s']+=d;t[s.o].c+=(d+s.x)/60*w.c}}
   return tabs+`<div class="enc"><div><h2>Horas y costo de hoy</h2><p class="mut">Viernes 15 de enero, ${hm(S.t)}</p></div><button class="lin" data-a="rep" data-x="martin">Ver reporte de Martín</button></div>
@@ -288,8 +300,10 @@ function paso(i,ini){const m=M[i];Object.assign(S,{m:i,v:m.v,t:m.t,o:m.o,on:m.on
   const p=$('pasos'),b=p.children[i];p.scrollTo({left:b.offsetLeft-p.offsetLeft-16});
   if(!ini)scrollTo({top:0});}
 const A={
-  d:x=>{S.d=x;pinta(`[data-a=d][data-x=${x}]`)},mot:x=>{S.fw=x;S.ph='mot';pinta('[data-a=pon]')},pon:x=>{S.mo[S.fw]={x,t:S.t,off:!S.on};S.ph='lista';pinta('[data-a=scan]')},
-  paso:x=>paso(+x),vista:x=>{S.v=x;try{history.replaceState(null,'','#'+x)}catch{}pinta(`#nav [data-x="${x}"]`)},
+  d:x=>{S.d=x;pinta(`.sub [data-x=${x}]`)},
+  aj:()=>abrir(`<h2>Aviso de faltas</h2><form id="faj" style="display:grid;gap:12px"><label class="ck2" for="jo"><input type="checkbox" id="jo" ${S.av.on?'checked':''}>Recibir el aviso cada mañana</label><label for="jh">Hora<select id="jh">${[525,540,570,600].map(t=>`<option value="${t}" ${t===S.av.t?'selected':''}>${hm(t)}</option>`).join('')}</select></label><label class="ck2" for="jc"><input type="checkbox" id="jc" ${S.av.cero?'checked':''}>Avisarme también cuando lleguen todos</label><p class="sm mut">Conviene dejar unos minutos después de la hora límite, para que el encargado anote los motivos.</p><div class="fin"><button class="pri">Guardar aviso</button>${cer}</div></form>`),
+  mot:x=>{S.fw=x;S.ph='mot';pinta('[data-a=pon]')},pon:x=>{S.mo[S.fw]={x,t:S.t,off:!S.on};S.ph='lista';pinta('[data-a=scan]')},
+  paso:x=>paso(+x),vista:x=>{S.v=x;if(S.d==='aviso'&&S.m!==2)S.d='faltas';try{history.replaceState(null,'','#'+x)}catch{}pinta(`#nav [data-x="${x}"]`)},
   lista:()=>{S.ph='lista';S.pin='';pinta('[data-a=scan]')},scan:()=>{S.ph='scan';pinta('[data-a=leer]')},
   leer:()=>{S.ph='pin';S.pin='';S.k=opc(S.w)[0];pinta('[data-a=n]')},k:x=>{S.k=x;pinta(`[data-a=k][data-x=${x}]`)},
   n:x=>{S.pin+=x;if(S.pin.length>=4){S.ph='foto';S.pin='';pinta('[data-a=foto]')}else pinta(`[data-a=n][data-x="${x}"]`)},bor:()=>{S.pin=S.pin.slice(0,-1);pinta('[data-a=bor]')},
@@ -303,6 +317,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&
 document.addEventListener('change',e=>{const c=e.target.dataset.c;if(c==='obra'){S.o=e.target.value;pinta('#obra')}if(c==='quien'){S.w=e.target.value;pinta('#quien')}});
 document.addEventListener('input',e=>{const k=e.target.dataset.q;if(k){S.q[k]=k==='f'?e.target.checked:e.target.value;$('res').innerHTML=resul()}});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+  if(f.id==='faj'){S.av={on:$('jo').checked,t:+$('jh').value,cero:$('jc').checked};hora();if(S.m===2)S.t=S.av.t;$('dlg').close();pinta('[data-a=aj]')}
   if(f.id==='fmot'){const x=$('otro').value.trim();if(x)A.pon(x)}
   if(f.id==='facl'){const x=$('acl').value.trim();if(x){S.ac={x};S.tw='semana';pinta()}}
   if(f.id==='falta'){const n=$('an').value.trim(),p=$('ap').value.trim();if(!n||!p)return;S.nw.push({id:'n'+S.nw.length,n,p,e:'S',c:0});S.msg=`${n} ya puede registrarse en obra. Aparece en la lista del encargado.`;pinta('#an')}
@@ -312,7 +327,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
 });
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(V[h]&&h!==S.v){S.v=h;pinta()}});
 const hot=self.claude?.hot;hot?.snapshot?.(()=>S);
-const start=d=>{const h=location.hash.slice(1);if(d&&d.ver===2){S={...S,...d};return pinta()}paso(h==='encargado'?0:h&&V[h]&&h!=='constructora'?4:2,true);if(V[h]&&h!==S.v){S.v=h;pinta()}};
+const start=d=>{const h=location.hash.slice(1);if(d&&d.ver===3){S={...S,...d};hora();return pinta()}paso(h==='encargado'?0:h&&V[h]&&h!=='constructora'?4:2,true);if(V[h]&&h!==S.v){S.v=h;pinta()}};
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>
